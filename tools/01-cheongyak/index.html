@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청약 의사결정 도구 | 미니쓰 부동산 분석 노트</title>
+<meta name="description" content="청약 가점(84점 만점)·자금·취득세·5개 단지 비교를 한 화면에서 계산하는 미니쓰 부동산 청약 의사결정 도구 체험판.">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-d:#F1E7D6;
+    --card:#FFFCF5;
+    --line:#DBCDB6;
+    --rule:rgba(219,205,182,.55);
+    --wine:#5C1628;
+    --wine-m:#6E1D32;
+    --wine-d:#3D111C;
+    --ink:#2A2523;
+    --sub:#6B6157;
+    --muted:#9C8F82;
+    --red:#C92A2A;
+    --red-d:#A81E1E;
+    --wash:#F6E3DE;
+    --wash-d:#EFD3CB;
+    --blue:#1D4ED8;
+    --blue-l:#EEF4FF;
+    --blue-b:#93B4F0;
+    --green:#1B6E3C;
+    --green-l:#E6F3EA;
+    --shadow:0 10px 28px rgba(61,17,28,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent 46px, rgba(201,42,42,.13) 46px, rgba(201,42,42,.13) 48px, transparent 48px),
+      repeating-linear-gradient(transparent 0, transparent 43px, var(--rule) 44px);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:18px;
+    line-height:1.58;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px 66px;}
+  @media (max-width:760px){
+    body{background-image:repeating-linear-gradient(transparent 0, transparent 43px, var(--rule) 44px);}
+    .wrap{padding:0 14px 70px;}
+  }
+
+  /* ---------- header ---------- */
+  .hero{padding:30px 0 16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--wine);font-size:17px;letter-spacing:-.01em;flex-wrap:wrap;}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;flex:none;}
+  .brand .edition{margin-left:auto;background:var(--wine);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px;font-weight:700;letter-spacing:0;}
+  h1{font-size:clamp(34px,5.2vw,50px);line-height:1.16;letter-spacing:-.03em;color:var(--wine-d);margin:14px 0 8px;font-weight:900;}
+  h1 .pen{display:inline-block;color:var(--red);font-size:.42em;vertical-align:middle;margin-left:10px;transform:rotate(-3deg);border-bottom:3px double var(--red);padding-bottom:2px;white-space:nowrap;}
+  .lede{font-size:19px;color:var(--ink);margin:0 0 10px;max-width:760px;}
+  .lede b{background:linear-gradient(transparent 62%, var(--wash-d) 62%);}
+  .meta{font-size:14px;color:var(--sub);}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14.5px;color:var(--sub);}
+  .legend .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
+  .sw{width:14px;height:14px;border-radius:4px;display:inline-block;}
+  .sw.in{background:var(--blue-l);border:2px solid var(--blue-b);}
+  .sw.out{background:var(--card);border:2px solid #000;}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:30;display:flex;gap:8px;padding:10px 0 10px;background:linear-gradient(var(--paper) 78%, rgba(250,246,238,0));
+    margin-bottom:12px;
+  }
+  .tab{
+    flex:1;min-height:56px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;
+    border:2px solid var(--line);background:var(--card);color:var(--sub);border-radius:16px;padding:8px 10px;
+    transition:transform .08s ease, background .12s ease, color .12s ease;
+  }
+  .tab:hover{transform:translateY(-1px);}
+  .tab[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 6px 16px rgba(92,22,40,.25);}
+  .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;}
+  @media (max-width:600px){ .tab{font-size:15.5px;min-height:52px;padding:6px 4px;} }
+
+  /* ---------- panels & layout ---------- */
+  .panel{display:none;animation:fade .18s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:22px;align-items:start;}
+  .grid-2 > *{min-width:0;}
+  @media (max-width:900px){ .grid-2{grid-template-columns:minmax(0,1fr);} .col-result{order:-1;} }
+
+  .block{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px 18px 8px;margin-bottom:18px;box-shadow:0 3px 0 rgba(219,205,182,.45);
+  }
+  .section-title{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:20px;font-weight:900;color:var(--wine);margin:0 0 4px;letter-spacing:-.02em;
+  }
+  .section-title .max{font-size:14px;font-weight:700;color:var(--red);background:var(--wash);padding:2px 10px;border-radius:999px;}
+  .section-sub{font-size:14px;color:var(--sub);margin:0 0 12px;}
+
+  .field{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 15px;}
+  .field label{font-weight:800;font-size:17.5px;color:var(--ink);}
+  .field .hint{font-size:14px;color:var(--sub);line-height:1.45;}
+  .field input[type="date"], .field input[type="number"], .field input[type="text"], .field select{
+    width:100%;min-width:0;min-height:54px;font:inherit;font-size:20px;font-weight:800;color:var(--blue);
+    background:var(--blue-l);border:2px solid var(--blue-b);border-radius:14px;padding:10px 14px;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'><path d='M1 1l8 8 8-8' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:44px;
+  }
+  .field input[type="date"]{cursor:pointer;}
+  .field.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .field.two>div{display:grid;gap:5px;}
+  @media (max-width:520px){ .field.two{grid-template-columns:minmax(0,1fr);} }
+  .echo{font-size:14px;color:var(--wine-m);font-weight:700;min-height:20px;}
+  .echo.bad{color:var(--red);}
+
+  /* stepper */
+  .stepper{display:flex;align-items:center;gap:10px;}
+  .stepper button{
+    width:56px;height:54px;font-size:28px;font-weight:900;line-height:1;border-radius:14px;cursor:pointer;
+    border:2px solid var(--blue-b);background:var(--card);color:var(--blue);
+  }
+  .stepper button:active{transform:scale(.96);}
+  .stepper input[type="number"]{width:96px;min-width:0;text-align:center;flex:none;}
+  .stepper .unit{font-size:15px;color:var(--sub);font-weight:700;}
+
+  /* ---------- result card ---------- */
+  .result-card{
+    background:var(--card);border:2px solid var(--wine);border-radius:22px;padding:20px 20px 18px;
+    box-shadow:var(--shadow);position:relative;margin-bottom:18px;
+  }
+  .result-card::before{
+    content:"";position:absolute;inset:6px;border:1px dashed rgba(92,22,40,.22);border-radius:16px;pointer-events:none;
+  }
+  .sticky{position:sticky;top:92px;}
+  @media (max-width:900px){ .sticky{position:static;} }
+  .rc-label{font-size:15.5px;font-weight:800;color:var(--wine-m);letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  .rc-label .pen{color:var(--red);font-weight:900;font-size:14px;transform:rotate(-3deg);border-bottom:2px solid var(--red);white-space:nowrap;}
+  .rc-score{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
+  .rc-score .num{font-size:clamp(56px,10vw,76px);font-weight:900;line-height:1;color:var(--wine-d);letter-spacing:-.03em;}
+  .rc-score .den{font-size:20px;font-weight:800;color:var(--sub);}
+  .grade{display:inline-block;margin:6px 0 12px;font-size:17px;font-weight:900;padding:5px 14px;border-radius:999px;background:var(--wine);color:#fff;}
+  .grade.g-top{background:var(--red);}
+  .grade.g-low{background:#7b7067;}
+  .segbar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--paper-d);border:1px solid var(--line);}
+  .segbar span{display:block;height:100%;transition:width .25s ease;}
+  .segbar .s1{background:var(--wine);}
+  .segbar .s2{background:var(--red);}
+  .segbar .s3{background:#C99A3B;}
+  .breakdown{list-style:none;margin:14px 0 6px;padding:0;}
+  .breakdown li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px;}
+  .breakdown li:last-child{border-bottom:0;}
+  .breakdown .k{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;}
+  .breakdown .k i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none;}
+  .breakdown .v{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums;color:var(--wine-d);font-size:18px;}
+  .breakdown .d{color:var(--sub);font-size:13.5px;font-weight:600;margin-left:6px;}
+  .calc-note{font-size:14px;color:var(--sub);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.55;}
+  .calc-note b{color:var(--wine);}
+
+  /* verdict blocks */
+  .verdict{padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--paper);margin-top:10px;}
+  .verdict .big{font-size:clamp(22px,6.6vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere;}
+  .verdict.ok{border-color:#8FC5A2;background:var(--green-l);color:var(--green);}
+  .verdict.bad{border-color:#E3A4A4;background:var(--wash);color:var(--red-d);}
+  .verdict .sub{font-size:15.5px;font-weight:700;margin-top:2px;color:var(--ink);}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:16px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{font-variant-numeric:tabular-nums;color:var(--wine-d);}
+  .kv .neg{color:var(--red);}
+  .kv .pos{color:var(--green);}
+
+  /* table-ish lines */
+  .rows{margin:6px 0 10px;}
+  .rows .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .rows .row:last-child{border-bottom:0;}
+  .rows .row .name{font-size:15.5px;color:var(--ink);font-weight:700;}
+  .rows .row .name small{display:block;font-size:13px;color:var(--sub);font-weight:600;}
+  .rows .row .amt{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--wine-d);white-space:nowrap;}
+  .rows .row.strong .amt{color:var(--red);font-size:21px;}
+  .rows .row.sub .name{padding-left:14px;color:var(--sub);font-weight:600;font-size:14.5px;}
+  .rows .row.sub .amt{font-weight:700;color:var(--ink);font-size:16px;}
+
+  /* timeline */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px;}
+  @media (max-width:520px){ .timeline{grid-template-columns:1fr;} }
+  .tl{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px;}
+  .tl .when{font-size:13px;font-weight:800;color:var(--wine-m);}
+  .tl .how{font-size:13.5px;color:var(--sub);margin:2px 0 6px;}
+  .tl .amt{font-size:19px;font-weight:900;color:var(--wine-d);font-variant-numeric:tabular-nums;}
+
+  /* ---------- tab 3 ---------- */
+  .weights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+  @media (max-width:760px){ .weights{grid-template-columns:repeat(2,minmax(0,1fr));} .weights .w:last-child{grid-column:1 / -1;} }
+  .w{background:var(--blue-l);border:2px solid var(--blue-b);border-radius:14px;padding:8px 10px 6px;}
+  .w label{display:block;font-size:14px;font-weight:800;color:var(--ink);}
+  .w output{display:block;font-size:22px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;}
+  .w input[type="range"]{width:100%;accent-color:var(--blue);height:30px;}
+  .wnote{font-size:14px;color:var(--sub);margin-top:8px;}
+  .wnote b{color:var(--wine);}
+
+  .cplx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 10px;margin-bottom:16px;box-shadow:0 3px 0 rgba(219,205,182,.45);}
+  .cplx-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .cplx-head .idx{width:38px;height:38px;flex:none;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;}
+  .cplx-head input[type="text"]{
+    flex:1;min-width:0;min-height:50px;font:inherit;font-size:19px;font-weight:800;color:var(--blue);background:var(--blue-l);
+    border:2px solid var(--blue-b);border-radius:12px;padding:8px 12px;
+  }
+  .cplx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  @media (max-width:520px){ .cplx-grid{grid-template-columns:minmax(0,1fr);} }
+  .mini label{display:block;font-size:14px;font-weight:800;margin-bottom:3px;}
+  .mini input[type="number"]{
+    width:100%;min-height:48px;font:inherit;font-size:19px;font-weight:800;color:var(--blue);background:var(--blue-l);
+    border:2px solid var(--blue-b);border-radius:12px;padding:6px 12px;
+  }
+  .sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;}
+  @media (max-width:520px){ .sliders{grid-template-columns:minmax(0,1fr);} }
+  .sl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px 4px;}
+  .sl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:800;color:var(--ink);}
+  .sl .top output{font-size:20px;font-weight:900;color:var(--wine);font-variant-numeric:tabular-nums;}
+  .sl input[type="range"]{width:100%;accent-color:var(--wine);height:32px;}
+  .cplx-auto{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .pill{font-size:14px;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--paper-d);color:var(--wine-m);border:1px solid var(--line);}
+  .pill.pos{color:var(--green);background:var(--green-l);border-color:#8FC5A2;}
+  .pill.neg{color:var(--red-d);background:var(--wash);border-color:#E3A4A4;}
+
+  .rank-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+  .rk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);}
+  .rk > div{min-width:0;}
+  .rk .nm{overflow-wrap:anywhere;}
+  .rk .no{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;background:var(--paper-d);color:var(--wine);border:1px solid var(--line);}
+  .rk.first{background:var(--wash);border:2px solid var(--red);}
+  .rk.first .no{background:var(--red);color:#fff;border-color:var(--red);}
+  .rk .nm{font-weight:800;font-size:16.5px;line-height:1.3;}
+  .rk .meta{font-size:13.5px;color:var(--sub);font-weight:600;margin-top:1px;}
+  .rk .sc{text-align:right;font-variant-numeric:tabular-nums;}
+  .rk .sc .pt{font-size:24px;font-weight:900;color:var(--wine-d);line-height:1;white-space:nowrap;}
+  .rk .sc .vd{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:4px;background:var(--paper-d);color:var(--wine-m);white-space:nowrap;}
+  .rk .sc .vd.v1{background:var(--green);color:#fff;}
+  .rk .sc .vd.v2{background:var(--wine);color:#fff;}
+  .scbar{height:7px;border-radius:99px;background:var(--paper-d);margin-top:5px;overflow:hidden;}
+  .scbar i{display:block;height:100%;background:var(--wine);border-radius:99px;}
+  .rk.first .scbar i{background:var(--red);}
+  .rank-empty{font-size:15px;color:var(--sub);padding:20px 4px;}
+
+  /* buttons & details */
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  .btn{
+    font:inherit;font-size:16px;font-weight:800;min-height:48px;padding:8px 18px;border-radius:14px;cursor:pointer;
+    border:2px solid var(--wine);background:var(--card);color:var(--wine);
+  }
+  .btn.primary{background:var(--wine);color:#fff;}
+  .btn.ghost{border-color:var(--line);color:var(--sub);}
+  .btn:active{transform:translateY(1px);}
+  details.ref{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-top:10px;}
+  details.ref>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:900;color:var(--wine);font-size:17px;display:flex;align-items:center;gap:8px;}
+  details.ref>summary::-webkit-details-marker{display:none;}
+  details.ref>summary::before{content:"＋";font-weight:900;color:var(--red);}
+  details.ref[open]>summary::before{content:"－";}
+  details.ref .body{padding:0 0 12px;font-size:15px;}
+  table.ref-t{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px;}
+  table.ref-t th, table.ref-t td{border:1px solid var(--line);padding:6px 8px;text-align:center;}
+  table.ref-t th{background:var(--wine);color:#fff;font-weight:800;}
+  table.ref-t td:first-child{font-weight:700;background:var(--paper);}
+  .foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);line-height:1.65;}
+  .foot b{color:var(--wine);}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--wine-d);color:#fff;font-size:15px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;}
+  .toast.show{opacity:1;transform:translateX(-50%);}
+  @media print{
+    body{background:#fff;}
+    .tabs,.btn,.btn-row,.toast{display:none !important;}
+    .panel{display:block !important;}
+    .result-card,.block,.cplx{box-shadow:none;break-inside:avoid;}
+  }
+
+/* ===== 미니쓰 카탈로그 연동 바 (added) ===== */
+.ms-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0 2px;}
+.ms-backlink{display:inline-flex;align-items:center;gap:6px;background:#5C1628;color:#FFF9EF;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.3;padding:10px 16px;border-radius:999px;box-shadow:0 8px 16px -10px rgba(61,17,28,.7);border:1.5px solid #5C1628;}
+.ms-backlink:hover,.ms-backlink:focus-visible{background:#6E1D32;border-color:#6E1D32;}
+.ms-toplink{font-size:13.5px;font-weight:800;color:#5C1628;text-decoration:none;border-bottom:1.5px solid rgba(92,22,40,.35);padding:4px 2px;}
+.ms-toplink:hover{color:#C92A2A;border-color:#C92A2A;}
+.ms-cta{margin:20px 0 6px;background:#FFF9EF;border:1.5px dashed #5C1628;border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;}
+.ms-cta-t{font-weight:800;color:#3D111C;font-size:16px;line-height:1.5;word-break:keep-all;flex:1 1 300px;}
+.ms-cta-t small{display:block;margin-top:3px;font-weight:500;color:#6B6157;font-size:13px;}
+.ms-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.3;padding:12px 18px;border-radius:12px;box-shadow:0 8px 16px -10px rgba(168,30,30,.7);}
+.ms-cta-btn:hover,.ms-cta-btn:focus-visible{background:#A81E1E;}
+@media (max-width:520px){.ms-cta-btn{width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ms-topbar" aria-label="미니쓰 부동산 카탈로그 이동">
+    <a class="ms-backlink" href="../../index.html">← 미니쓰 전체 상품 보기</a>
+    <a class="ms-toplink" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리 스토어 ↗</a>
+  </nav>
+  <header class="hero">
+    <div class="brand"><span class="dot"></span> 미니쓰 부동산 · 분석 노트 <span class="edition">체험판 v1 · 2026.12</span></div>
+    <h1>청약 의사결정 도구 <span class="pen">공고일 현재 기준!</span></h1>
+    <p class="lede">가점·자금·단지 비교를 <b>한 화면에서</b> 계산합니다. 파란 칸에 숫자를 넣으면 결과가 <b>바로</b> 바뀝니다.</p>
+    <div class="meta">청약 가점 84점 만점 · 취득세 85㎡ 기준 3.3% / 3.5% · 5개 단지 가중 랭킹 &nbsp;|&nbsp; litt.ly/miniss</div>
+    <div class="legend">
+      <span class="chip"><span class="sw in"></span>파랑 칸 = 내가 입력</span>
+      <span class="chip"><span class="sw out"></span>검정 칸 = 자동 계산</span>
+      <span class="chip">입력값은 이 기기에만 저장됩니다</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="청약 의사결정 도구 탭">
+    <button class="tab" id="tab-score" role="tab" aria-selected="true" aria-controls="panel-score" data-tab="score">① 가점 계산</button>
+    <button class="tab" id="tab-money" role="tab" aria-selected="false" aria-controls="panel-money" data-tab="money" tabindex="-1">② 자금·취득세</button>
+    <button class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="panel-compare" data-tab="compare" tabindex="-1">③ 단지 비교</button>
+  </nav>
+
+  <main>
+  <!-- ================================================================ TAB 1 -->
+  <section id="panel-score" class="panel active" role="tabpanel" aria-labelledby="tab-score">
+    <div class="grid-2">
+      <div class="col-inputs">
+        <div class="block">
+          <h2 class="section-title">STEP 1 · 무주택기간 <span class="max">최대 32점</span></h2>
+          <p class="section-sub">만 30세가 되는 날부터 셉니다. 30세 전에 혼인했다면 <b>혼인신고일</b>부터! (결혼식 날 아님)</p>
+          <div class="field">
+            <label for="birth">생년월일</label>
+            <input type="date" id="birth" value="1984-05-12" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="marriage">혼인신고일 <span style="color:var(--sub);font-weight:600;font-size:14px">(선택 — 30세 전에 혼인했다면)</span></label>
+            <input type="date" id="marriage" value="2011-10-08" autocomplete="off">
+            <span class="hint">해당 없으면 지우거나 비워 두세요.</span>
+          </div>
+          <div class="field">
+            <label for="disposed">주택 처분일 <span style="color:var(--sub);font-weight:600;font-size:14px">(선택 — 집을 소유했던 적이 있다면)</span></label>
+            <input type="date" id="disposed" autocomplete="off">
+            <span class="hint">집을 판 뒤 무주택이 된 날부터 다시 계산합니다. 없으면 비워 두세요.</span>
+          </div>
+          <div class="field">
+            <label for="notice">입주자모집공고일</label>
+            <input type="date" id="notice" value="2026-12-18" autocomplete="off">
+            <span class="hint">지원할 단지의 공고일로 바꾸세요.</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="section-title">STEP 2 · 부양가족수 <span class="max">최대 35점</span></h2>
+          <p class="section-sub">본인 제외, 공고일 현재 <b>같은 등본</b>에 있는 세대원 수. (배우자는 등본이 달라도 포함 · 미혼 자녀만)</p>
+          <div class="field">
+            <label for="family">부양가족 수 (본인 제외)</label>
+            <div class="stepper">
+              <button type="button" id="famMinus" aria-label="부양가족 수 줄이기">−</button>
+              <input type="number" id="family" value="3" min="0" max="6" step="1" inputmode="numeric" aria-describedby="famHint">
+              <button type="button" id="famPlus" aria-label="부양가족 수 늘리기">＋</button>
+              <span class="unit">명 (6명 이상은 6)</span>
+            </div>
+            <span class="hint" id="famHint">배우자(분리 세대 포함) · 미혼 자녀 · 내가 세대주이고 3년 이상 함께 사는 부모님(부모님 중 한 명이라도 집이 있으면 제외)</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="section-title">STEP 3 · 청약통장 가입기간 <span class="max">최대 17점</span></h2>
+          <p class="section-sub">최초 가입일 기준(종류·금액·명의를 바꿔도 유지). 미성년 때 가입한 기간은 최대 5년까지만 인정!</p>
+          <div class="field">
+            <label for="acct">청약통장 최초 가입일</label>
+            <input type="date" id="acct" value="2018-03-02" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="spouseAcct">배우자 통장 가입일 <span style="color:var(--sub);font-weight:600;font-size:14px">(선택)</span></label>
+            <input type="date" id="spouseAcct" value="2014-06-10" autocomplete="off">
+            <span class="hint">있으면 가입기간의 50%를 점수로 바꿔 <b>최대 3점</b> 합산합니다. 없으면 비워 두세요.</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="section-title">STEP 5 · 청약 예치금 충족 판정 <span class="max">민영주택 기준</span></h2>
+          <p class="section-sub">예치금은 주택 소재지가 아니라 <b>내 주민등록 거주지</b> 기준! 공고일 현재 잔액으로 판정합니다.</p>
+          <div class="field two">
+            <div>
+              <label for="egRegion">거주지역 (주민등록)</label>
+              <select id="egRegion">
+                <option>서울·부산</option>
+                <option>기타 광역시</option>
+                <option>기타 시·군</option>
+              </select>
+            </div>
+            <div>
+              <label for="egArea">희망 전용면적</label>
+              <select id="egArea">
+                <option>85㎡ 이하</option>
+                <option>102㎡ 이하</option>
+                <option>135㎡ 이하</option>
+                <option>모든 면적</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="egBalance">청약통장 현재 잔액 (만 원)</label>
+            <input type="number" id="egBalance" value="350" min="0" step="10" inputmode="numeric">
+            <span class="echo" id="egEcho"></span>
+          </div>
+          <div class="verdict" id="egVerdict" aria-live="polite">
+            <div class="big" id="egBig">충족</div>
+            <div class="sub" id="egSub">필요 예치금 300만 원 · 현재 잔액 350만 원</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col-result">
+        <div class="result-card sticky">
+          <div class="rc-label">나의 청약 가점 <span class="pen">84점 만점</span></div>
+          <div class="rc-score"><span class="num" id="scoreTotal">65</span><span class="den">점 / 84점</span></div>
+          <div class="grade" id="scoreGrade">중상위권</div>
+          <div class="segbar" aria-hidden="true">
+            <span class="s1" id="barHouse" style="width:0%"></span>
+            <span class="s2" id="barFam" style="width:0%"></span>
+            <span class="s3" id="barAcct" style="width:0%"></span>
+          </div>
+          <ul class="breakdown">
+            <li><span class="k"><i style="background:var(--wine)"></i>무주택기간</span><span class="d" id="bHouseDesc"></span><span class="v" id="bHouse">0점</span></li>
+            <li><span class="k"><i style="background:var(--red)"></i>부양가족수</span><span class="d" id="bFamDesc"></span><span class="v" id="bFam">0점</span></li>
+            <li><span class="k"><i style="background:#C99A3B"></i>청약통장</span><span class="d" id="bAcctDesc"></span><span class="v" id="bAcct">0점</span></li>
+          </ul>
+          <div class="calc-note" id="scoreNote" aria-live="polite">계산 메모가 여기에 표시됩니다.</div>
+        </div>
+        <div class="result-card" style="border-color:var(--red);">
+          <div class="rc-label">예치금 판정 <span class="pen" style="transform:rotate(2deg)">주민등록 거주지 기준</span></div>
+          <div class="kv"><span>필요 예치금</span><b id="egNeed">300만 원</b></div>
+          <div class="kv"><span>현재 잔액</span><b id="egNow">350만 원</b></div>
+          <div class="kv"><span>부족액</span><b id="egShort" class="neg">0만 원</b></div>
+          <div class="calc-note">1순위 요건은 <b>가입기간 + 예치금</b> 둘 다! 예치금은 <b>입주자모집공고일 현재 잔액</b> 기준이라 공고가 뜬 뒤 넣으면 늦어요. (공공분양은 공고문 기준 별도 확인)</div>
+        </div>
+      </aside>
+    </div>
+
+    <details class="ref">
+      <summary>점수 기준표 보기 (무주택기간 · 부양가족 · 청약통장 · 예치금)</summary>
+      <div class="body">
+        <p><b>무주택기간 (최대 32점)</b> — 1년 미만 2점, 1년 이상~2년 미만 4점 … 14년 이상~15년 미만 30점, 15년 이상 32점. 만 30세 미만 미혼은 0점.</p>
+        <p><b>부양가족수 (최대 35점)</b> — 0명 5점, 1명 10점, 2명 15점, 3명 20점, 4명 25점, 5명 30점, 6명 이상 35점.</p>
+        <p><b>청약통장 가입기간 (최대 17점)</b> — 6개월 미만 1점, 6개월~1년 미만 2점, 1년 이상~2년 미만 3점 … 14년 이상~15년 미만 16점, 15년 이상 17점. 배우자 통장은 50% 기간으로 최대 3점 합산(합계 17점 상한).</p>
+        <table class="ref-t" aria-label="예치금 기준표">
+          <thead><tr><th>거주지역</th><th>85㎡ 이하</th><th>102㎡ 이하</th><th>135㎡ 이하</th><th>모든 면적</th></tr></thead>
+          <tbody>
+            <tr><td>서울·부산</td><td>300만</td><td>600만</td><td>1,000만</td><td>1,500만</td></tr>
+            <tr><td>기타 광역시</td><td>250만</td><td>400만</td><td>700만</td><td>1,000만</td></tr>
+            <tr><td>기타 시·군</td><td>200만</td><td>300만</td><td>400만</td><td>500만</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13.5px;color:var(--sub);">근거: 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정) · 청약홈 청약가점계산·예치금 안내. 실제 자격은 해당 단지 입주자모집공고문과 청약홈 '청약자격확인'으로 확인하세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================================================================ TAB 2 -->
+  <section id="panel-money" class="panel" role="tabpanel" aria-labelledby="tab-money">
+    <div class="grid-2">
+      <div class="col-inputs">
+        <div class="block">
+          <h2 class="section-title">분양 조건 입력 <span class="max">금액 단위: 만 원</span></h2>
+          <p class="section-sub">5억 원 = <b>50,000</b> 이라고 적습니다. 예시 값이 들어 있으니 내 단지 숫자로 바꾸세요.</p>
+          <div class="field two">
+            <div>
+              <label for="mPrice">분양가 (공급가액)</label>
+              <input type="number" id="mPrice" value="72515" min="0" step="10" inputmode="numeric">
+              <span class="echo" id="mPriceEcho"></span>
+            </div>
+            <div>
+              <label for="mArea">전용면적 (㎡)</label>
+              <input type="number" id="mArea" value="84.77" min="0" step="0.01" inputmode="decimal">
+              <span class="echo" id="mAreaEcho">85㎡ 이하 → 3.3%</span>
+            </div>
+          </div>
+          <div class="field two">
+            <div>
+              <label for="mBalcony">발코니 확장비</label>
+              <input type="number" id="mBalcony" value="707" min="0" step="10" inputmode="numeric">
+              <span class="echo" id="mBalconyEcho"></span>
+            </div>
+            <div>
+              <label for="mOption">유상 옵션비 합계</label>
+              <input type="number" id="mOption" value="1500" min="0" step="10" inputmode="numeric">
+              <span class="echo" id="mOptionEcho"></span>
+            </div>
+          </div>
+          <div class="field two">
+            <div>
+              <label for="mCash">보유 현금</label>
+              <input type="number" id="mCash" value="25000" min="0" step="100" inputmode="numeric">
+              <span class="echo" id="mCashEcho"></span>
+            </div>
+            <div>
+              <label for="mJalloan">잔금대출 예정액</label>
+              <input type="number" id="mJalloan" value="0" min="0" step="100" inputmode="numeric">
+              <span class="echo" id="mJalloanEcho"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mRate">취득세율 직접 입력 (%) <span style="color:var(--sub);font-weight:600;font-size:14px">(비우면 자동)</span></label>
+            <input type="number" id="mRate" min="0" max="15" step="0.1" inputmode="decimal" placeholder="예: 6억 이하 단지는 1.1">
+            <span class="hint" id="mRateHint">비워 두면 전용면적 기준 자동: 85㎡ 이하 3.3% / 85㎡ 초과 3.5% (9억 초과 주택 기준)</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="section-title">계산 결과 (검정 글씨 = 자동) <span class="max">부족액 확인!</span></h2>
+          <div class="rows" id="moneyRows">
+            <div class="row"><span class="name">총 분양대금<small>분양가 + 발코니 + 옵션</small></span><span class="amt" id="oTotal">—</span></div>
+            <div class="row"><span class="name">취득세<small id="oRateDesc">적용 세율 —</small></span><span class="amt" id="oTax">—</span></div>
+            <div class="row"><span class="name">계약금 (10%)<small>계약할 때</small></span><span class="amt" id="oDeposit">—</span></div>
+            <div class="row"><span class="name">중도금 대출 (40%)<small>집단대출 · 6회 분납 기준</small></span><span class="amt" id="oMidLoan">—</span></div>
+            <div class="row"><span class="name">중도금 자납 (20%)<small id="oMidSelfDesc">1회차 —</small></span><span class="amt" id="oMidSelf">—</span></div>
+            <div class="row"><span class="name">잔금 (30%)<small>입주할 때</small></span><span class="amt" id="oBalance">—</span></div>
+            <div class="row"><span class="name">총 사업비<small>분양대금 + 취득세</small></span><span class="amt" id="oGrand">—</span></div>
+            <div class="row"><span class="name">대출 활용 합계<small>중도금 40% + 잔금대출</small></span><span class="amt" id="oLoan">—</span></div>
+            <div class="row strong"><span class="name">내가 준비할 현금<small>총 사업비 − 대출 활용</small></span><span class="amt" id="oNeed">—</span></div>
+          </div>
+          <div class="timeline" aria-label="단계별 납부 타임라인">
+            <div class="tl"><div class="when">계약할 때</div><div class="how">계약금 10%</div><div class="amt" id="tl1">—</div></div>
+            <div class="tl"><div class="when">중도금 1~6회차</div><div class="how">자납 20% ÷ 6회 (회차당)</div><div class="amt" id="tl2">—</div></div>
+            <div class="tl"><div class="when">입주(잔금) 때</div><div class="how">잔금 − 잔금대출 + 취득세</div><div class="amt" id="tl3">—</div></div>
+          </div>
+          <p class="section-sub" style="margin-top:8px">※ 단지마다 실제 비율은 다릅니다(예: 계약금 5% / 잔금 35%). 공고문 확인용으로만 쓰세요.</p>
+        </div>
+
+        <details class="ref">
+          <summary>취득세율 기준표 보기 (85㎡ · 가격 구간)</summary>
+          <div class="body">
+            <table class="ref-t" aria-label="취득세율 기준표">
+              <thead><tr><th>취득가액</th><th>85㎡ 이하</th><th>85㎡ 초과</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>6억 원 이하</td><td>1.1%</td><td>1.3%</td><td>취득세 1% + 지방교육세 0.1% (+ 농특세 0.2%)</td></tr>
+                <tr><td>6억 초과~9억 이하</td><td>1.1~3.3%</td><td>1.3~3.5%</td><td>취득세율 = (취득가액 × 2/3억 − 3)%</td></tr>
+                <tr><td>9억 원 초과 (기본값)</td><td>3.3%</td><td>3.5%</td><td>취득세 3% + 지방교육세 0.3% (+ 농특세 0.2%)</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:13.5px;color:var(--sub);">85㎡ 이하(국민주택 규모)는 농어촌특별세 0.2%가 면제됩니다. 생애최초 감면(최대 200만 원)과 다주택 중과(8%·12%)는 반영하지 않았습니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <aside class="col-result">
+        <div class="result-card sticky">
+          <div class="rc-label">내가 준비할 현금 <span class="pen">부족액 먼저 확인!</span></div>
+          <div class="rc-score"><span class="num" id="bigNeed">—</span><span class="den">만 원</span></div>
+          <div class="echo" id="bigNeedEcho" style="font-size:16px;color:var(--wine-m);font-weight:800;margin-bottom:8px">—</div>
+          <div class="verdict" id="moneyVerdict" aria-live="polite">
+            <div class="big" id="mVerdictBig">—</div>
+            <div class="sub" id="mVerdictSub">보유 현금과 비교한 결과입니다.</div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="kv"><span>보유 현금</span><b id="mCashOut">—</b></div>
+            <div class="kv"><span>필요 현금</span><b id="mNeedOut">—</b></div>
+            <div class="kv"><span>부족액</span><b id="mShortOut" class="neg">—</b></div>
+            <div class="kv"><span>여유 자금</span><b id="mLeftOut" class="pos">—</b></div>
+            <div class="kv"><span>계약금만 먼저 낼 수 있나?</span><b id="mDepCheck">—</b></div>
+          </div>
+          <div class="calc-note">보유 현금을 바꾸면 부족액이 바로 바뀝니다. 부족액이 크면 <b>잔금대출 예정액</b>이나 <b>분양가 낮은 타입</b>을 조정해 보세요.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================================================================ TAB 3 -->
+  <section id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare">
+    <div class="grid-2">
+      <div class="col-inputs">
+        <div class="block">
+          <h2 class="section-title">STEP 1 · 평가 항목 가중치 <span class="max">합계 100%로 자동 환산</span></h2>
+          <p class="section-sub">내 상황에 맞게 슬라이더를 움직이세요. 합계가 100%가 아니어도 <b>비율대로 자동 환산</b>합니다.</p>
+          <div class="weights" id="weights">
+            <div class="w"><label for="wMargin">안전마진</label><output id="wMarginOut">30%</output><input type="range" id="wMargin" min="0" max="60" step="5" value="30"></div>
+            <div class="w"><label for="wPrice">분양가</label><output id="wPriceOut">15%</output><input type="range" id="wPrice" min="0" max="60" step="5" value="15"></div>
+            <div class="w"><label for="wStation">역세권</label><output id="wStationOut">20%</output><input type="range" id="wStation" min="0" max="60" step="5" value="20"></div>
+            <div class="w"><label for="wSchool">학군</label><output id="wSchoolOut">15%</output><input type="range" id="wSchool" min="0" max="60" step="5" value="15"></div>
+            <div class="w"><label for="wFit">추첨/가점 적합도</label><output id="wFitOut">20%</output><input type="range" id="wFit" min="0" max="60" step="5" value="20"></div>
+          </div>
+          <p class="wnote" id="wNote">가중치 합계 <b>100%</b> · 입력한 비율 그대로 반영됩니다.</p>
+        </div>
+
+        <div class="block" style="padding-bottom:16px">
+          <h2 class="section-title">STEP 2 · 후보 단지 5곳 입력 <span class="max">파랑 칸 입력</span></h2>
+          <p class="section-sub">분양가·주변시세는 <b>같은 면적(예: 전용 84㎡)</b> 기준으로 넣으세요. 기본값은 예시입니다.</p>
+          <div class="btn-row" style="margin:0 0 12px">
+            <button type="button" class="btn ghost" id="loadExample">예시 값 불러오기</button>
+            <button type="button" class="btn ghost" id="clearCplx">단지 입력 비우기</button>
+          </div>
+          <div id="cplxList"></div>
+        </div>
+
+        <details class="ref">
+          <summary>점수 산정 기준 보기 (안전마진 · 분양가 · 역세권 · 학군 · 적합도)</summary>
+          <div class="body">
+            <p><b>안전마진(%)</b> = (주변시세 − 분양가) ÷ 주변시세. <b>안전마진 점수</b>는 0% = 5점, +25% = 10점, −25% = 0점으로 환산합니다.</p>
+            <p><b>분양가 점수</b> = 5곳 중 가장 싼 단지가 10점(최저가 ÷ 해당 단지 분양가 × 10).</p>
+            <p><b>역세권·학군·추첨/가점 적합도</b>는 1~10점으로 직접 매깁니다. 예: 역세권 — 도보 5분 이내 9~10 / 도보 10분 7~8 / 버스 15분 5~6 / 차량 20분 이상 3~4. 추첨/가점 적합도 — 내 가점으로 가점제 당첨 가능성이 높거나 추첨 물량 비중이 크면 높게.</p>
+            <p><b>종합점수(100점)</b> = Σ(항목 점수(0~10) × 가중치) × 10. 판정: 75점 이상 <b>강력 추천</b> / 60~75 <b>검토 추천</b> / 45~60 <b>보류</b> / 45 미만 <b>패스</b>.</p>
+            <p style="font-size:13.5px;color:var(--sub);">이 점수표는 '먼저 볼 단지'를 줄이는 보조 도구입니다. 분양가·시세·공고 정보는 청약홈 공고문과 국토교통부 실거래가 공개시스템에서 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+
+      <aside class="col-result">
+        <div class="result-card sticky">
+          <div class="rc-label">지금 입력값 기준 순위 <span class="pen">1위부터 볼 단지</span></div>
+          <div class="rc-score" style="margin-bottom:0"><span class="num" id="rankTopName" style="font-size:26px;line-height:1.25;letter-spacing:-.02em">—</span></div>
+          <div class="grade g-top" id="rankTopScore">—</div>
+          <div class="rank-list" id="rankList" aria-live="polite"></div>
+          <div class="calc-note">단지명·분양가·주변시세가 모두 입력된 단지만 순위에 들어갑니다. 점수는 입력하는 즉시 다시 계산됩니다.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  </main>
+
+  <aside class="ms-cta" aria-label="정식판·전체 가이드 안내">
+    <div class="ms-cta-t">이 페이지는 무료 체험판입니다. 정식판(엑셀 4시트 + 전체 기능)과 청약 워크북은 리틀리에서 만나보세요.
+      <small>다른 무료 도구와 실전 가이드도 미니쓰 카탈로그에 모아 두었습니다.</small></div>
+    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">정식판·전체 가이드 보기 → litt.ly/miniss</a>
+  </aside>
+
+  <footer class="foot">
+    <p><b>미니쓰 부동산 · 청약 의사결정 도구 체험판 v1</b> (2026.12 기준). 가점 기준은 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정), 예치금 기준은 청약홈·주택청약종합저축 안내, 취득세율은 지방세법상 1주택 유상취득 표준세율을 참고했습니다.</p>
+    <p>이 도구는 의사결정 보조용이며 법적·세무적 자문이 아닙니다. 최종 자격과 금액은 반드시 해당 단지 <b>입주자모집공고문</b>과 청약홈 '청약자격확인'에서 확인하세요. &nbsp;© 2026 미니크미디어 · litt.ly/miniss</p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="printBtn">결과 인쇄 / PDF 저장</button>
+      <button type="button" class="btn ghost" id="resetAll">모든 입력값 예시로 되돌리기</button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;color:#C92A2A;font-weight:700">이 도구는 자바스크립트로 계산됩니다. 브라우저에서 자바스크립트를 허용해 주세요.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  // ------------------------------------------------------------ helpers
+  var STORAGE_KEY = "miniss_cheongyak_tool_v1";
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var el = $(id); return el ? el.value : ""; }
+  function numVal(id){
+    var v = val(id).trim();
+    if (v === "") return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+  function fmt(n){ var r = Math.round(Number(n) || 0); return r.toLocaleString("ko-KR"); }
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+  function wonMan(n){ return fmt(n) + "만 원"; }
+  function wonEok(n){
+    n = Math.round(Number(n) || 0);
+    var eok = Math.floor(n / 10000), man = n % 10000;
+    if (eok === 0) return fmt(man) + "만 원";
+    return fmt(eok) + "억 " + (man ? fmt(man) + "만 원" : "");
+  }
+  function parseDate(str){
+    if (!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return { y: y, m: mo, d: d, date: dt };
+  }
+  function addYears(p, n){ return new Date(p.y + n, p.m - 1, p.d); }
+  function monthsBetween(aDate, bP){
+    // aDate(Date) -> bP(parsed) until bP.date ; full months, 0 if not after
+    if (bP.date <= aDate) return 0;
+    var ay = aDate.getFullYear(), am = aDate.getMonth() + 1, ad = aDate.getDate();
+    var months = (bP.y - ay) * 12 + (bP.m - am) - ((bP.d < ad) ? 1 : 0);
+    return Math.max(0, months);
+  }
+  function dateText(d){
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function toast(msg){
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  // ------------------------------------------------------------ state / storage
+  var DEFAULTS = {
+    birth: "1984-05-12", marriage: "2011-10-08", disposed: "", notice: "2026-12-18",
+    family: "3", acct: "2018-03-02", spouseAcct: "2014-06-10",
+    egRegion: "서울·부산", egArea: "85㎡ 이하", egBalance: "350",
+    mPrice: "72515", mArea: "84.77", mBalcony: "707", mOption: "1500",
+    mCash: "25000", mJalloan: "0", mRate: "",
+    wMargin: "30", wPrice: "15", wStation: "20", wSchool: "15", wFit: "20"
+  };
+  var DEFAULT_CPLX = [
+    { name: "힐스테이트 고덕엘리스트 A31 (평택)", price: "56353", market: "58000", station: "5", school: "6", fit: "8" },
+    { name: "힐스테이트 고덕엘리스트 A35 (평택)", price: "57484", market: "58000", station: "5", school: "6", fit: "8" },
+    { name: "수원당수 B-3 84A (수원)", price: "72515", market: "68000", station: "6", school: "7", fit: "6" },
+    { name: "검단 서해그랑블 라비에 (인천)", price: "59980", market: "61000", station: "9", school: "6", fit: "7" },
+    { name: "영종에테르자이르네 84A (인천)", price: "59370", market: "60000", station: "4", school: "5", fit: "7" }
+  ];
+  var state = { cplx: JSON.parse(JSON.stringify(DEFAULT_CPLX)), activeTab: "score" };
+
+  function saveState(){
+    try{
+      var o = { fields: {}, cplx: state.cplx, activeTab: state.activeTab };
+      var ids = ["birth","marriage","disposed","notice","family","acct","spouseAcct","egRegion","egArea","egBalance",
+        "mPrice","mArea","mBalcony","mOption","mCash","mJalloan","mRate",
+        "wMargin","wPrice","wStation","wSchool","wFit"];
+      ids.forEach(function(id){ if ($(id)) o.fields[id] = $(id).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(o));
+    }catch(e){ /* 저장 불가 환경은 조용히 무시 */ }
+  }
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.fields){
+        Object.keys(o.fields).forEach(function(id){ if ($(id) && o.fields[id] !== undefined) $(id).value = o.fields[id]; });
+      }
+      if (o && Array.isArray(o.cplx) && o.cplx.length === 5) state.cplx = o.cplx;
+      if (o && o.activeTab) state.activeTab = o.activeTab;
+    }catch(e){ /* 손상된 저장값은 무시 */ }
+  }
+
+  // ============================================================ TAB 1 · 가점
+  var HOUSE_TABLE = [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32]; // index = years 0..16(15+)
+  function houseScore(years){ return years >= 15 ? 32 : 2 + years * 2; }
+  function acctScore(months){
+    if (months < 6) return 1;
+    if (months < 12) return 2;
+    var years = Math.floor(months / 12);
+    return Math.min(17, years + 2);
+  }
+  function spouseScore(months){
+    var half = Math.floor(months / 2);
+    if (half < 6) return 1;
+    if (half < 12) return 2;
+    return 3;
+  }
+
+  function updateScore(){
+    var birth = parseDate(val("birth"));
+    var marriage = parseDate(val("marriage"));
+    var disposed = parseDate(val("disposed"));
+    var notice = parseDate(val("notice"));
+    var acct = parseDate(val("acct"));
+    var spouse = parseDate(val("spouseAcct"));
+    var fam = clamp(Math.round(numVal("family") || 0), 0, 6);
+
+    var housePts = null, houseMonths = null, startDate = null, under30Single = false;
+    if (birth && notice){
+      var thirty = addYears(birth, 30);
+      var base = (marriage && marriage.date < thirty) ? marriage.date : thirty;
+      startDate = (disposed && disposed.date > base) ? disposed.date : base;
+      if (startDate > notice.date){
+        housePts = 0;
+        houseMonths = 0;
+        under30Single = (startDate.getTime() === thirty.getTime());
+      } else {
+        houseMonths = monthsBetween(startDate, notice);
+        var hy = Math.floor(houseMonths / 12);
+        housePts = houseScore(hy);
+      }
+    }
+    var famPts = (val("family") !== "") ? Math.min(35, 5 + fam * 5) : 5;
+
+    var acctPts = null, acctMonths = null, ownPts = 0, spousePts = 0, spouseMonths = null;
+    if (acct && notice){
+      acctMonths = monthsBetween(acct.date, notice);
+      ownPts = (acct.date > notice.date) ? 0 : acctScore(acctMonths);
+      if (spouse && notice){
+        spouseMonths = monthsBetween(spouse.date, notice);
+        spousePts = (spouse.date > notice.date) ? 0 : spouseScore(spouseMonths);
+      }
+      acctPts = Math.min(17, ownPts + spousePts);
+    }
+
+    var ready = (housePts !== null && acctPts !== null);
+    var total = ready ? (housePts + famPts + acctPts) : null;
+
+    // --- render
+    $("scoreTotal").textContent = ready ? String(total) : "—";
+    var gradeEl = $("scoreGrade");
+    var grade = "—", gcls = "";
+    if (ready){
+      if (total >= 70){ grade = "상위권"; gcls = "g-top"; }
+      else if (total >= 60) grade = "중상위권";
+      else if (total >= 50) grade = "중위권";
+      else { grade = "하위권"; gcls = "g-low"; }
+    }
+    gradeEl.textContent = grade;
+    gradeEl.className = "grade" + (gcls ? " " + gcls : "");
+
+    $("barHouse").style.width = ready ? (housePts / 84 * 100).toFixed(2) + "%" : "0%";
+    $("barFam").style.width = ready ? (famPts / 84 * 100).toFixed(2) + "%" : "0%";
+    $("barAcct").style.width = ready ? (acctPts / 84 * 100).toFixed(2) + "%" : "0%";
+
+    $("bHouse").textContent = ready ? housePts + "점" : "—";
+    $("bFam").textContent = ready ? famPts + "점" : "—";
+    $("bAcct").textContent = ready ? acctPts + "점" : "—";
+
+    // descriptions
+    if (housePts !== null){
+      if (under30Single){
+        $("bHouseDesc").textContent = "만 30세 미만 미혼 (0점)";
+      } else {
+        $("bHouseDesc").textContent = Math.floor(houseMonths / 12) + "년" + (houseMonths % 12 ? " " + (houseMonths % 12) + "개월" : "");
+      }
+    } else $("bHouseDesc").textContent = "";
+    $("bFamDesc").textContent = fam + "명";
+    if (acctPts !== null){
+      $("bAcctDesc").textContent = Math.floor(acctMonths / 12) + "년" + (acctMonths % 12 ? " " + (acctMonths % 12) + "개월" : "") + (spousePts ? " +배우자 " + spousePts : "") + ((ownPts + spousePts > 17) ? " (상한 17)" : "");
+    } else $("bAcctDesc").textContent = "";
+
+    // note
+    var note = "";
+    if (!birth || !notice || !acct){
+      note = "생년월일 · 공고일 · 청약통장 가입일을 모두 입력하면 가점이 계산됩니다.";
+    } else {
+      var lines = [];
+      lines.push("무주택기간 기산일 <b>" + dateText(startDate) + "</b>" + (marriage && marriage.date < addYears(birth,30) ? " (30세 전 혼인 → 혼인신고일 기준)" : " (만 30세 기준)"));
+      if (ready) lines.push("84점 만점 중 <b>" + total + "점</b> · 당첨 안정권은 단지·지역·물량에 따라 달라집니다.");
+      if (spousePts && acctPts !== null) lines.push("배우자 통장 기여 <b>+" + spousePts + "점</b> (합산 상한 17점 적용)");
+      if (acctPts !== null && acctPts < 17) lines.push("청약통장 가입기간은 15년 이상이면 17점 만점입니다.");
+      note = lines.join("<br>");
+    }
+    $("scoreNote").innerHTML = note;
+    updateEg();
+  }
+
+  // 예치금
+  var DEP = {
+    "서울·부산": { "85㎡ 이하": 300, "102㎡ 이하": 600, "135㎡ 이하": 1000, "모든 면적": 1500 },
+    "기타 광역시": { "85㎡ 이하": 250, "102㎡ 이하": 400, "135㎡ 이하": 700, "모든 면적": 1000 },
+    "기타 시·군": { "85㎡ 이하": 200, "102㎡ 이하": 300, "135㎡ 이하": 400, "모든 면적": 500 }
+  };
+  function updateEg(){
+    var reg = val("egRegion"), area = val("egArea");
+    var need = (DEP[reg] && DEP[reg][area]) ? DEP[reg][area] : null;
+    var bal = numVal("egBalance");
+    var needTxt = need === null ? "—" : wonMan(need);
+    var balTxt = bal === null ? "—" : wonMan(Math.max(0, bal));
+    $("egNeed").textContent = needTxt;
+    $("egNow").textContent = balTxt;
+    var ech = $("egEcho");
+    if (ech) ech.textContent = bal === null ? "" : "= " + wonEok(Math.max(0, bal));
+    var big = $("egBig"), sub = $("egSub"), verdict = $("egVerdict"), shortEl = $("egShort");
+    verdict.classList.remove("ok", "bad");
+    if (need === null || bal === null){
+      big.textContent = "—";
+      sub.textContent = "거주지역 · 면적 · 잔액을 입력하면 판정합니다.";
+      shortEl.textContent = "—";
+      shortEl.className = "";
+      return;
+    }
+    var short = Math.max(0, need - bal);
+    $("egShort").textContent = wonMan(short);
+    $("egShort").className = short > 0 ? "neg" : "pos";
+    if (short === 0){
+      verdict.classList.add("ok");
+      big.textContent = "충족";
+      sub.textContent = "필요 예치금 " + wonMan(need) + " · 현재 잔액 " + wonMan(bal) + (bal > need ? " (" + wonMan(bal - need) + " 여유)" : "");
+    } else {
+      verdict.classList.add("bad");
+      big.textContent = "부족 — " + wonMan(short) + " 더 필요";
+      sub.textContent = "필요 예치금 " + wonMan(need) + " · 현재 잔액 " + wonMan(bal);
+    }
+  }
+
+  // ============================================================ TAB 2 · 자금
+  function updateMoney(){
+    var price = numVal("mPrice") || 0;
+    var area = numVal("mArea");
+    var balcony = numVal("mBalcony") || 0;
+    var option = numVal("mOption") || 0;
+    var cash = numVal("mCash");
+    var jalloan = numVal("mJalloan") || 0;
+    var manualRate = numVal("mRate");
+
+    // echoes
+    $("mPriceEcho").textContent = price ? "= " + wonEok(price) : "";
+    $("mBalconyEcho").textContent = balcony ? "= " + wonEok(balcony) : "";
+    $("mOptionEcho").textContent = option ? "= " + wonEok(option) : "";
+    $("mCashEcho").textContent = cash !== null ? "= " + wonEok(cash) : "";
+    $("mJalloanEcho").textContent = jalloan ? "= " + wonEok(jalloan) : "";
+    var areaEcho = $("mAreaEcho");
+    if (area !== null && area > 0){
+      var isSmall = area <= 85;
+      if (manualRate !== null){
+        areaEcho.textContent = (isSmall ? "85㎡ 이하" : "85㎡ 초과") + " · 직접 입력 세율 " + manualRate + "% 적용";
+      } else {
+        areaEcho.textContent = (isSmall ? "85㎡ 이하 → 3.3%" : "85㎡ 초과 → 3.5%");
+      }
+    } else areaEcho.textContent = "";
+
+    var totalPrice = price + balcony + option;
+    var autoRate = (area !== null && area > 85) ? 3.5 : 3.3;
+    var rate = (manualRate !== null) ? manualRate : autoRate;
+
+    if (!price && !balcony && !option){
+      ["oTotal","oTax","oDeposit","oMidLoan","oMidSelf","oBalance","oGrand","oLoan","oNeed","tl1","tl2","tl3"].forEach(function(id){ $(id).textContent = "—"; });
+      $("oRateDesc").textContent = "적용 세율 —";
+      $("bigNeed").textContent = "—";
+      $("bigNeedEcho").textContent = "—";
+      $("mVerdictBig").textContent = "—";
+      $("mVerdictSub").textContent = "분양가를 입력하면 계산됩니다.";
+      $("moneyVerdict").className = "verdict";
+      return;
+    }
+
+    var taxBase = totalPrice;
+    var tax = Math.round(taxBase * rate / 100);
+    var deposit = Math.round(totalPrice * 0.1);
+    var midTotal = Math.round(totalPrice * 0.6);
+    var midLoan = Math.round(totalPrice * 0.4);
+    var midSelf = Math.round(totalPrice * 0.2);
+    var midOnce = Math.round(midSelf / 6);
+    var balance = Math.round(totalPrice * 0.3);
+    var grand = totalPrice + tax;
+    var loan = midLoan + jalloan;
+    var need = Math.max(0, grand - loan);
+    var left = (cash !== null) ? Math.max(0, cash - need) : 0;
+    var short = (cash !== null) ? Math.max(0, need - cash) : null;
+
+    $("oTotal").textContent = wonMan(totalPrice);
+    $("oRateDesc").textContent = "적용 세율 " + (Math.round(rate * 100) / 100) + "% · 과세표준 " + wonMan(taxBase);
+    $("oTax").textContent = wonMan(tax);
+    $("oDeposit").textContent = wonMan(deposit);
+    $("oMidLoan").textContent = wonMan(midLoan);
+    $("oMidSelf").textContent = wonMan(midSelf);
+    $("oMidSelfDesc").textContent = "1회차 " + wonMan(midOnce) + " × 6회";
+    $("oBalance").textContent = wonMan(balance);
+    $("oGrand").textContent = wonMan(grand);
+    $("oLoan").textContent = wonMan(loan);
+    $("oNeed").textContent = wonMan(need);
+    $("tl1").textContent = wonMan(deposit);
+    $("tl2").textContent = wonMan(midOnce);
+    $("tl3").textContent = wonMan(balance - jalloan + tax);
+
+    $("bigNeed").textContent = fmt(need);
+    $("bigNeedEcho").textContent = "= " + wonEok(need);
+    $("mCashOut").textContent = cash !== null ? wonMan(cash) : "—";
+    $("mNeedOut").textContent = wonMan(need);
+    $("mShortOut").textContent = short === null ? "—" : wonMan(short);
+    $("mLeftOut").textContent = short === null ? "—" : wonMan(left);
+    $("mDepCheck").textContent = cash === null ? "—" : (cash >= deposit ? "가능 (계약금 충족)" : "부족 — " + wonMan(deposit - cash) + " 부족");
+
+    var vBox = $("moneyVerdict"), vBig = $("mVerdictBig"), vSub = $("mVerdictSub");
+    vBox.className = "verdict";
+    if (short === null){
+      vBig.textContent = "보유 현금을 입력하세요";
+      vSub.textContent = "보유 현금을 넣으면 부족액을 바로 계산합니다.";
+    } else if (short > 0){
+      vBox.classList.add("bad");
+      vBig.textContent = "부족 — " + wonMan(short);
+      vSub.textContent = "보유 현금 " + wonMan(cash) + " · 준비할 현금 " + wonMan(need) + " (" + wonEok(short) + " 더 필요)";
+    } else {
+      vBox.classList.add("ok");
+      vBig.textContent = "충분 — 준비 가능";
+      vSub.textContent = "보유 현금 " + wonMan(cash) + " · 준비할 현금 " + wonMan(need) + (left > 0 ? " · 여유 " + wonMan(left) : "");
+    }
+  }
+
+  // ============================================================ TAB 3 · 단지 비교
+  function buildCplxCards(){
+    var host = $("cplxList");
+    host.innerHTML = "";
+    state.cplx.forEach(function(c, i){
+      var card = document.createElement("div");
+      card.className = "cplx";
+      card.dataset.idx = String(i);
+      card.innerHTML =
+        '<div class="cplx-head"><span class="idx">' + (i + 1) + '</span>' +
+          '<input type="text" class="c-name" aria-label="단지 ' + (i + 1) + ' 이름" placeholder="단지명 (예: ○○힐스테이트 84A)" value="' + esc(c.name) + '">' +
+        '</div>' +
+        '<div class="cplx-grid">' +
+          '<div class="mini"><label for="c' + i + 'price">분양가 (만 원)</label><input type="number" id="c' + i + 'price" class="c-price" inputmode="numeric" min="0" step="10" value="' + esc(c.price) + '"></div>' +
+          '<div class="mini"><label for="c' + i + 'market">주변시세 (만 원)</label><input type="number" id="c' + i + 'market" class="c-market" inputmode="numeric" min="0" step="10" value="' + esc(c.market) + '"></div>' +
+        '</div>' +
+        '<div class="sliders">' +
+          '<div class="sl"><div class="top"><label for="c' + i + 'station">역세권</label><output id="c' + i + 'stationOut">' + esc(c.station) + '</output></div><input type="range" id="c' + i + 'station" class="c-station" min="1" max="10" step="1" value="' + esc(c.station) + '" aria-label="단지 ' + (i + 1) + ' 역세권 점수"></div>' +
+          '<div class="sl"><div class="top"><label for="c' + i + 'school">학군</label><output id="c' + i + 'schoolOut">' + esc(c.school) + '</output></div><input type="range" id="c' + i + 'school" class="c-school" min="1" max="10" step="1" value="' + esc(c.school) + '" aria-label="단지 ' + (i + 1) + ' 학군 점수"></div>' +
+          '<div class="sl"><div class="top"><label for="c' + i + 'fit">추첨/가점 적합도</label><output id="c' + i + 'fitOut">' + esc(c.fit) + '</output></div><input type="range" id="c' + i + 'fit" class="c-fit" min="1" max="10" step="1" value="' + esc(c.fit) + '" aria-label="단지 ' + (i + 1) + ' 추첨·가점 적합도"></div>' +
+        '</div>' +
+        '<div class="cplx-auto" id="c' + i + 'auto"></div>';
+      host.appendChild(card);
+    });
+  }
+  function esc(s){
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function readCplxFromDom(){
+    var arr = [];
+    for (var i = 0; i < 5; i++){
+      var card = document.querySelector('.cplx[data-idx="' + i + '"]');
+      if (!card) { arr.push(state.cplx[i]); continue; }
+      arr.push({
+        name: card.querySelector(".c-name").value,
+        price: card.querySelector(".c-price").value,
+        market: card.querySelector(".c-market").value,
+        station: card.querySelector(".c-station").value,
+        school: card.querySelector(".c-school").value,
+        fit: card.querySelector(".c-fit").value
+      });
+    }
+    state.cplx = arr;
+    return arr;
+  }
+  function updateCompare(){
+    var cplx = readCplxFromDom();
+    var wRaw = [
+      numVal("wMargin") || 0, numVal("wPrice") || 0, numVal("wStation") || 0,
+      numVal("wSchool") || 0, numVal("wFit") || 0
+    ];
+    ["wMargin","wPrice","wStation","wSchool","wFit"].forEach(function(id){
+      $(id + "Out").textContent = (numVal(id) || 0) + "%";
+    });
+    var wSum = wRaw.reduce(function(a, b){ return a + b; }, 0);
+    var wn = $("wNote");
+    if (wSum <= 0){
+      wRaw = [20, 20, 20, 20, 20]; wSum = 100;
+      wn.innerHTML = "가중치 합계가 0이라 <b>모두 같게(20%씩)</b> 계산합니다.";
+    } else if (wSum === 100){
+      wn.innerHTML = "가중치 합계 <b>100%</b> · 입력한 비율 그대로 반영됩니다.";
+    } else {
+      wn.innerHTML = "가중치 합계 <b>" + wSum + "%</b> → 100% 기준으로 <b>자동 환산</b>합니다. (예: 안전마진 " + wRaw[0] + " → " + (wRaw[0] / wSum * 100).toFixed(1) + "%)";
+    }
+
+    // parse complexes
+    var items = cplx.map(function(c, i){
+      return {
+        idx: i, name: (c.name || "").trim(),
+        price: Number(c.price), market: Number(c.market),
+        station: Number(c.station), school: Number(c.school), fit: Number(c.fit),
+        priceStr: c.price, marketStr: c.market
+      };
+    });
+    var valid = items.filter(function(it){
+      return it.name !== "" && isFinite(it.price) && it.price > 0 && isFinite(it.market) && it.market > 0;
+    });
+    var validPrices = valid.map(function(it){ return it.price; });
+    var minPrice = validPrices.length ? Math.min.apply(null, validPrices) : 0;
+
+    items.forEach(function(it){
+      var autoEl = $("c" + it.idx + "auto");
+      if (!autoEl) return;
+      $("c" + it.idx + "stationOut").textContent = it.station;
+      $("c" + it.idx + "schoolOut").textContent = it.school;
+      $("c" + it.idx + "fitOut").textContent = it.fit;
+      if (it.name !== "" && isFinite(it.price) && it.price > 0 && isFinite(it.market) && it.market > 0){
+        it.margin = (it.market - it.price) / it.market;
+        it.marginScore = Math.round(clamp(5 + it.margin * 20, 0, 10) * 10) / 10;
+        it.priceScore = (minPrice > 0) ? Math.round((10 * minPrice / it.price) * 10) / 10 : 0;
+        var mTxt = (it.margin >= 0 ? "+" : "") + (it.margin * 100).toFixed(1) + "%";
+        autoEl.innerHTML =
+          '<span class="pill ' + (it.margin >= 0 ? "pos" : "neg") + '">안전마진 ' + mTxt + '</span>' +
+          '<span class="pill">안전마진 점수 ' + it.marginScore.toFixed(1) + '</span>' +
+          '<span class="pill">분양가 점수 ' + it.priceScore.toFixed(1) + '</span>' +
+          '<span class="pill">분양가 ' + wonEok(it.price) + ' · 주변시세 ' + wonEok(it.market) + '</span>';
+      } else {
+        it.margin = null;
+        autoEl.innerHTML = '<span class="pill">단지명·분양가·주변시세를 입력하면 자동 점수가 나옵니다</span>';
+      }
+    });
+
+    // score valid ones
+    var scored = valid.map(function(it){
+      var s = it.marginScore * wRaw[0] + it.priceScore * wRaw[1] + it.station * wRaw[2] +
+              it.school * wRaw[3] + it.fit * wRaw[4];
+      it.score = Math.round((s / wSum) * 100) / 10;
+      it.verdict = it.score >= 75 ? "강력 추천" : it.score >= 60 ? "검토 추천" : it.score >= 45 ? "보류" : "패스";
+      return it;
+    });
+    scored.sort(function(a, b){ return (b.score - a.score) || (a.idx - b.idx); });
+
+    var list = $("rankList");
+    list.innerHTML = "";
+    if (scored.length === 0){
+      list.innerHTML = '<div class="rank-empty">단지명·분양가·주변시세를 입력하면 여기에 1위부터 순위가 표시됩니다.</div>';
+      $("rankTopName").textContent = "—";
+      $("rankTopScore").textContent = "—";
+      $("rankTopScore").className = "grade g-top";
+    } else {
+      scored.forEach(function(it, k){
+        var rank = k + 1;
+        var row = document.createElement("div");
+        row.className = "rk" + (rank === 1 ? " first" : "");
+        var vdClass = it.score >= 75 ? "v1" : it.score >= 60 ? "v2" : "";
+        var marginTxt = (it.margin >= 0 ? "+" : "") + (it.margin * 100).toFixed(1) + "%";
+        row.innerHTML =
+          '<div class="no">' + rank + '</div>' +
+          '<div><div class="nm">' + esc(it.name) + '</div>' +
+          '<div class="meta">안전마진 ' + marginTxt + ' · 역세권 ' + it.station + ' · 학군 ' + it.school + ' · 적합도 ' + it.fit + '</div>' +
+          '<div class="scbar"><i style="width:' + Math.max(0, Math.min(100, it.score)) + '%"></i></div></div>' +
+          '<div class="sc"><div class="pt">' + it.score.toFixed(1) + '</div><div class="vd ' + vdClass + '">' + it.verdict + '</div></div>';
+        list.appendChild(row);
+      });
+      var top = scored[0];
+      $("rankTopName").textContent = top.name;
+      $("rankTopScore").textContent = "1위 · " + top.score.toFixed(1) + "점 · " + top.verdict;
+      $("rankTopScore").className = "grade " + (top.score >= 75 ? "g-top" : (top.score < 45 ? "g-low" : ""));
+    }
+  }
+
+  // ============================================================ tabs
+  function activateTab(name, focus){
+    state.activeTab = name;
+    var tabs = document.querySelectorAll('.tab');
+    tabs.forEach(function(t){
+      var on = (t.dataset.tab === name);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    ["score","money","compare"].forEach(function(n){
+      var p = $("panel-" + n);
+      if (p) p.classList.toggle("active", n === name);
+    });
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+    saveState();
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener("click", function(){ activateTab(t.dataset.tab, false); });
+    t.addEventListener("keydown", function(e){
+      var order = ["score","money","compare"];
+      var i = order.indexOf(t.dataset.tab);
+      if (e.key === "ArrowRight"){ e.preventDefault(); activateTab(order[(i + 1) % order.length], true); }
+      if (e.key === "ArrowLeft"){ e.preventDefault(); activateTab(order[(i + order.length - 1) % order.length], true); }
+      if (e.key === "Home"){ e.preventDefault(); activateTab(order[0], true); }
+      if (e.key === "End"){ e.preventDefault(); activateTab(order[order.length - 1], true); }
+    });
+  });
+
+  // ============================================================ events
+  var scoreInputs = ["birth","marriage","disposed","notice","family","acct","spouseAcct","egRegion","egArea","egBalance"];
+  scoreInputs.forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function(){ updateScore(); saveState(); });
+    el.addEventListener("change", function(){ updateScore(); saveState(); });
+  });
+  function stepFam(delta){
+    var el = $("family");
+    var n = clamp(Math.round(numVal("family") || 0) + delta, 0, 6);
+    el.value = String(n);
+    updateScore(); saveState();
+  }
+  $("famMinus").addEventListener("click", function(){ stepFam(-1); });
+  $("famPlus").addEventListener("click", function(){ stepFam(1); });
+
+  var moneyInputs = ["mPrice","mArea","mBalcony","mOption","mCash","mJalloan","mRate"];
+  moneyInputs.forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function(){ updateMoney(); saveState(); });
+    el.addEventListener("change", function(){ updateMoney(); saveState(); });
+  });
+
+  var weightInputs = ["wMargin","wPrice","wStation","wSchool","wFit"];
+  weightInputs.forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function(){ updateCompare(); saveState(); });
+  });
+
+  // cplx list delegation
+  $("cplxList").addEventListener("input", function(e){
+    updateCompare(); saveState();
+  });
+  $("cplxList").addEventListener("change", function(){
+    updateCompare(); saveState();
+  });
+
+  $("loadExample").addEventListener("click", function(){
+    state.cplx = JSON.parse(JSON.stringify(DEFAULT_CPLX));
+    buildCplxCards(); updateCompare(); saveState(); toast("예시 값 5곳을 불러왔습니다.");
+  });
+  $("clearCplx").addEventListener("click", function(){
+    state.cplx = [
+      { name: "", price: "", market: "", station: "5", school: "5", fit: "5" },
+      { name: "", price: "", market: "", station: "5", school: "5", fit: "5" },
+      { name: "", price: "", market: "", station: "5", school: "5", fit: "5" },
+      { name: "", price: "", market: "", station: "5", school: "5", fit: "5" },
+      { name: "", price: "", market: "", station: "5", school: "5", fit: "5" }
+    ];
+    buildCplxCards(); updateCompare(); saveState(); toast("단지 입력을 비웠습니다.");
+  });
+
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+  $("resetAll").addEventListener("click", function(){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    Object.keys(DEFAULTS).forEach(function(id){ if ($(id)) $(id).value = DEFAULTS[id]; });
+    state.cplx = JSON.parse(JSON.stringify(DEFAULT_CPLX));
+    buildCplxCards();
+    updateScore(); updateMoney(); updateCompare(); saveState();
+    toast("예시 값으로 되돌렸습니다.");
+  });
+
+  // ============================================================ init
+  loadState();
+  buildCplxCards();
+  updateScore();
+  updateMoney();
+  updateCompare();
+  if (state.activeTab && ["score","money","compare"].indexOf(state.activeTab) >= 0 && state.activeTab !== "score"){
+    activateTab(state.activeTab, false);
+  }
+  // 테스트·외부 연동용 읽기 전용 핸들 (계산 로직을 그대로 노출하지 않고 현재 화면값만 제공)
+  window.__minissTool = {
+    version: "1.0",
+    getScores: function(){
+      return {
+        total: $("scoreTotal").textContent,
+        grade: $("scoreGrade").textContent,
+        house: $("bHouse").textContent,
+        family: $("bFam").textContent,
+        acct: $("bAcct").textContent,
+        eg: { need: $("egNeed").textContent, big: $("egBig").textContent, short: $("egShort").textContent }
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
