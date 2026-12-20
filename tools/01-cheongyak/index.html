@@ -302,7 +302,7 @@
     <p class="lede">가점·자금·단지 비교를 <b>한 화면에서</b> 계산합니다. 파란 칸에 숫자를 넣으면 결과가 <b>바로</b> 바뀝니다.</p>
     <div class="meta">청약 가점 84점 만점 · 취득세 85㎡ 기준 3.3% / 3.5% · 5개 단지 가중 랭킹 &nbsp;|&nbsp; litt.ly/miniss</div>
     <div class="legend">
-      <span class="chip"><span class="sw in"></span>파랑 칸 = 내가 입력</span>
+      <span class="chip"><span class="sw in"></span>파란 칸 = 내가 입력</span>
       <span class="chip"><span class="sw out"></span>검정 칸 = 자동 계산</span>
       <span class="chip">입력값은 이 기기에만 저장됩니다</span>
     </div>
@@ -344,7 +344,7 @@
         </div>
 
         <div class="block">
-          <h2 class="section-title">STEP 2 · 부양가족수 <span class="max">최대 35점</span></h2>
+          <h2 class="section-title">STEP 2 · 부양가족 수 <span class="max">최대 35점</span></h2>
           <p class="section-sub">본인 제외, 공고일 현재 <b>같은 등본</b>에 있는 세대원 수. (배우자는 등본이 달라도 포함 · 미혼 자녀만)</p>
           <div class="field">
             <label for="family">부양가족 수 (본인 제외)</label>
@@ -373,7 +373,7 @@
         </div>
 
         <div class="block">
-          <h2 class="section-title">STEP 5 · 청약 예치금 충족 판정 <span class="max">민영주택 기준</span></h2>
+          <h2 class="section-title">STEP 4 · 청약 예치금 충족 판정 <span class="max">민영주택 기준</span></h2>
           <p class="section-sub">예치금은 주택 소재지가 아니라 <b>내 주민등록 거주지</b> 기준! 공고일 현재 잔액으로 판정합니다.</p>
           <div class="field two">
             <div>
@@ -418,7 +418,7 @@
           </div>
           <ul class="breakdown">
             <li><span class="k"><i style="background:var(--wine)"></i>무주택기간</span><span class="d" id="bHouseDesc"></span><span class="v" id="bHouse">0점</span></li>
-            <li><span class="k"><i style="background:var(--red)"></i>부양가족수</span><span class="d" id="bFamDesc"></span><span class="v" id="bFam">0점</span></li>
+            <li><span class="k"><i style="background:var(--red)"></i>부양가족 수</span><span class="d" id="bFamDesc"></span><span class="v" id="bFam">0점</span></li>
             <li><span class="k"><i style="background:#C99A3B"></i>청약통장</span><span class="d" id="bAcctDesc"></span><span class="v" id="bAcct">0점</span></li>
           </ul>
           <div class="calc-note" id="scoreNote" aria-live="polite">계산 메모가 여기에 표시됩니다.</div>
@@ -437,7 +437,7 @@
       <summary>점수 기준표 보기 (무주택기간 · 부양가족 · 청약통장 · 예치금)</summary>
       <div class="body">
         <p><b>무주택기간 (최대 32점)</b> — 1년 미만 2점, 1년 이상~2년 미만 4점 … 14년 이상~15년 미만 30점, 15년 이상 32점. 만 30세 미만 미혼은 0점.</p>
-        <p><b>부양가족수 (최대 35점)</b> — 0명 5점, 1명 10점, 2명 15점, 3명 20점, 4명 25점, 5명 30점, 6명 이상 35점.</p>
+        <p><b>부양가족 수 (최대 35점)</b> — 0명 5점, 1명 10점, 2명 15점, 3명 20점, 4명 25점, 5명 30점, 6명 이상 35점.</p>
         <p><b>청약통장 가입기간 (최대 17점)</b> — 6개월 미만 1점, 6개월~1년 미만 2점, 1년 이상~2년 미만 3점 … 14년 이상~15년 미만 16점, 15년 이상 17점. 배우자 통장은 50% 기간으로 최대 3점 합산(합계 17점 상한).</p>
         <table class="ref-t" aria-label="예치금 기준표">
           <thead><tr><th>거주지역</th><th>85㎡ 이하</th><th>102㎡ 이하</th><th>135㎡ 이하</th><th>모든 면적</th></tr></thead>
@@ -579,7 +579,7 @@
         </div>
 
         <div class="block" style="padding-bottom:16px">
-          <h2 class="section-title">STEP 2 · 후보 단지 5곳 입력 <span class="max">파랑 칸 입력</span></h2>
+          <h2 class="section-title">STEP 2 · 후보 단지 5곳 입력 <span class="max">파란 칸 입력</span></h2>
           <p class="section-sub">분양가·주변시세는 <b>같은 면적(예: 전용 84㎡)</b> 기준으로 넣으세요. 기본값은 예시입니다.</p>
           <div class="btn-row" style="margin:0 0 12px">
             <button type="button" class="btn ghost" id="loadExample">예시 값 불러오기</button>
@@ -613,10 +613,10 @@
   </section>
   </main>
 
-  <aside class="ms-cta" aria-label="정식판·전체 가이드 안내">
-    <div class="ms-cta-t">이 페이지는 무료 체험판입니다. 정식판(엑셀 4시트 + 전체 기능)과 청약 워크북은 리틀리에서 만나보세요.
+  <aside class="ms-cta" aria-label="청약 워크북·상담 안내">
+    <div class="ms-cta-t">이 페이지는 무료 체험판입니다. 정식판(엑셀 4시트 + 전체 기능)은 출시 준비 중이고, 청약 워크북과 1:1 상담은 리틀리에서 만나보세요.
       <small>다른 무료 도구와 실전 가이드도 미니쓰 카탈로그에 모아 두었습니다.</small></div>
-    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">정식판·전체 가이드 보기 → litt.ly/miniss</a>
+    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 청약 워크북·상담 보기 → litt.ly/miniss</a>
   </aside>
 
   <footer class="foot">

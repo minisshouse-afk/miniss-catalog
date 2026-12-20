@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연봉·자산별 내집마련 5단계 테크트리 진단기 | 미니쓰 부동산 분석 노트</title>
+<meta name="description" content="나이·혼인·자녀·가구 연봉·가용 종잣돈·거주 지역·무주택 여부를 넣으면, 지금 내 위치를 5단계 테크트리 중 어디인지 찍어 주고 현실 가능한 예산 범위·맞는 청약/대출 경로·다음 6개월 체크리스트를 정리해 주는 진단기.">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-d:#F1E7D6;
+    --card:#FFFCF5;
+    --line:#DBCDB6;
+    --rule:rgba(219,205,182,.55);
+    --wine:#5C1628;
+    --wine-m:#6E1D32;
+    --wine-d:#3D111C;
+    --ink:#2A2523;
+    --sub:#6B6157;
+    --muted:#9C8F82;
+    --red:#C92A2A;
+    --red-d:#A81E1E;
+    --wash:#F6E3DE;
+    --wash-d:#EFD3CB;
+    --green:#1B6E3C;
+    --green-l:#E6F3EA;
+    --shadow:0 10px 28px rgba(61,17,28,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent 46px, rgba(201,42,42,.13) 46px, rgba(201,42,42,.13) 48px, transparent 48px),
+      repeating-linear-gradient(transparent 0, transparent 43px, var(--rule) 44px);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:18px;
+    line-height:1.58;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 90px 66px;}
+  @media (max-width:760px){
+    body{background-image:repeating-linear-gradient(transparent 0, transparent 43px, var(--rule) 44px);}
+    .wrap{padding:0 14px 70px;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 12px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--wine);font-size:17px;letter-spacing:-.01em;flex-wrap:wrap;}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;flex:none;}
+  .brand .edition{margin-left:auto;background:var(--wine);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px;font-weight:700;letter-spacing:0;}
+  h1{font-size:clamp(31px,5vw,49px);line-height:1.16;letter-spacing:-.03em;color:var(--wine-d);margin:14px 0 8px;font-weight:900;}
+  h1 .pen{display:inline-block;color:var(--red);font-size:.42em;vertical-align:middle;margin-left:10px;transform:rotate(-3deg);border-bottom:3px double var(--red);padding-bottom:2px;white-space:nowrap;}
+  .lede{font-size:19px;color:var(--ink);margin:0 0 10px;max-width:840px;}
+  .lede b{background:linear-gradient(transparent 62%, var(--wash-d) 62%);}
+  .meta{font-size:14px;color:var(--sub);word-break:keep-all;}
+  .meta a{color:var(--wine);font-weight:800;text-decoration:none;border-bottom:2px solid var(--wash-d);}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;}
+  .preset-label{font-size:13.5px;font-weight:800;color:var(--red);letter-spacing:.01em;margin-right:2px;}
+  .preset{
+    font:inherit;font-size:15px;font-weight:800;cursor:pointer;color:var(--wine);
+    background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;
+    box-shadow:0 2px 0 rgba(219,205,182,.45);
+  }
+  .preset:hover{border-color:var(--wine);}
+  .preset.active{background:var(--wine);border-color:var(--wine);color:#fff;}
+  .preset:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;}
+
+  /* ---------- layout ---------- */
+  .grid-2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:start;}
+  @media (max-width:940px){ .grid-2{grid-template-columns:minmax(0,1fr);} }
+  .col-input,.col-result{min-width:0;display:grid;gap:14px;}
+
+  .block{
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:16px 16px 14px;box-shadow:0 3px 0 rgba(219,205,182,.45);min-width:0;
+  }
+  .block.accent{border-color:var(--wine);box-shadow:var(--shadow);}
+  .section-title{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:19px;font-weight:900;color:var(--wine);margin:0 0 10px;letter-spacing:-.02em;
+  }
+  .section-title .max{font-size:13.5px;font-weight:800;color:var(--red);background:var(--wash);padding:2px 10px;border-radius:999px;}
+  .section-sub{font-size:14px;color:var(--sub);margin:-4px 0 10px;}
+
+  /* ---------- form ---------- */
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;}
+  @media (max-width:470px){ .form-grid{grid-template-columns:minmax(0,1fr);} }
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .field.wide{grid-column:1 / -1;}
+  .flabel{font-size:14px;font-weight:900;color:var(--wine);letter-spacing:-.01em;}
+  .flabel .hint{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:4px;}
+  select, .num-input{
+    width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:700;color:var(--wine-d);
+    background:#FFFDF8;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;
+  }
+  select{appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg, transparent 50%, var(--wine) 50%), linear-gradient(135deg, var(--wine) 50%, transparent 50%);
+    background-position:calc(100% - 18px) 23px, calc(100% - 13px) 23px;
+    background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-right:34px;
+  }
+  .num-wrap{position:relative;}
+  .num-wrap .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:800;color:var(--muted);pointer-events:none;}
+  .num-wrap .num-input{padding-right:52px;text-align:right;}
+  .help{font-size:12.5px;color:var(--muted);line-height:1.4;}
+  .baby-opts{display:flex;flex-direction:column;gap:6px;background:var(--wash);border-radius:12px;padding:9px 12px;}
+  .baby-opts[hidden]{display:none;}
+  .cbline{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;color:var(--wine-d);line-height:1.4;cursor:pointer;}
+  .cbline input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--wine);}
+  .form-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}
+  .btn{
+    font:inherit;font-weight:900;font-size:16px;cursor:pointer;border-radius:13px;padding:10px 14px;min-height:48px;
+  }
+  .btn.primary{background:var(--wine);border:2px solid var(--wine);color:#fff;box-shadow:0 3px 0 rgba(61,17,28,.25);}
+  .btn.ghost{background:var(--card);border:2px solid var(--line);color:var(--wine);}
+  .btn.ghost:hover{border-color:var(--wine);}
+  .saved{margin-left:auto;font-size:12.5px;color:var(--green);font-weight:800;}
+
+  /* ---------- stage card ---------- */
+  .stage-card{background:var(--card);}
+  .stage-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:900;
+    font-size:15px;border-radius:999px;padding:5px 14px;letter-spacing:0;
+  }
+  .stage-name{font-size:clamp(26px,4vw,36px);font-weight:900;color:var(--wine-d);letter-spacing:-.03em;line-height:1.18;margin:6px 0 4px;}
+  .stage-desc{font-size:16.5px;color:var(--ink);margin:0 0 10px;word-break:keep-all;}
+  .stage-why{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+  .why-chip{font-size:13px;font-weight:800;color:var(--wine);background:#FBF3E4;border:1px solid var(--line);border-radius:999px;padding:3px 10px;}
+  .stage-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 8px;}
+  .step{
+    position:relative;border:1.5px solid var(--line);border-radius:12px;background:#FFFDF8;
+    padding:8px 4px 7px;text-align:center;min-width:0;
+  }
+  .step .snum{display:block;font-size:13px;font-weight:900;color:var(--muted);line-height:1.2;}
+  .step .slabel{display:block;font-size:11.5px;font-weight:800;color:var(--sub);line-height:1.28;word-break:keep-all;margin-top:2px;}
+  .step.past{background:var(--wash);border-color:var(--wash-d);}
+  .step.past .snum,.step.past .slabel{color:var(--wine);}
+  .step.now{background:var(--wine);border-color:var(--wine);box-shadow:0 4px 12px rgba(92,22,40,.28);}
+  .step.now .snum,.step.now .slabel{color:#fff;}
+  .step.now::after{content:"지금";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    background:var(--red);color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;white-space:nowrap;}
+  .stage-bar{margin-top:16px;}
+  @media (max-width:420px){ .step .slabel{font-size:10.5px;} }
+  .stage-note{font-size:14px;color:var(--sub);margin:6px 0 0;word-break:keep-all;}
+
+  /* ---------- budget ---------- */
+  .budget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;}
+  @media (max-width:520px){ .budget-grid{grid-template-columns:minmax(0,1fr);} }
+  .bstat{background:var(--wash);border-radius:14px;padding:12px 13px;border-left:5px solid var(--red);min-width:0;}
+  .bstat.rent{background:#FBF3E4;border-left-color:var(--wine);}
+  .bstat .blabel{font-size:13px;font-weight:900;color:var(--wine);}
+  .bstat .bval{font-size:clamp(21px,3.2vw,27px);font-weight:900;color:var(--wine-d);letter-spacing:-.02em;line-height:1.22;margin:2px 0 2px;word-break:keep-all;}
+  .bstat .bsub{font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all;}
+  .breakdown{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;}
+  .breakdown li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink);line-height:1.48;word-break:keep-all;}
+  .breakdown li::before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+  .disclaimer{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0;border-top:1px dashed var(--line);padding-top:8px;word-break:keep-all;}
+
+  /* ---------- strategies ---------- */
+  .strat{
+    display:flex;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 12px 10px;
+    background:#FFFDF8;margin-bottom:10px;min-width:0;
+  }
+  .strat:last-of-type{margin-bottom:0;}
+  .strat .rank{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;
+    font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;
+  }
+  .strat:nth-child(1) .rank{background:var(--red);}
+  .strat-body{min-width:0;flex:1;}
+  .strat-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+  .strat h4{margin:0;font-size:18.5px;font-weight:900;color:var(--wine-d);letter-spacing:-.02em;line-height:1.3;word-break:keep-all;}
+  .strat .tag{flex:none;font-size:12px;font-weight:900;color:var(--wine);background:var(--wash);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:3px;}
+  .strat .why{margin:4px 0 6px;font-size:15px;color:var(--ink);line-height:1.5;word-break:keep-all;}
+  .strat .terms{list-style:none;margin:0;padding:0;display:grid;gap:3px;}
+  .strat .terms li{position:relative;padding-left:13px;font-size:13.8px;color:var(--sub);line-height:1.42;word-break:keep-all;}
+  .strat .terms li::before{content:"·";position:absolute;left:2px;top:-1px;font-weight:900;color:var(--red);font-size:16px;}
+  .other{margin-top:10px;font-size:13.5px;color:var(--sub);line-height:1.5;word-break:keep-all;}
+  .other b{color:var(--wine);}
+
+  /* ---------- checklist ---------- */
+  .chk{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 4px;border-bottom:1px solid var(--rule);
+    font-size:16px;line-height:1.5;cursor:pointer;word-break:keep-all;
+  }
+  .chk:first-child{border-top:2px solid var(--wine);}
+  .chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--red);}
+  .chk input:checked + span{color:var(--muted);text-decoration:line-through;}
+  .chk-tiny{font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+
+  /* ---------- tools ---------- */
+  .tools{display:grid;gap:8px;margin-bottom:10px;}
+  .tool{display:flex;gap:8px;align-items:baseline;background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13.5px;color:var(--sub);line-height:1.4;word-break:keep-all;}
+  .tool b{color:var(--wine);font-size:14.5px;white-space:nowrap;}
+  .go{
+    display:block;text-align:center;background:var(--red);color:#fff;font-weight:900;font-size:16.5px;text-decoration:none;
+    border-radius:13px;padding:12px 14px;box-shadow:0 4px 0 rgba(0,0,0,.16);word-break:keep-all;
+  }
+  .go:hover{background:var(--red-d);}
+
+  .footer-note{font-size:13.5px;color:var(--sub);margin:18px 0 0;line-height:1.6;word-break:keep-all;}
+  .footer-note b{color:var(--wine);}
+  .credit{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);}
+  .credit a{color:var(--wine);font-weight:800;text-decoration:none;}
+
+  .print-only{display:none;}
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .wrap{padding:0;max-width:none;}
+    .hero,.col-input,.saved,.go,.print-hide{display:none !important;}
+    .grid-2{display:block;}
+    .col-result{display:block;}
+    .block{box-shadow:none;break-inside:avoid;margin-bottom:10px;border-color:#999;}
+    .stage-bar{margin-top:16px;}
+    .print-only{display:block;margin:0 0 10px;}
+    .print-only h1{font-size:20pt;margin:0;}
+    .print-only p{font-size:9.5pt;color:#555;margin:2px 0 0;}
+    .chk input{width:16px;height:16px;}
+  }
+
+/* ===== 미니쓰 카탈로그 연동 바 (added) ===== */
+.ms-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0 2px;}
+.ms-backlink{display:inline-flex;align-items:center;gap:6px;background:#5C1628;color:#FFF9EF;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.3;padding:10px 16px;border-radius:999px;box-shadow:0 8px 16px -10px rgba(61,17,28,.7);border:1.5px solid #5C1628;}
+.ms-backlink:hover,.ms-backlink:focus-visible{background:#6E1D32;border-color:#6E1D32;}
+.ms-toplink{font-size:13.5px;font-weight:800;color:#5C1628;text-decoration:none;border-bottom:1.5px solid rgba(92,22,40,.35);padding:4px 2px;}
+.ms-toplink:hover{color:#C92A2A;border-color:#C92A2A;}
+.ms-cta{margin:20px 0 6px;background:#FFF9EF;border:1.5px dashed #5C1628;border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;}
+.ms-cta-t{font-weight:800;color:#3D111C;font-size:16px;line-height:1.5;word-break:keep-all;flex:1 1 300px;}
+.ms-cta-t small{display:block;margin-top:3px;font-weight:500;color:#6B6157;font-size:13px;}
+.ms-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.3;padding:12px 18px;border-radius:12px;box-shadow:0 8px 16px -10px rgba(168,30,30,.7);}
+.ms-cta-btn:hover,.ms-cta-btn:focus-visible{background:#A81E1E;}
+@media (max-width:520px){.ms-cta-btn{width:100%;}}
+@media print{.ms-topbar,.ms-cta{display:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ms-topbar" aria-label="미니쓰 부동산 전체 상품 이동">
+    <a class="ms-backlink" href="../../index.html">← 전체 상품 목록으로</a>
+    <a class="ms-toplink" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리 스토어 ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="brand"><span class="dot"></span>미니쓰 부동산 · 분석 노트 <span class="edition">진단기 · 2026.12 기준</span></div>
+    <h1>내 연봉·자산으로 보는<br>내집마련 테크트리<span class="pen">5단계 진단</span></h1>
+    <p class="lede">나이·혼인·자녀·연봉·종잣돈·사는 지역만 넣으면, 지금 내 위치가 <b>5단계 테크트리</b> 중 어디인지 찍어 주고 — <b>현실 가능한 예산 범위, 맞는 청약·대출 경로, 다음 6개월 할 일</b>을 정리해 드려요.</p>
+    <div class="presets" id="presets">
+      <span class="preset-label">예시로 먼저 보기</span>
+      <button class="preset" type="button" data-preset="a">🧑 20대 사회초년생</button>
+      <button class="preset" type="button" data-preset="b">💍 30대 신혼부부</button>
+      <button class="preset" type="button" data-preset="c">🏠 40대 갈아타기</button>
+    </div>
+    <div class="meta">입력 내용은 이 브라우저에만 자동 저장돼요 · 결과 인쇄·PDF 저장 가능 &nbsp;|&nbsp; <a href="https://litt.ly/miniss" target="_blank" rel="noopener">litt.ly/miniss</a></div>
+  </header>
+
+  <main class="grid-2">
+    <!-- ================= INPUT ================= -->
+    <section class="col-input" aria-label="내 조건 입력">
+      <div class="block accent">
+        <div class="section-title">내 조건 입력 <span class="max">6가지만 고르세요</span></div>
+        <p class="section-sub">숫자는 ‘만 원’ 단위로 넣으세요. 예: 연봉 5,000만 원 → 5000</p>
+        <div class="form-grid" id="form">
+          <label class="field">
+            <span class="flabel">연령대</span>
+            <select id="age">
+              <option value="20">20대 (20~29세)</option>
+              <option value="30">30대 (30~39세)</option>
+              <option value="40">40대 (40~49세)</option>
+              <option value="50">50대 이상</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="flabel">혼인·자녀 상태</span>
+            <select id="status">
+              <option value="single">미혼</option>
+              <option value="newlywed">신혼 (혼인 7년 이내)</option>
+              <option value="baby">신생아·다자녀</option>
+              <option value="married">기혼 (그 외)</option>
+            </select>
+          </label>
+
+          <div class="field wide baby-opts" id="babyOpts" hidden>
+            <label class="cbline"><input type="checkbox" id="infant" checked><span>2세 미만 자녀가 있어요 (태아·입양 포함) — 신생아 특공·신생아 특례대출 대상</span></label>
+            <label class="cbline"><input type="checkbox" id="multi"><span>미성년 자녀가 2명 이상이에요 — 다자녀 특공 대상</span></label>
+          </div>
+
+          <label class="field">
+            <span class="flabel">가구 연봉 <span class="hint">부부 합산 · 만 원</span></span>
+            <div class="num-wrap"><input class="num-input" id="income" type="number" inputmode="numeric" min="0" step="100" value="3600" aria-label="가구 연봉 (만 원)"><span class="unit">만 원</span></div>
+          </label>
+          <label class="field">
+            <span class="flabel">연봉 기준</span>
+            <select id="incomeType">
+              <option value="gross">세전 (연봉 그대로)</option>
+              <option value="net">세후 (실수령액)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="flabel">가용 종잣돈 <span class="hint">만 원</span></span>
+            <div class="num-wrap"><input class="num-input" id="assets" type="number" inputmode="numeric" min="0" step="100" value="600" aria-label="가용 종잣돈 (만 원)"><span class="unit">만 원</span></div>
+            <span class="help">비상금 6개월은 빼고, 집·전세에 쓸 수 있는 현금</span>
+          </label>
+          <label class="field">
+            <span class="flabel">거주 지역</span>
+            <select id="region">
+              <option value="seoul">서울</option>
+              <option value="metro">경기·인천</option>
+              <option value="local">지방 (광역시·도)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="flabel">무주택 여부</span>
+            <select id="owner">
+              <option value="none">무주택</option>
+              <option value="one">유주택 (1주택 보유)</option>
+            </select>
+          </label>
+          <div class="field"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="printBtn" type="button">🖨️ 결과 인쇄 · PDF 저장</button>
+          <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
+          <span class="saved" id="saved" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="section-title" style="font-size:17px;">이 진단은 이렇게 봅니다</div>
+        <ul class="breakdown" style="margin-bottom:0;">
+          <li><b>5단계</b>: ① 기반·종잣돈 → ② 청년·공공임대·전세 안전망 → ③ 첫 청약·생애최초 → ④ 수도권 내집마련·매매 → ⑤ 갈아타기·자산 안정</li>
+          <li><b>예산</b>: 가용 종잣돈 + 소득(DSR 40%·스트레스 금리) + LTV·가격구간 한도(6·4·2억) + 정책대출 한도를 함께 계산한 <b>추정치</b>예요.</li>
+          <li><b>기준 시각</b>: 2026년 12월. 신생아 특공 분리(2026.6.15), 2026.11.24 개정 주택공급에 관한 규칙, 부부 동시청약은 먼저 접수한 쪽이 유효, 중기청 대출 종료→청년전용 버팀목 통합을 반영했어요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section class="col-result" id="result" aria-label="진단 결과">
+      <div class="print-only">
+        <h1>내집마련 5단계 테크트리 진단 결과</h1>
+        <p>미니쓰 부동산 · 2026.12 기준 · litt.ly/miniss</p>
+      </div>
+
+      <!-- 1. 단계 -->
+      <div class="block accent stage-card" id="stageCard">
+        <div class="section-title">지금 내 위치 <span class="max" id="stageBadge">진단 중</span></div>
+        <div class="stage-name" id="stageName">—</div>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="stage-why" id="stageWhy"></div>
+        <div class="stage-bar" id="stageBar" aria-label="5단계 테크트리"></div>
+        <p class="stage-note" id="stageNote"></p>
+      </div>
+
+      <!-- 2. 예산 -->
+      <div class="block budget-card" id="budgetCard">
+        <div class="section-title">현실 가능 예산 범위 <span class="max">보수 ~ 표준</span></div>
+        <div class="budget-grid">
+          <div class="bstat">
+            <div class="blabel">매매 가능 금액 (보수 ~ 표준)</div>
+            <div class="bval" id="buyRange">—</div>
+            <div class="bsub" id="buySub"></div>
+          </div>
+          <div class="bstat rent">
+            <div class="blabel">전세 보증금 여유 (정책대출 기준)</div>
+            <div class="bval" id="rentRange">—</div>
+            <div class="bsub" id="rentSub"></div>
+          </div>
+        </div>
+        <ul class="breakdown" id="budgetDetail"></ul>
+        <p class="disclaimer">※ 이 금액은 공개된 2026.12 기준 규제와 정책대출 조건으로 계산한 <b>추정치</b>예요. 실제 한도는 금융기관 심사(신용점수·기존 대출·소득 증빙·담보 평가)에 따라 달라질 수 있으니, 반드시 <b>금융기관의 실제 한도 확인</b>을 하세요. 법률·세무 자문이 아닙니다.</p>
+      </div>
+
+      <!-- 3. 전략 -->
+      <div class="block" id="strategyCard">
+        <div class="section-title">지금 나에게 맞는 1~3순위 주거 전략</div>
+        <div id="strategyList"></div>
+        <div class="other" id="otherPrograms"></div>
+      </div>
+
+      <!-- 4. 체크리스트 -->
+      <div class="block" id="checkCard">
+        <div class="section-title">다음 6개월 실행 체크리스트 <span class="max" id="checkCount">—</span></div>
+        <div id="checklist"></div>
+        <p class="chk-tiny">체크한 내용은 이 브라우저에 자동 저장돼요.</p>
+      </div>
+
+      <!-- 5. 도구 -->
+      <div class="block" id="toolsCard">
+        <div class="section-title">함께 보면 좋은 미니쓰 도구 · 상담</div>
+        <div class="tools">
+          <div class="tool"><b>왕초보 용어 30초 번역기</b><span>공고문 용어가 막히면 여기서 30초 번역</span></div>
+          <div class="tool"><b>청약 의사결정 도구</b><span>가점·자금·5개 단지 비교를 한 화면에서(무료 체험판)</span></div>
+          <div class="tool"><b>우리집 유지비 계산표</b><span>취득 후 관리비·재산세·대출 점검(무료 도구)</span></div>
+        </div>
+        <a class="go" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 자료·워크북·1:1 상담 보기 → litt.ly/miniss</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="ms-cta" aria-label="리틀리 워크북·상담 안내">
+    <div class="ms-cta-t">이 진단은 무료예요. 진단 결과를 가지고 리틀리에서 청약 워크북·1:1 상담으로 이어 가 보세요.
+      <small>입력한 내용은 이 브라우저에만 저장됩니다. 다른 무료 도구와 전체 상품 목록도 미니쓰 카탈로그에 모아 두었습니다.</small></div>
+    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 워크북·상담 보기 → litt.ly/miniss</a>
+  </aside>
+
+  <p class="footer-note">이 진단기는 일반적인 제도 안내를 바탕으로 한 <b>참고 도구</b>예요. 청약 자격·분양가·대출 한도·세금은 해당 단지의 <b>입주자모집공고문</b>과 금융기관·주택도시기금·청약홈 공식 안내가 최종 기준입니다. 투자 권유가 아닙니다.</p>
+  <div class="credit">
+    <span>2026년 12월 기준 · 미니크미디어(미니쓰 부동산) · 개인 사용 한정, 재배포 금지</span>
+    <span><a href="https://litt.ly/miniss" target="_blank" rel="noopener">litt.ly/miniss</a></span>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "miniss_techtree_v1";
+
+  // ---------------------------------------------------------------- 상수
+  var REGION = {
+    seoul: { name:"서울", base:0.40, first:0.70, stress:0.030, cap:true, minBuy:55000,
+             note:"서울 25개 자치구 전역은 규제지역(2025.10.16~)이라 LTV 40%·한도 6·4·2억이 적용돼요." },
+    metro: { name:"경기·인천", base:0.70, first:0.70, stress:0.030, cap:true, minBuy:35000,
+             note:"경기·인천은 비규제 기준이에요. 과천·광명·성남·수원 일부·안양 동안·용인 수지·의왕·하남·화성 동탄·용인 기흥·구리 등 규제지역은 LTV 40%로 낮아져요." },
+    local: { name:"지방", base:0.70, first:0.80, stress:0.0075, cap:false, minBuy:22000,
+             note:"지방 비규제 기준이에요. 스트레스 금리는 2026.12.31까지 0.75%p(2단계)가 적용돼요." }
+  };
+  var STAGE_NAMES = ["", "기반·종잣돈", "청년·공공임대·전세 안전망", "첫 청약·생애최초", "수도권 내집마련·매매", "갈아타기·자산 안정"];
+  var STAGE_SHORT = ["", "기반·종잣돈", "청년·임대·전세", "첫 청약·생애최초", "내집마련·매매", "갈아타기·안정"];
+  var STAGE_DESC = ["",
+    "먼저 비상금과 청약통장, 저축 습관을 만드는 단계예요.",
+    "청년·신혼·신생아 제도와 공공임대·전세대출로 주거비를 낮추는 단계예요.",
+    "청약통장·특공 자격을 만들고 첫 청약·내집마련을 노리는 단계예요.",
+    "실제 매매·분양으로 내 집을 만드는 단계예요.",
+    "가진 집을 바탕으로 갈아타기·다운사이징·자산 안정을 관리하는 단계예요."
+  ];
+  var STAGE_NOTE = ["",
+    "매매·청약보다 비상금·저축 습관이 먼저인 구간이에요. 6개월 뒤를 위해 ‘통장 만들기’부터 시작하세요.",
+    "아직 매매보다는 전세·공공임대·청약 준비가 효율적인 구간이에요. 월 주거비를 낮추면서 종잣돈을 모으세요.",
+    "이번 6개월은 특공 자격을 ‘확정’하고 첫 청약을 넣어 보는 기간으로 쓰세요.",
+    "지금은 계산을 실제 행동(은행 사전 상담·청약)으로 옮길 시점이에요.",
+    "새로 사기보다 처분·세금·현금흐름 순서로 점검하세요."
+  ];
+  var PRESETS = {
+    a: {age:"20", status:"single", income:3600, incomeType:"gross", assets:600, region:"seoul", owner:"none", infant:false, multi:false},
+    b: {age:"30", status:"newlywed", income:7200, incomeType:"gross", assets:4500, region:"metro", owner:"none", infant:false, multi:false},
+    c: {age:"40", status:"married", income:12000, incomeType:"gross", assets:40000, region:"seoul", owner:"one", infant:false, multi:false}
+  };
+
+  // ---------------------------------------------------------------- 유틸
+  var $ = function(id){ return document.getElementById(id); };
+  function fmtWon(man){
+    man = Math.max(0, Math.round(man / 10) * 10);
+    if (man >= 10000){
+      var eok = Math.floor(man / 10000), rem = man % 10000;
+      return eok + "억" + (rem ? " " + rem.toLocaleString("ko-KR") + "만" : "") + " 원";
+    }
+    return man.toLocaleString("ko-KR") + "만 원";
+  }
+  function fmtShort(man){
+    if (man >= 10000) {
+      var v = man / 10000;
+      return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + "억";
+    }
+    return Math.round(man).toLocaleString("ko-KR") + "만";
+  }
+  function pvLoan(annualIncome, stressRate){
+    // 은행권 DSR 40% · 30년 원리금균등 · 기본금리 4.0% + 스트레스 금리
+    var monthly = annualIncome * 0.40 / 12;
+    var r = (0.04 + stressRate) / 12;
+    var n = 360;
+    if (monthly <= 0) return 0;
+    return monthly * (1 - Math.pow(1 + r, -n)) / r;
+  }
+  function capFor(price, region){
+    if (!REGION[region].cap) return Infinity;
+    if (price <= 150000) return 60000;
+    if (price <= 250000) return 40000;
+    return 20000;
+  }
+  function maxPrice(equity, ltv, dsrLoan, region, ceiling){
+    var hi = Math.min(ceiling || 600000, 600000), lo = 0;
+    for (var i = 0; i < 60; i++){
+      var mid = (lo + hi) / 2;
+      var loan = Math.min(ltv * mid, dsrLoan, capFor(mid, region));
+      if (mid * 1.03 <= equity + loan) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+  function household(s){
+    if (s.status === "single") return 1;
+    if (s.status === "newlywed") return 2;
+    if (s.status === "baby") return 3;
+    return 2;
+  }
+  function esc(v){
+    return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ---------------------------------------------------------------- 입력
+  function readInputs(){
+    var age = $("age").value, status = $("status").value;
+    return {
+      age: age,
+      status: status,
+      income: Math.max(0, Number($("income").value || 0)),
+      incomeType: $("incomeType").value,
+      assets: Math.max(0, Number($("assets").value || 0)),
+      region: $("region").value,
+      owner: $("owner").value,
+      infant: status === "baby" ? $("infant").checked : false,
+      multi: status === "baby" ? $("multi").checked : false
+    };
+  }
+  function writeInputs(s){
+    $("age").value = s.age; $("status").value = s.status;
+    $("income").value = s.income; $("incomeType").value = s.incomeType;
+    $("assets").value = s.assets; $("region").value = s.region; $("owner").value = s.owner;
+    $("infant").checked = !!s.infant; $("multi").checked = !!s.multi;
+    $("babyOpts").hidden = s.status !== "baby";
+  }
+
+  // ---------------------------------------------------------------- 계산
+  function compute(s){
+    var R = REGION[s.region];
+    var gross = s.incomeType === "net" ? Math.round(s.income / 0.83) : s.income;
+    var hh = household(s);
+    var ownerNone = s.owner === "none";
+    var firstHome = ownerNone && s.age !== "20";
+    var newlywed = s.status === "newlywed";
+    var infant = s.status === "baby" && s.infant;
+    var multi = s.status === "baby" && s.multi;
+    var dsrLoan = pvLoan(gross, R.stress);
+
+    // ----- 매매 예산(보수/표준)
+    var consEquity = s.assets * 0.9;
+    var consPrice = maxPrice(consEquity, R.base, dsrLoan, s.region, 600000);
+
+    var stdPlan;
+    if (!ownerNone){
+      stdPlan = { name:"처분조건부 1주택 · 일반 LTV " + Math.round(R.base * 100) + "%", ltv:R.base, limit:Infinity, ceiling:600000, price:0 };
+      stdPlan.price = maxPrice(s.assets, stdPlan.ltv, dsrLoan, s.region, stdPlan.ceiling);
+    } else {
+      var plans = [];
+      plans.push({ name: (firstHome ? "은행 주담대(생애최초 LTV " + Math.round(R.first * 100) + "%)" : "은행 주담대(LTV " + Math.round(R.base * 100) + "%)"),
+                   ltv: firstHome ? R.first : R.base, limit:Infinity, ceiling:600000, gen:1 });
+      // 신생아 특례 디딤돌
+      if (infant && gross <= 13000)
+        plans.push({ name:"신생아 특례 디딤돌", ltv:0.70, limit:40000, ceiling:90000 });
+      // 디딤돌대출
+      var didimIncome = 6000;
+      if (newlywed) didimIncome = Math.max(didimIncome, 8500);
+      if (firstHome || multi) didimIncome = Math.max(didimIncome, 7000);
+      if (gross <= didimIncome && s.assets <= 51100){
+        plans.push({ name:"디딤돌대출", ltv:0.70,
+                     limit: (newlywed || multi) ? 32000 : (firstHome ? 24000 : 20000),
+                     ceiling: (newlywed || multi) ? 60000 : 50000 });
+      }
+      // 보금자리론
+      var bogIncome = 7000;
+      if (newlywed) bogIncome = Math.max(bogIncome, 8500);
+      if (infant) bogIncome = Math.max(bogIncome, 9000);
+      if (multi) bogIncome = Math.max(bogIncome, 10000);
+      if (gross <= bogIncome){
+        var bogLtv = (s.region === "local") ? (firstHome ? 0.80 : 0.70)
+                   : (s.region === "seoul") ? (firstHome ? 0.70 : 0.60) : 0.70;
+        plans.push({ name:"보금자리론", ltv:bogLtv, limit: multi ? 40000 : (firstHome ? 42000 : 36000), ceiling:60000 });
+      }
+      // 각 플랜별 최대 주택가격 계산 후 가장 큰 것 선택
+      plans.forEach(function(p){
+        var loanCap = Math.min(dsrLoan, p.limit);
+        p.price = maxPrice(s.assets, p.ltv, loanCap, s.region, p.ceiling);
+      });
+      plans.sort(function(a, b){
+        if (Math.abs(b.price - a.price) > 1) return b.price - a.price;
+        return (a.gen || 0) - (b.gen || 0); // 가격이 같으면 정책대출 우선
+      });
+      stdPlan = plans[0];
+    }
+    var stdLoan = Math.min(stdPlan.ltv * stdPlan.price, dsrLoan, stdPlan.limit, capFor(stdPlan.price, s.region));
+    if (!isFinite(stdLoan)) stdLoan = Math.min(stdPlan.ltv * stdPlan.price, dsrLoan, capFor(stdPlan.price, s.region));
+
+    // ----- 매매 진입 전(표준 금액이 너무 작을 때) 안내용 필요 자기자본
+    var minBuy = R.minBuy;
+    var neededEquity = 0, shortage = 0;
+    if (ownerNone){
+      var bestLtv = Math.max(R.first || 0, R.base);
+      var bestLimit = Infinity;
+      // 정책대출 중 가장 관대한 한도(대략)로 필요 자기자본 산정
+      var capLoanAtMin = Math.min(bestLtv * minBuy, dsrLoan, capFor(minBuy, s.region));
+      neededEquity = Math.max(0, minBuy * 1.03 - capLoanAtMin);
+      shortage = Math.max(0, neededEquity - s.assets);
+    }
+
+    // ----- 전세 보증금 여유
+    var rent = null;
+    if (ownerNone){
+      var cands = [];
+      var dCapMetro = (s.region === "local") ? 40000 : 50000;
+      if (infant && gross <= 13000 && s.assets <= 34500)
+        cands.push({ name:"신생아 특례 버팀목", limit:24000, rate:0.80,
+                     depositCap: s.region === "local" ? 40000 : 50000, rateTxt:"연 1.3~4.3%" });
+      if (newlywed && gross <= 7500 && s.assets <= 34500)
+        cands.push({ name:"신혼부부 버팀목", limit: s.region === "local" ? 16000 : 25000, rate:0.80,
+                     depositCap: s.region === "local" ? 30000 : 40000, rateTxt:"연 1.9~3.3%" });
+      if ((s.age === "20" || s.age === "30") && gross <= (newlywed ? 7500 : 5000) && s.assets <= 34500)
+        cands.push({ name:"청년전용 버팀목", limit:15000, rate:0.80, depositCap:30000, rateTxt:"연 2.2~3.3%" });
+      if (gross <= 5000 && s.assets <= 34500)
+        cands.push({ name:"일반 버팀목", limit: s.region === "local" ? 8000 : 12000, rate:0.70,
+                     depositCap: s.region === "local" ? 20000 : 30000, rateTxt:"연 2.5~3.5%" });
+      if (gross <= (newlywed || multi ? 7500 : 5000) && s.assets <= 34500)
+        cands.push({ name:"일반 버팀목(신혼·2자녀 80%)", limit: s.region === "local" ? 16000 : 25000, rate:0.80,
+                     depositCap: s.region === "local" ? 30000 : 40000, rateTxt:"연 2.5~3.5%" });
+      if (!cands.length)
+        cands.push({ name:"은행 전세대출(참고)", limit:Infinity, rate:0.80, depositCap:Infinity, rateTxt:"금융기관 확인" });
+      cands.forEach(function(c, ci){
+        c.idx = ci;
+        c.dep = Math.min(c.depositCap, s.assets / (1 - c.rate), c.limit / c.rate);
+      });
+      cands.sort(function(a, b){ return (b.dep - a.dep) || (a.idx - b.idx); });
+      rent = cands[0];
+    }
+
+    // ----- 단계 판정
+    var stage;
+    if (!ownerNone) stage = 5;
+    else if (s.assets < 500 || gross < 2400) stage = 1;
+    else if (stdPlan.price >= R.minBuy) stage = 4;
+    else if ((s.age === "20" || s.age === "30") && s.assets < 3000) stage = 2;
+    else stage = 3;
+
+    // ----- 프로그램 목록
+    var programs = [];
+    function add(p){ programs.push(p); }
+    add({ id:"youth_buttermok", name:"청년전용 버팀목 전세자금대출", tag:"전세", stages:[2,3], pri:1,
+      when: ownerNone && !newlywed && (s.age === "20" || s.age === "30") && gross <= 5000 && s.assets <= 34500,
+      why:"만 34세 이하 무주택 세대주라면 가장 먼저 볼 전세대출이에요. 중기청 대출을 이어받은 상품이에요.",
+      terms:["한도 보증금의 80% · 최대 1억 5,000만 원(만 25세 미만 단독 1억 2,000만 원)","금리 연 2.2~3.3%","보증금 3억 원 · 전용 85㎡ 이하 · 순자산 3.45억 원 이하"] });
+    add({ id:"newlywed_buttermok", name:"신혼부부 버팀목 전세자금대출", tag:"전세", stages:[2,3], pri:1,
+      when: ownerNone && newlywed && gross <= 7500 && s.assets <= 34500,
+      why:"혼인 7년 이내 부부 전용 전세대출이에요. 수도권은 보증금 4억 원까지, 최대 2억 5,000만 원까지 받을 수 있어요.",
+      terms:["한도 수도권 2억 5,000만 원 · 그 외 1억 6,000만 원 (보증금의 80%)","금리 연 1.9~3.3%","보증금 수도권 4억 원 · 그 외 3억 원 이하 · 소득 7,500만 원 이하"] });
+    add({ id:"newborn_buttermok", name:"신생아 특례 버팀목 전세대출", tag:"전세", stages:[2,3], pri:1,
+      when: ownerNone && infant && gross <= 13000 && s.assets <= 34500,
+      why:"2년 안에 출산한 무주택 세대주를 위한 저리 전세대출이에요. 소득 1.3억 원(맞벌이 2억 원) 이하까지 됩니다.",
+      terms:["한도 최대 2억 4,000만 원 (보증금의 80%)","금리 연 1.3~4.3%","보증금 수도권 5억 원 · 그 외 4억 원 이하 · 순자산 3.45억 원 이하"] });
+    add({ id:"general_buttermok", name:"일반 버팀목 전세자금대출", tag:"전세", stages:[1,2,3], pri:5,
+      when: ownerNone && gross <= 5000 && s.assets <= 34500,
+      why:"청년·신혼이 아니어도 소득 5,000만 원 이하 무주택 세대주가 쓸 수 있는 전세대출이에요.",
+      terms:["한도 수도권 1억 2,000만 원 · 그 외 8,000만 원","금리 연 2.5~3.5%","보증금 수도권 3억 원 · 그 외 2억 원 이하"] });
+    add({ id:"happy_house", name:"행복주택 (공공임대)", tag:"공공임대", stages:[1,2], pri:1,
+      when: ownerNone && ((s.status === "single" && (s.age === "20" || s.age === "30")) || newlywed || (s.status === "baby")) &&
+            gross <= ({1:5491, 2:7743, 3:9802, 4:10563}[hh] || 9802) &&
+            s.assets <= (s.status === "single" ? 25100 : 34500),
+      why:"직주근접 입지에 시세 60~80%로 사는 공공임대예요. 청년은 최장 10년, 신혼은 자녀가 있으면 14년까지 거주해요.",
+      terms:["청년(19~39세 미혼) 월평균소득 100%(1인 120%) 이하 · 총자산 2.51억 원 이하","신혼부부(혼인 7년 이내 또는 만 6세 이하 자녀) 100%(맞벌이 120%) 이하 · 총자산 3.45억 원 이하","입지·공급계획은 LH청약플러스·SH에서 공고 확인"] });
+    add({ id:"youth_purchase_rental", name:"청년매입임대주택", tag:"공공임대", stages:[1,2], pri:2,
+      when: ownerNone && s.status === "single" && (s.age === "20" || s.age === "30") && gross <= 4576 && s.assets <= 25100,
+      why:"LH·SH가 기존 주택을 사들여 청년에게 싸게 임대해요. 보증금 100~200만 원에 월세가 시세의 40~50% 수준이에요.",
+      terms:["만 19~39세 미혼 청년 · 소득 100% 이하 · 총자산 2.51억 원 이하","보증금 100~200만 원 · 월세 시세 40~50% · 최장 10년","분기별 공급(3·6·9·12월) — LH청약플러스·SH 확인"] });
+    add({ id:"youth_jeonse_rental", name:"청년전세임대주택", tag:"공공임대", stages:[1,2], pri:3,
+      when: ownerNone && s.status === "single" && (s.age === "20" || s.age === "30") && gross <= 4576 && s.assets <= 25100,
+      why:"지자체·LH가 집주인과 전세 계약을 맺고 청년에게 다시 임대해요. 목돈 부담을 크게 줄일 수 있어요.",
+      terms:["대학생·취업준비생·19~39세 청년 · 소득 100% 이하 · 총자산 2.51억 원 이하","전세금 지원 한도(2026.2): 수도권 1인 1.2억 원 · 월 임대료 전세금의 연 1.2~2.2%","LH청약플러스·지자체 공고 확인"] });
+    add({ id:"newborn_didimdol", name:"신생아 특례 디딤돌대출 (구입)", tag:"구입", stages:[3,4], pri:1,
+      when: ownerNone && infant && gross <= 13000,
+      why:"2년 안에 출산한 무주택 세대주라면 구입 대출 중 가장 유리한 문이에요. 한도가 최대 4억 원이에요.",
+      terms:["한도 4억 원 · LTV 70% · 집값 9억 원·85㎡ 이하","금리 연 1.8~4.5% · 순자산 5.11억 원 이하","접수일 기준 2년 내 출산(2023.1.1 이후 출생) · 소득 1.3억 원(맞벌이 2억 원) 이하"] });
+    add({ id:"didimdol", name:"디딤돌대출 (구입)", tag:"구입", stages:[3,4], pri:2,
+      when: ownerNone && gross <= (newlywed ? 8500 : (firstHome || multi ? 7000 : 6000)) && s.assets <= 51100,
+      why:"소득·집값이 기준 안이면 은행 주담대보다 금리가 크게 낮아요. 무주택 세대주 대상이에요.",
+      terms:["한도 2억 원(생애최초 2억 4,000만·신혼·2자녀 3억 2,000만 원)","금리 연 2.85~4.15% · LTV 70% · DTI 60%","소득 6,000만 원(생애최초·2자녀 7,000만·신혼 8,500만) · 집값 5억(신혼 6억) 이하"] });
+    add({ id:"bogeumjari", name:"보금자리론", tag:"구입", stages:[3,4], pri:3,
+      when: ownerNone && gross <= (multi ? 10000 : (infant ? 9000 : (newlywed ? 8500 : 7000))),
+      why:"집값 6억 원 이하·장기 고정금리를 원하면 보금자리론을 함께 비교해 보세요. 디딤돌보다 한도가 커요.",
+      terms:["한도 3억 6,000만 원(생애최초 4억 2,000만·다자녀 4억 원)","금리 연 4.90~5.20% 장기 고정(2026.10 기준)","소득 7,000만 원(신혼 8,500만·다자녀 1억) · 집값 6억 원 이하"] });
+    add({ id:"first_home_special", name:"생애최초 특별공급", tag:"청약", stages:[3,4], pri:1,
+      when: firstHome,
+      why:"평생 무주택 세대라면 가장 유리한 청약 문이에요. 청약 1순위와 5년 이상 소득세 납부가 조건이에요.",
+      terms:["물량: 민영 7% · 공공택지 17% · 국민주택 20%","소득 130%(공공)·160%(민영) 이하 · 5년 이상 소득세 납부","세대원 전원 과거 주택 소유 이력 없음 · 단독세대주는 60㎡ 이하만"] });
+    add({ id:"newlywed_special", name:"신혼부부 특별공급", tag:"청약", stages:[3], pri:1,
+      when: newlywed,
+      why:"혼인 7년 이내라면 신혼부부 특공(민영 15%)을 노려볼 수 있어요. 2026.6.15부터 물량이 줄어 신생아 특공과 함께 비교하세요.",
+      terms:["물량: 민영 15% · 국민주택 20%","소득 140%(맞벌이 160%) 이하 · 혼인 7년 이내","민영 1순위 요건 + 무주택세대구성원"] });
+    add({ id:"newborn_special", name:"신생아 특별공급", tag:"청약", stages:[3], pri:1,
+      when: ownerNone && infant,
+      why:"2세 미만 자녀가 있으면 혼인기간과 상관없이 넣을 수 있는 새 문이에요(2026.6.15 신설).",
+      terms:["물량: 민영 10% · 국민주택 15% (2026.6.15 신설)","공고일 현재 2세 미만 자녀(태아·입양 포함) · 혼인기간 무관","소득 160%(국민주택 130%) 이하 · 무주택세대구성원"] });
+    add({ id:"multi_special", name:"다자녀가구 특별공급", tag:"청약", stages:[3], pri:2,
+      when: ownerNone && multi,
+      why:"미성년 자녀가 2명 이상이면 다자녀 특공을 노려볼 수 있어요. 태아·입양 자녀도 포함돼요.",
+      terms:["미성년 자녀 2명 이상(태아·입양 포함) · 무주택세대구성원","물량 10%(인정 시 15%) · 민영은 소득 기준 없음","공공 85㎡ 이하 소득 120% 이하"] });
+    add({ id:"general_cheongyak", name:"일반공급 (가점·추첨)", tag:"청약", stages:[3,4], pri:4,
+      when: ownerNone,
+      why:"가점 84점과 추첨으로 노리는 일반공급이에요. 같은 단지라면 특별공급과 함께 넣어야 기회가 두 배가 돼요. (특공에 당첨되면 일반공급 선정에서는 빠져요.)",
+      terms:["가점 84점 = 무주택 32 + 부양가족 35 + 통장 17","예치금 예: 서울 85㎡ 이하 300만 원 · 규제지역 1순위는 세대주·2년","추첨 물량: 60㎡ 이하 60% · 85㎡ 초과 비규제 100%"] });
+    add({ id:"general_purchase", name:"일반 매매 (은행 주담대)", tag:"구입", stages:[4], pri:4,
+      when: ownerNone,
+      why:"청약 대신 바로 매매로 갈 때 쓰는 은행 주택담보대출이에요. LTV·가격구간 한도·DSR 중 가장 작은 값이 한도예요.",
+      terms:["LTV: 규제지역 40% · 수도권 비규제 70% · 생애최초 70%","한도: 수도권·규제지역 시가 15억↓ 6억 · 15~25억 4억 · 25억↑ 2억","DSR 40% · 스트레스 금리 3.0%p(지방 0.75%p)"] });
+    add({ id:"trade_up", name:"처분조건부 1주택 갈아타기", tag:"갈아타기", stages:[5], pri:1,
+      when: !ownerNone,
+      why:"이미 집이 있다면 ‘팔고 사기(처분조건부)’가 기본이에요. 기존 집 처분 대금과 대출을 합쳐 새 집 예산을 잡아요.",
+      terms:["처분조건부 1주택: 수도권 6개월 내 처분 약정 시 무주택과 같은 LTV","규제지역 40% · 수도권 비규제 70% · 한도 6·4·2억","DSR 40% · 스트레스 금리 3.0%p"] });
+    add({ id:"bogeumjari_owner", name:"보금자리론 (일시적 2주택 처분 조건)", tag:"구입", stages:[5], pri:2,
+      when: !ownerNone && gross <= (newlywed ? 8500 : 7000),
+      why:"기존 집을 3년 안에 처분한다는 조건으로 일시적 2주택도 보금자리론을 받을 수 있어요.",
+      terms:["한도 3억 6,000만 원 · 집값 6억 원 이하 · 소득 7,000만 원 이하","금리 연 4.90~5.20% 장기 고정(2026.10 기준)","규제지역 아파트 LTV 60% · DTI 50%"] });
+    add({ id:"owner_cheongyak", name:"1주택자 청약 (추첨 물량)", tag:"청약", stages:[5], pri:4,
+      when: !ownerNone,
+      why:"1주택자는 규제지역에서 가점제 대상이 아니고 추첨 물량만 노릴 수 있어요. 비규제지역은 1순위가 가능한 경우도 있어요.",
+      terms:["규제지역: 1주택 세대는 가점제 제외 · 추첨 물량만","비규제지역 민영주택은 1주택자도 1순위 가능한 경우 있음(공고 확인)","당첨 시 기존 주택 처분 조건 · LTV 40%(처분조건부) 확인"] });
+    add({ id:"downsize", name:"다운사이징·전세 재배치·주택연금 검토", tag:"갈아타기", stages:[5], pri:3,
+      when: !ownerNone,
+      why:"50대 이후거나 종잣돈이 충분하다면, 집을 바꾸는 것보다 현금흐름을 먼저 점검해 보세요.",
+      terms:["다운사이징: 집을 줄여 현금 확보 · 유지비 절감","전세 재배치: 보증금 승계 · 전세대출 조건 확인","주택연금은 만 55세 이상(부부 중 최연소자 기준) — 한국주택금융공사 확인"] });
+    add({ id:"housing_benefit", name:"주거급여·월세 지원 확인", tag:"지원", stages:[1], pri:0,
+      when: ownerNone && gross <= 4000,
+      why:"소득이 낮다면 주거급여로 월세 부담을 먼저 줄일 수 있어요. 주소지 주민센터에서 신청해요.",
+      terms:["기준 중위소득 48% 이하 가구 대상 (생계·의료급여 수급자 등)","월세·임대료 일부 지원 — 주소지 읍·면·동 주민센터 신청","기준은 매년 바뀌니 마이홈(1600-1004)에서 확인"] });
+
+    function stageScore(stages, st){
+      if (stages.indexOf(st) >= 0) return 10;
+      for (var i = 0; i < stages.length; i++) if (Math.abs(stages[i] - st) === 1) return 3;
+      return 0;
+    }
+    var eligible = programs.filter(function(p){ return p.when; }).map(function(p, idx){
+      return { p:p, score: stageScore(p.stages, stage), idx: idx };
+    });
+    eligible.sort(function(a, b){ return b.score - a.score || a.p.pri - b.p.pri || a.idx - b.idx; });
+    var top = eligible.slice(0, 3).map(function(e){ return e.p; });
+    var others = eligible.slice(3).filter(function(e){ return e.score > 0 || e.p.pri <= 5; }).slice(0, 4).map(function(e){ return e.p.name; });
+
+    // ----- 체크리스트 (3~5개)
+    var checks = [];
+    if (stage === 1){
+      var emergency = Math.round(gross / 12 * 6);
+      checks.push("비상금 6개월치(월 소득의 6배 ≈ " + fmtShort(emergency) + ")를 따로 모으기 — 전용 통장 하나 만들기");
+      checks.push("주택청약종합저축 가입하고 매월 10~25만 원 자동이체 — 가입기간이 곧 가점이에요");
+      checks.push("이번 달 고정지출을 점검하고, 저축 가능액의 50% 이상을 자동이체로 빼두기");
+      checks.push("무주택·세대주 요건 확인(전입신고) — 규제지역 1순위와 특공의 기본이에요");
+      checks.push("주거급여·행복주택·청년매입임대 공고 일정 확인 (마이홈·LH청약플러스·SH)");
+    } else if (stage === 2){
+      checks.push("청약통장 1순위 요건 확인 — 가입기간(수도권 1년·규제지역 2년)과 예치금(서울 85㎡ 이하 300만 원)");
+      checks.push(top[0].name + " 자격 사전 확인 — " + top[0].terms[0]);
+      checks.push("행복주택·청년매입임대 공고 알림 받기 (LH청약플러스·SH)");
+      checks.push("6개월 저축 목표: 종잣돈 " + fmtShort(s.assets) + " → 매월 " + fmtShort(Math.max(30, Math.round(gross * 0.15 / 12))) + "씩 모으기");
+      checks.push("신용점수 확인과 소득 증빙(원천징수영수증·소득금액증명) 준비");
+    } else if (stage === 3){
+      var spec = ownerNone && infant ? "신생아 특공(2세 미만)" : (newlywed ? "신혼부부 특공(혼인 7년)" : (firstHome ? "생애최초 특공(소득세 5년)" : "일반공급"));
+      checks.push("특별공급 자격표 만들기 — " + spec + " · 소득 기준 확인");
+      checks.push("청약홈에서 순위확인서 발급·가점 계산, 목표 면적 예치금 채우기");
+      checks.push("6개월 안에 공고될 단지 2곳을 골라 ‘가점 vs 추첨’ 비교표 만들기");
+      checks.push("계약금(분양가 10~20%) + 취득세·부대비용 3% 현금 계획 세우기");
+      checks.push("세대주 여부·최근 5년 당첨 이력·무주택세대구성원 요건 확인");
+    } else if (stage === 4){
+      checks.push("생애최초 LTV 70%·DSR 40% 기준으로 은행 1곳 사전 상담(가승인) 받기");
+      checks.push("후보 단지 3곳(분양·매매)의 실거래가·입주권·관리비 비교표 만들기");
+      checks.push("취득세·중개보수·이사비까지 ‘총비용 5%’ 예비자금 확보");
+      checks.push("가격구간 한도(6·4·2억)와 중도금 자납(규제지역 20%) 확인");
+      checks.push("청약통장 예치금·순위 확인 후 이번 달 공고 1곳 이상 청약하기");
+    } else {
+      checks.push("기존 집 처분 계획과 처분조건부 대출 조건 확인(수도권 6개월 내 처분 약정)");
+      checks.push("일시적 2주택 양도세 비과세 기한(취득 후 3년 내 처분) 확인");
+      checks.push("새 집 취득세·양도세·중개보수 시뮬레이션해 보기");
+      checks.push("DSR 40%·스트레스 금리 3.0%p 반영해 새 대출 한도 계산");
+      checks.push("입주 후 유지비(관리비·재산세)를 우리집 유지비 계산표로 점검");
+    }
+    // 상태별 동적 항목 (최대 5개 유지)
+    if (s.status === "newlywed" && stage >= 2 && stage <= 4 && checks.length < 5)
+      checks.push("혼인기간 7년 이내인지 확인 — 신혼부부 특공·신혼부부 버팀목 기준");
+    if (s.status === "baby" && stage >= 2 && stage <= 4 && checks.length < 5)
+      checks.push("2세 미만 자녀(태아·입양 포함)·미성년 자녀 수 확인 — 신생아·다자녀 특공 기준");
+    checks = checks.slice(0, 5);
+
+    return {
+      inputs: s, gross: gross, hh: hh, stage: stage, stageName: STAGE_NAMES[stage],
+      budget: {
+        cons: consPrice, std: stdPlan.price, stdPlanName: stdPlan.name, stdLtv: stdPlan.ltv,
+        stdLoan: stdLoan, dsrLoan: dsrLoan, minBuy: minBuy, neededEquity: neededEquity, shortage: shortage,
+        beforeBuy: ownerNone && stdPlan.price < 5000, owner: !ownerNone
+      },
+      rent: rent,
+      strategies: top.map(function(p){ return { id:p.id, name:p.name, tag:p.tag, why:p.why, terms:p.terms }; }),
+      others: others,
+      checklist: checks
+    };
+  }
+
+  // ---------------------------------------------------------------- 렌더
+  var lastResult = null;
+  var state = { checks:{} };
+
+  function render(s){
+    var r = compute(s);
+    lastResult = r;
+    var R = REGION[s.region];
+
+    // --- 단계
+    $("stageBadge").textContent = r.stage + "단계";
+    $("stageName").textContent = r.stageName;
+    $("stageDesc").textContent = STAGE_DESC[r.stage];
+    $("stageNote").textContent = STAGE_NOTE[r.stage];
+
+    var statusLabel = {single:"미혼", newlywed:"신혼(혼인 7년 이내)", baby:"신생아·다자녀", married:"기혼"}[s.status];
+    var chips = [
+      s.owner === "none" ? "무주택" : "유주택(1주택)",
+      statusLabel,
+      "가구 연소득 " + fmtShort(r.gross) + (s.incomeType === "net" ? "(세후 기준)" : ""),
+      "종잣돈 " + fmtShort(s.assets),
+      R.name,
+      "표준 매매 가능 " + fmtShort(r.budget.std)
+    ];
+    $("stageWhy").innerHTML = chips.map(function(c){ return '<span class="why-chip">' + esc(c) + "</span>"; }).join("");
+
+    var bar = $("stageBar"); bar.innerHTML = "";
+    for (var i = 1; i <= 5; i++){
+      var d = document.createElement("div");
+      d.className = "step" + (i < r.stage ? " past" : "") + (i === r.stage ? " now" : "");
+      d.setAttribute("data-step", i);
+      if (i === r.stage) d.setAttribute("aria-current", "step");
+      d.innerHTML = '<span class="snum">' + i + '단계</span><span class="slabel">' + esc(STAGE_SHORT[i]) + "</span>";
+      bar.appendChild(d);
+    }
+
+    // --- 예산
+    var b = r.budget;
+    if (b.beforeBuy){
+      $("buyRange").textContent = "아직 매매 전 단계";
+      $("buySub").textContent = "표준 최대 " + fmtWon(b.std) + " — " + R.name + " 아파트는 보통 " + fmtWon(b.minBuy) + "부터예요. 자기자본 약 " + fmtWon(b.shortage) + " 더 필요해요.";
+    } else {
+      $("buyRange").textContent = fmtWon(b.cons) + " ~ " + fmtWon(b.std);
+      $("buySub").textContent = "표준 시나리오: " + b.stdPlanName + " · 자기자본 " + fmtWon(s.assets) + " 반영" + (b.owner ? " (기존 집 처분 대금 미반영)" : "");
+    }
+    if (r.rent){
+      $("rentRange").textContent = "보증금 " + fmtWon(r.rent.dep) + "까지";
+      $("rentSub").textContent = r.rent.name + " · 보증금의 " + Math.round(r.rent.rate * 100) + "% · " + r.rent.rateTxt +
+        (r.rent.limit < 1e9 ? " · 한도 " + fmtWon(r.rent.limit) : "");
+    } else {
+      $("rentRange").textContent = "—";
+      $("rentSub").textContent = "유주택은 무주택 전세대출(청년·신혼·신생아 특례·버팀목) 대상이 아니에요. 전세로 옮길 때는 은행 전세대출 조건을 별도로 확인하세요.";
+    }
+    var detail = [];
+    detail.push("<b>자기자본(가용 종잣돈)</b>: " + fmtWon(s.assets) + (s.incomeType === "net" ? " · 세후 연봉은 세전 " + fmtWon(r.gross) + "(×1.2 가정)으로 계산" : ""));
+    detail.push("<b>DSR 40% 대출 여력</b>: 최대 " + fmtWon(b.dsrLoan) + " (" + (s.region === "local" ? "지방 0.75%p" : "수도권·규제 3.0%p") + " 스트레스 금리 · 30년 · 연 4% 가정)");
+    detail.push("<b>표준 예상 대출</b>: " + fmtWon(b.stdLoan) + " (" + b.stdPlanName + " · LTV " + Math.round(b.stdLtv * 100) + "%)");
+    detail.push("<b>보수 시나리오</b>: 일반 LTV " + Math.round(R.base * 100) + "%, 종잣돈의 90%만 반영");
+    detail.push("<b>취득세·부대비용</b>: 집값의 3% 가정 (취득세 1.1~3.5% + 법무·중개 등)");
+    detail.push("<b>지역 기준</b>: " + R.note);
+    $("budgetDetail").innerHTML = detail.map(function(t){ return "<li>" + t + "</li>"; }).join("");
+
+    // --- 전략
+    var list = $("strategyList"); list.innerHTML = "";
+    r.strategies.forEach(function(p, idx){
+      var art = document.createElement("article");
+      art.className = "strat";
+      art.setAttribute("data-prog", p.id);
+      art.innerHTML =
+        '<div class="rank">' + (idx + 1) + '</div>' +
+        '<div class="strat-body">' +
+          '<div class="strat-top"><h4>' + esc(p.name) + '</h4><span class="tag">' + esc(p.tag) + '</span></div>' +
+          '<p class="why">' + esc(p.why) + '</p>' +
+          '<ul class="terms">' + p.terms.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+        "</div>";
+      list.appendChild(art);
+    });
+    $("otherPrograms").innerHTML = r.others.length
+      ? "<b>그 밖에 확인해 볼 제도</b> · " + r.others.map(esc).join(" · ")
+      : "";
+
+    // --- 체크리스트
+    var cl = $("checklist"); cl.innerHTML = "";
+    $("checkCount").textContent = r.checklist.length + "개";
+    r.checklist.forEach(function(text){
+      var lab = document.createElement("label");
+      lab.className = "chk";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.setAttribute("data-cid", text);
+      cb.checked = !!state.checks[text];
+      cb.addEventListener("change", function(){
+        if (cb.checked) state.checks[text] = true; else delete state.checks[text];
+        saveState();
+      });
+      var sp = document.createElement("span"); sp.textContent = text;
+      lab.appendChild(cb); lab.appendChild(sp);
+      cl.appendChild(lab);
+    });
+
+    return r;
+  }
+
+  // ---------------------------------------------------------------- 저장
+  function saveState(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ inputs: readInputs(), checks: state.checks }));
+    } catch (e){}
+    $("saved").textContent = "자동 저장됨";
+  }
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.inputs) return null;
+      return o;
+    } catch (e){ return null; }
+  }
+
+  function applyPreset(key, silent){
+    var p = PRESETS[key];
+    writeInputs(p);
+    state.checks = {};
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-preset") === key);
+    });
+    render(readInputs());
+    saveState();
+    if (!silent) $("saved").textContent = "예시를 불러왔어요 · 자동 저장됨";
+  }
+  function markActivePreset(){
+    var s = readInputs();
+    var match = null;
+    Object.keys(PRESETS).forEach(function(k){
+      var p = PRESETS[k];
+      if (s.age === p.age && s.status === p.status && s.income === p.income && s.incomeType === p.incomeType &&
+          s.assets === p.assets && s.region === p.region && s.owner === p.owner && s.infant === p.infant && s.multi === p.multi) match = k;
+    });
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-preset") === match);
+    });
+  }
+
+  // ---------------------------------------------------------------- 이벤트
+  var form = $("form");
+  form.addEventListener("input", function(){ markActivePreset(); render(readInputs()); saveState(); });
+  form.addEventListener("change", function(){ markActivePreset(); render(readInputs()); saveState(); });
+  $("status").addEventListener("change", function(){
+    if ($("status").value === "baby"){
+      $("babyOpts").hidden = false;
+      if (!$("infant").checked && !$("multi").checked) $("infant").checked = true;
+    } else {
+      $("babyOpts").hidden = true;
+    }
+    markActivePreset(); render(readInputs()); saveState();
+  });
+
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyPreset(btn.getAttribute("data-preset")); });
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+  $("resetBtn").addEventListener("click", function(){ applyPreset("a"); });
+
+  // ---------------------------------------------------------------- init
+  var saved = loadState();
+  if (saved){
+    writeInputs(saved.inputs);
+    state.checks = saved.checks || {};
+    render(readInputs());
+    markActivePreset();
+    $("saved").textContent = "이전 입력을 불러왔어요 · 자동 저장됨";
+  } else {
+    applyPreset("a", true);
+    $("saved").textContent = "자동 저장됨";
+  }
+
+  // 테스트·확인용 읽기 전용 핸들
+  window.__minissTree = {
+    version: "1.0",
+    getResult: function(){
+      if (!lastResult) return null;
+      var r = lastResult;
+      return {
+        stage: r.stage,
+        stageName: r.stageName,
+        gross: r.gross,
+        budget: { cons: Math.round(r.budget.cons), std: Math.round(r.budget.std), stdPlan: r.budget.stdPlanName,
+                  dsrLoan: Math.round(r.budget.dsrLoan), neededEquity: Math.round(r.budget.neededEquity), shortage: Math.round(r.budget.shortage) },
+        rent: r.rent ? { deposit: Math.round(r.rent.dep), name: r.rent.name } : null,
+        strategies: r.strategies.map(function(p){ return p.id; }),
+        strategyNames: r.strategies.map(function(p){ return p.name; }),
+        others: r.others,
+        checklist: r.checklist
+      };
+    },
+    getInputs: readInputs
+  };
+})();
+</script>
+</body>
+</html>

@@ -192,13 +192,13 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
     <a class="ms-toplink" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리 스토어 ↗</a>
   </nav>
   <header class="hero">
-    <div class="brand"><span class="dot"></span>미니쓰 부동산 · 분석 노트<span class="edition">체험판 v1</span></div>
+    <div class="brand"><span class="dot"></span>미니쓰 부동산 · 분석 노트<span class="edition">무료 도구 · 2026.12</span></div>
     <h1>우리집 유지비 계산표 <span class="pen">월 주거비, 숫자로 비교!</span></h1>
     <p class="lede">현재 집과 갈아탈 집의 <b>대출 원리금 + 관리비 + 세금 월할 + 장기수선·예비비</b>를 합쳐
-      월 주거비와 <b>세후 월소득 대비 부담률</b>을 바로 계산합니다. 파랑 칸만 바꾸면 결과가 즉시 바뀝니다.</p>
+      월 주거비와 <b>세후 월소득 대비 부담률</b>을 바로 계산합니다. 파란 칸만 바꾸면 결과가 즉시 바뀝니다.</p>
     <p class="meta">2026.12 기준 · 금액 단위 만 원 · 입력값은 이 기기에만 저장됩니다</p>
     <div class="legend">
-      <span><i class="sw in"></i>파랑 = 내가 입력</span>
+      <span><i class="sw in"></i>파란 칸 = 내가 입력</span>
       <span><i class="sw au"></i>아이보리 = 자동 계산</span>
       <span><i class="sw ke"></i>분홍 = 핵심 결과</span>
     </div>
@@ -245,7 +245,7 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
           </div>
         </div>
         <div class="frow">
-          <div class="flabel">매매가 · 시세 <span class="unit">만원</span><span class="q">참고 메모</span></div>
+          <div class="flabel">매매가 · 시세 <span class="unit">만 원</span><span class="q">참고 메모</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1000" data-key="c_price" aria-label="현재 집 매매가 시세"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1000" data-key="n_price" aria-label="갈아탈 집 매매가 시세"></label>
@@ -256,7 +256,7 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <section class="card">
         <h2><span class="no">02</span>대출 원리금<small>원리금균등 자동 계산</small></h2>
         <div class="frow">
-          <div class="flabel">대출 잔액 <span class="unit">만원</span><span class="q">없으면 0</span></div>
+          <div class="flabel">대출 잔액 <span class="unit">만 원</span><span class="q">없으면 0</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1000" data-key="c_loan" aria-label="현재 집 대출 잔액"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1000" data-key="n_loan" aria-label="갈아탈 집 대출 잔액"></label>
@@ -283,14 +283,14 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <section class="card">
         <h2><span class="no">03</span>관리비 <small>월 기준</small></h2>
         <div class="frow">
-          <div class="flabel">공용관리비 <span class="unit">만원/월</span><span class="q">경비·청소·승강기 등</span></div>
+          <div class="flabel">공용관리비 <span class="unit">만 원/월</span><span class="q">경비·청소·승강기 등</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_mgmt_common" aria-label="현재 집 공용관리비"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_mgmt_common" aria-label="갈아탈 집 공용관리비"></label>
           </div>
         </div>
         <div class="frow">
-          <div class="flabel">개별 사용료 <span class="unit">만원/월</span><span class="q">전기·수도·가스 등</span></div>
+          <div class="flabel">개별 사용료 <span class="unit">만 원/월</span><span class="q">전기·수도·가스 등</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_mgmt_indiv" aria-label="현재 집 개별 사용료"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_mgmt_indiv" aria-label="갈아탈 집 개별 사용료"></label>
@@ -303,14 +303,14 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <section class="card">
         <h2><span class="no">04</span>세금 <small>연 → 월할 자동</small></h2>
         <div class="frow">
-          <div class="flabel">연 재산세 <span class="unit">만원/년</span><span class="q">고지서·위택스 확인</span></div>
+          <div class="flabel">연 재산세 <span class="unit">만 원/년</span><span class="q">고지서·위택스 확인</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_tax_prop" aria-label="현재 집 연 재산세"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_tax_prop" aria-label="갈아탈 집 연 재산세"></label>
           </div>
         </div>
         <div class="frow">
-          <div class="flabel">연 종합부동산세 <span class="unit">만원/년</span><span class="q">없으면 0</span></div>
+          <div class="flabel">연 종합부동산세 <span class="unit">만 원/년</span><span class="q">없으면 0</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_tax_comp" aria-label="현재 집 연 종합부동산세"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_tax_comp" aria-label="갈아탈 집 연 종합부동산세"></label>
@@ -323,14 +323,14 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <section class="card">
         <h2><span class="no">05</span>장기수선충당금 · 예비비 <small>월 기준</small></h2>
         <div class="frow">
-          <div class="flabel">장기수선충당금 <span class="unit">만원/월</span><span class="q">공용관리비에 포함이면 0</span></div>
+          <div class="flabel">장기수선충당금 <span class="unit">만 원/월</span><span class="q">공용관리비에 포함이면 0</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_sinking" aria-label="현재 집 장기수선충당금"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_sinking" aria-label="갈아탈 집 장기수선충당금"></label>
           </div>
         </div>
         <div class="frow">
-          <div class="flabel">예비비 <span class="unit">만원/월</span><span class="q">보일러·가전·방수 등</span></div>
+          <div class="flabel">예비비 <span class="unit">만 원/월</span><span class="q">보일러·가전·방수 등</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_reserve" aria-label="현재 집 예비비"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_reserve" aria-label="갈아탈 집 예비비"></label>
@@ -343,7 +343,7 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <section class="card">
         <h2><span class="no">06</span>기타 고정비 <small>월 기준</small></h2>
         <div class="frow">
-          <div class="flabel">기타 고정비 <span class="unit">만원/월</span><span class="q">인터넷·주차·보안 등</span></div>
+          <div class="flabel">기타 고정비 <span class="unit">만 원/월</span><span class="q">인터넷·주차·보안 등</span></div>
           <div class="finputs">
             <label class="fld cur"><span class="tag">현재 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="c_other" aria-label="현재 집 기타 고정비"></label>
             <label class="fld new"><span class="tag">갈아탈 집</span><input type="number" inputmode="decimal" min="0" step="1" data-key="n_other" aria-label="갈아탈 집 기타 고정비"></label>
@@ -355,12 +355,12 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
         <h2><span class="no">07</span>세후 월소득 <small>두 집 공통</small></h2>
         <p class="hint">실수령 기준, 가구 합산 소득을 넣으세요. 부담률과 갈아타기 판정이 이 값으로 정해집니다.</p>
         <div class="frow">
-          <div class="flabel">세후 월소득 <span class="unit">만원/월</span></div>
+          <div class="flabel">세후 월소득 <span class="unit">만 원/월</span></div>
           <div class="finputs">
             <label class="fld cur" style="grid-column:1 / -1"><span class="tag">가구 합산</span><input type="number" inputmode="decimal" min="0" step="10" data-key="income" aria-label="세후 월소득"></label>
           </div>
         </div>
-        <div class="calc-strip"><span>부담률 <b style="color:var(--sub);font-weight:400;font-size:12px">(월 주거비÷소득)</b></span>
+        <div class="calc-strip"><span>부담률 <b style="color:var(--sub);font-weight:400;font-size:12px">(월 주거비 ÷ 소득)</b></span>
           <span class="two"><span>현재 <b id="cRatioStrip">27.1%</b></span><span>갈아탈 <b id="nRatioStrip">39.6%</b></span></span></div>
         <div class="calc-strip" style="background:var(--wash);"><span>부담률 기준 <b style="color:var(--sub);font-weight:400;font-size:12px">안정 30% 이하 · 경고 30~40% · 위험 40% 초과</b></span></div>
       </section>
@@ -369,7 +369,7 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
     <!-- ================= 사이드: 비중 · 스트레스 ================= -->
     <div class="col-side">
       <section class="card" id="breakdownCard">
-        <h2><span class="no">A</span>항목별 월 주거비 <small>만원 / 월</small></h2>
+        <h2><span class="no">A</span>항목별 월 주거비 <small>만 원 / 월</small></h2>
         <div class="stack-cap"><b id="stackCurLab">현재 집 구성</b></div>
         <div class="stack" id="stackCur" aria-hidden="true"></div>
         <div class="stack-cap"><b id="stackNewLab">갈아탈 집 구성</b></div>
@@ -411,10 +411,10 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
     </div>
   </div>
 
-  <aside class="ms-cta" aria-label="엑셀 원본·전체 가이드 안내">
-    <div class="ms-cta-t">이 페이지는 무료 체험판입니다. 엑셀 원본(자동 계산 92수식)과 전체 가이드는 리틀리에서 만나보세요.
+  <aside class="ms-cta" aria-label="집 점검 가이드·상담 안내">
+    <div class="ms-cta-t">이 페이지는 무료 웹 계산기입니다. 입주 전 집 점검 가이드와 청약 워크북·1:1 상담은 리틀리에서 만나보세요.
       <small>다른 무료 도구와 실전 가이드도 미니쓰 카탈로그에 모아 두었습니다.</small></div>
-    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">엑셀 원본·전체 가이드 보기 → litt.ly/miniss</a>
+    <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 가이드·상담 보기 → litt.ly/miniss</a>
   </aside>
 
   <footer class="foot">
@@ -732,7 +732,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__ERRORS__.p
   if (restored) {
     setSaved('이전에 입력한 내용을 불러왔습니다 · ' + nowTime());
   } else {
-    $('saved').textContent = '예시값이 들어 있습니다. 파랑 칸을 바꿔 보세요.';
+    $('saved').textContent = '예시값이 들어 있습니다. 파란 칸을 바꿔 보세요.';
   }
 
   window.__minissUpkeep = {
