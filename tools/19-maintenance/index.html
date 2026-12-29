@@ -185,6 +185,15 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
 .ms-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.3;padding:12px 18px;border-radius:12px;box-shadow:0 8px 16px -10px rgba(168,30,30,.7);}
 .ms-cta-btn:hover,.ms-cta-btn:focus-visible{background:#A81E1E;}
 @media (max-width:520px){.ms-cta-btn{width:100%;}}
+/* ================= v4.1 사용자 의견 (후기·오류·개선) ================= */
+.fb-cta{margin:20px 0 0;padding:16px 20px;background:#FFFDF7;border:1px solid var(--card-line,var(--line));border-left:4px solid var(--wine);border-radius:4px 16px 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;box-shadow:0 2px 0 rgba(92,22,40,.04);}
+.fb-cta-t{flex:1 1 260px;margin:0;font-size:17px;font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--wine-d);word-break:keep-all;}
+.fb-cta-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:10px 18px;border:2px solid var(--wine);border-radius:12px;background:var(--wine);color:#FFF9EF;font-size:14.5px;font-weight:800;line-height:1.3;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 var(--wine-d);}
+.fb-cta-btn:hover{background:var(--wine-m);}
+.fb-cta-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wine-d);}
+@media (max-width:560px){.fb-cta{padding:14px 15px;} .fb-cta-t{flex:1 1 100%;font-size:16px;} .fb-cta-btn{width:100%;white-space:normal;text-align:center;}}
+@media print{.fb-cta{display:none !important;}}
+
 </style>
 </head>
 <body>
@@ -418,6 +427,12 @@ h1 .pen{display:inline-block; color:var(--red); font-size:.44em; vertical-align:
       <small>다른 무료 도구와 실전 가이드도 미니쓰 카탈로그에 모아 두었습니다.</small></div>
     <a class="ms-cta-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 가이드·상담 보기 → litt.ly/miniss</a>
   </aside>
+
+  <!-- ================= 사용자 의견 (후기·오류·개선 제안) ================= -->
+  <section class="fb-cta" aria-labelledby="fb-cta-title">
+    <h2 class="fb-cta-t" id="fb-cta-title">계산이 다르거나 불편한 점이 있나요?</h2>
+    <a class="fb-cta-btn" href="https://open.kakao.com/o/gBAYY9ni" target="_blank" rel="noopener noreferrer">오픈채팅방에 제보·의견 남기기 →</a>
+  </section>
 
   <footer class="foot">
     <p><b>사용 안내</b> — 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. 다른 기기·브라우저·시크릿 모드에서는 이어지지 않습니다. 결과는 참고용이며 법적·세무적 자문이 아닙니다.</p>
