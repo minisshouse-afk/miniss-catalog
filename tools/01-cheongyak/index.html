@@ -272,7 +272,7 @@
   @media print{
     body{background:#fff;}
     .tabs,.btn,.btn-row,.toast{display:none !important;}
-    .panel{display:block !important;}
+    .panel{display:block !important;animation:none !important;opacity:1 !important;}
     .result-card,.block,.cplx{box-shadow:none;break-inside:avoid;}
   }
 
@@ -354,7 +354,7 @@
 
         <div class="block">
           <h2 class="section-title">STEP 2 · 부양가족 수 <span class="max">최대 35점</span></h2>
-          <p class="section-sub">본인 제외, 공고일 현재 <b>같은 등본</b>에 있는 세대원 수. (배우자는 등본이 달라도 포함 · 미혼 자녀만)</p>
+          <p class="section-sub">본인 제외, 공고일 현재 <b>같은 등본</b>에 등재되어 <b>실제로 같이 거주</b>하는 세대원 수. (배우자는 등본이 달라도 포함 · 미혼 자녀만)</p>
           <div class="field">
             <label for="family">부양가족 수 (본인 제외)</label>
             <div class="stepper">
@@ -363,7 +363,8 @@
               <button type="button" id="famPlus" aria-label="부양가족 수 늘리기">＋</button>
               <span class="unit">명 (6명 이상은 6)</span>
             </div>
-            <span class="hint" id="famHint">배우자(분리 세대 포함) · 미혼 자녀 · 내가 세대주이고 3년 이상 함께 사는 부모님(부모님 중 한 명이라도 집이 있으면 제외)</span>
+            <span class="hint" id="famHint">배우자(분리 세대 포함) · 미혼 자녀 · 내가 세대주이고 3년 이상 함께 사는 부모님(부모님 중 한 명이라도 집이 있으면 제외). 당첨 뒤에는 요양급여 내역·건강보험자격득실확인서로 실거주를 확인합니다(2026.11.24 개정).</span>
+            <span class="hint">2027.11.25 이후 공고분부터 30세 이상 미혼 자녀는 최근 3년 이상 등재·거주해야 하며, 최근 3년 내 90일 초과 계속 해외 체류한 직계존속·비속은 부양가족에서 제외됩니다(30세 미만 자녀는 공고일 국내 체류 시 인정).</span>
           </div>
         </div>
 
@@ -378,6 +379,7 @@
             <label for="spouseAcct">배우자 통장 가입일 <span style="color:var(--sub);font-weight:600;font-size:14px">(선택)</span></label>
             <input type="date" id="spouseAcct" value="2014-06-10" autocomplete="off">
             <span class="hint">있으면 가입기간의 50%를 점수로 바꿔 <b>최대 3점</b> 합산합니다. 없으면 비워 두세요.</span>
+            <span class="hint">옛 청약예금·청약부금·청약저축은 2027.9.30까지 주택청약종합저축으로 전환할 수 있습니다(기존 가입기간 인정).</span>
           </div>
         </div>
 
@@ -477,7 +479,7 @@
             <div>
               <label for="mArea">전용면적 (㎡)</label>
               <input type="number" id="mArea" value="84.77" min="0" step="0.01" inputmode="decimal">
-              <span class="echo" id="mAreaEcho">85㎡ 이하 → 3.3%</span>
+              <span class="echo" id="mAreaEcho"></span>
             </div>
           </div>
           <div class="field two">
@@ -502,6 +504,7 @@
               <label for="mJalloan">잔금대출 예정액</label>
               <input type="number" id="mJalloan" value="0" min="0" step="100" inputmode="numeric">
               <span class="echo" id="mJalloanEcho"></span>
+              <span class="hint">스트레스 DSR: 수도권·규제지역 3.0%p · 지방(규제지역 외) 2단계 0.75%p (2027.6.30까지)</span>
             </div>
           </div>
           <div class="field">
@@ -635,7 +638,7 @@
   </section>
 
   <footer class="foot">
-    <p><b>미니쓰 부동산 · 청약 의사결정 도구 체험판 v1</b> (2027.01 기준). 가점 기준은 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정), 예치금 기준은 청약홈·주택청약종합저축 안내, 취득세율은 지방세법상 1주택 유상취득 표준세율을 참고했습니다.</p>
+    <p><b>미니쓰 부동산 · 청약 의사결정 도구 체험판 v1</b> (2027.01 기준). 가점 기준은 「주택공급에 관한 규칙」 별표 1(2026.11.24 개정), 예치금 기준은 청약홈·주택청약종합저축 안내, 취득세율은 지방세법상 1주택 유상취득 표준세율을 참고했습니다. 부양가족 실거주·건강보험자격득실확인서(2026.11.24 시행), 30세 이상 미혼 자녀 3년·해외 체류 90일 기준(2027.11.25 공고분부터), 옛 청약통장 전환(2027.9.30까지), 지방 주담대 스트레스 DSR(2027.6.30까지)을 반영했습니다.</p>
     <p>이 도구는 의사결정 보조용이며 법적·세무적 자문이 아닙니다. 최종 자격과 금액은 반드시 해당 단지 <b>입주자모집공고문</b>과 청약홈 '청약자격확인'에서 확인하세요. &nbsp;© 2027 미니크미디어 · litt.ly/miniss</p>
     <div class="btn-row">
       <button type="button" class="btn" id="printBtn">결과 인쇄 / PDF 저장</button>
@@ -668,7 +671,7 @@
     n = Math.round(Number(n) || 0);
     var eok = Math.floor(n / 10000), man = n % 10000;
     if (eok === 0) return fmt(man) + "만 원";
-    return fmt(eok) + "억 " + (man ? fmt(man) + "만 원" : "");
+    return fmt(eok) + "억" + (man ? " " + fmt(man) + "만 원" : " 원");
   }
   function parseDate(str){
     if (!str) return null;
@@ -876,6 +879,7 @@
       lines.push("무주택기간 기산일 <b>" + dateText(startDate) + "</b>" + (marriage && marriage.date < addYears(birth,30) ? " (30세 전 혼인 → 혼인신고일 기준)" : " (만 30세 기준)"));
       if (ready) lines.push("84점 만점 중 <b>" + total + "점</b> · 당첨 안정권은 단지·지역·물량에 따라 달라집니다.");
       if (acctMinorCapped) lines.push("청약통장 미성년 가입기간은 <b>2023.12.31 이전 2년 + 2024.1.1 이후 합계 5년</b>까지만 인정되어 <b>" + Math.floor(acctMonths / 12) + "년 " + (acctMonths % 12) + "개월</b>로 계산했습니다.");
+      if (acct.date > notice.date) lines.push("청약통장 가입일이 공고일 이후라 가입기간 점수는 <b>0점</b>으로 계산했습니다.");
       if (spousePts && acctPts !== null) lines.push("배우자 통장 기여 <b>+" + spousePts + "점</b> (합산 상한 17점 적용)");
       if (acctPts !== null && acctPts < 17) lines.push("청약통장 가입기간은 15년 이상이면 17점 만점입니다.");
       note = lines.join("<br>");
@@ -894,6 +898,7 @@
     var reg = val("egRegion"), area = val("egArea");
     var need = (DEP[reg] && DEP[reg][area]) ? DEP[reg][area] : null;
     var bal = numVal("egBalance");
+    if (bal !== null && bal < 0) bal = 0;
     var needTxt = need === null ? "—" : wonMan(need);
     var balTxt = bal === null ? "—" : wonMan(Math.max(0, bal));
     $("egNeed").textContent = needTxt;
@@ -937,13 +942,16 @@
   function rateTxt(r){ return String(Math.round(r * 10000) / 10000); }
   function rateTxt2(r){ return String(Math.round(r * 100) / 100); }
   function updateMoney(){
-    var price = numVal("mPrice") || 0;
+    var price = Math.max(0, numVal("mPrice") || 0);
     var area = numVal("mArea");
-    var balcony = numVal("mBalcony") || 0;
-    var option = numVal("mOption") || 0;
+    if (area !== null && area < 0) area = null;
+    var balcony = Math.max(0, numVal("mBalcony") || 0);
+    var option = Math.max(0, numVal("mOption") || 0);
     var cash = numVal("mCash");
-    var jalloan = numVal("mJalloan") || 0;
+    if (cash !== null && cash < 0) cash = 0;
+    var jalloan = Math.max(0, numVal("mJalloan") || 0);
     var manualRate = numVal("mRate");
+    if (manualRate !== null) manualRate = clamp(manualRate, 0, 15);
 
     var totalPrice = price + balcony + option;
     var isSmall = (area === null || area <= 85);
@@ -969,9 +977,15 @@
 
     if (!price && !balcony && !option){
       ["oTotal","oTax","oDeposit","oMidLoan","oMidSelf","oBalance","oGrand","oLoan","oNeed","tl1","tl2","tl3"].forEach(function(id){ $(id).textContent = "—"; });
+      $("oMidSelfDesc").textContent = "1회차 —";
       $("oRateDesc").textContent = "적용 세율 —";
       $("bigNeed").textContent = "—";
       $("bigNeedEcho").textContent = "—";
+      $("mCashOut").textContent = cash !== null ? wonMan(cash) : "—";
+      $("mNeedOut").textContent = "—";
+      $("mShortOut").textContent = "—";
+      $("mLeftOut").textContent = "—";
+      $("mDepCheck").textContent = "—";
       $("mVerdictBig").textContent = "—";
       $("mVerdictSub").textContent = "분양가를 입력하면 계산됩니다.";
       $("moneyVerdict").className = "verdict";
@@ -987,12 +1001,13 @@
     var midOnce = Math.round(midSelf / 6);
     var balance = Math.round(totalPrice * 0.3);
     var grand = totalPrice + tax;
-    // 중도금 대출(40%)은 입주 때 상환하거나 잔금대출로 대환해야 하므로 대출 활용·준비 현금에서 빼지 않는다.
+    // 중도금 대출(40%)은 입주 때 상환하거나 잔금대출로 대환해야 하므로 준비 현금에서 빼지 않는다.
     var loan = jalloan;
-    var need = Math.max(0, grand - loan);
+    var atMoveIn = Math.max(0, balance + midLoan - jalloan + tax);
+    // 준비 현금 = 계약금 + 중도금 자납 + 입주 때 금액 (타임라인 합계와 항상 일치 · 잔금대출이 총 사업비를 넘어도 계약금·중도금 자납은 남음)
+    var need = deposit + midSelf + atMoveIn;
     var left = (cash !== null) ? Math.max(0, cash - need) : 0;
     var short = (cash !== null) ? Math.max(0, need - cash) : null;
-    var atMoveIn = Math.max(0, balance + midLoan - jalloan + tax);
 
     $("oTotal").textContent = wonMan(totalPrice);
     $("oRateDesc").textContent = (manualRate !== null)
