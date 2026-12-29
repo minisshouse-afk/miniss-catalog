@@ -11,4 +11,4 @@
 2. 저장소 → Settings → Pages → Build and deployment: Source `Deploy from a branch`, Branch `main` / `/ (root)`로 저장합니다.
 3. 1~2분 뒤 `https://minisshouse-afk.github.io/miniss-catalog/` 에서 열립니다. (`.nojekyll` 파일은 그대로 두세요.)
 
-> `verify_site.py`, `verify/`, `preview_*.png`는 검증·미리보기용이라 배포 저장소에 올리지 않습니다.
+> `verify_site.py`, `verify/`, `preview_*.png`, `verify_v4.py`, `verify_v4/`, `preview_v4/`, `archive_v3_removed/`, `_backup_before_v4_20261229/`, `font_coverage_check.py`는 검증·미리보기·백업용이라 배포 저장소에 올리지 않습니다.

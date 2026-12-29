@@ -300,7 +300,7 @@
     <div class="brand"><span class="dot"></span> 미니쓰 부동산 · 분석 노트 <span class="edition">체험판 v1 · 2026.12</span></div>
     <h1>청약 의사결정 도구 <span class="pen">공고일 현재 기준!</span></h1>
     <p class="lede">가점·자금·단지 비교를 <b>한 화면에서</b> 계산합니다. 파란 칸에 숫자를 넣으면 결과가 <b>바로</b> 바뀝니다.</p>
-    <div class="meta">청약 가점 84점 만점 · 취득세 85㎡ 기준 3.3% / 3.5% · 5개 단지 가중 랭킹 &nbsp;|&nbsp; litt.ly/miniss</div>
+    <div class="meta">청약 가점 84점 만점 · 취득세 1.1~3.5% 누진(지방세법) · 5개 단지 가중 랭킹 &nbsp;|&nbsp; litt.ly/miniss</div>
     <div class="legend">
       <span class="chip"><span class="sw in"></span>파란 칸 = 내가 입력</span>
       <span class="chip"><span class="sw out"></span>검정 칸 = 자동 계산</span>
@@ -360,7 +360,7 @@
 
         <div class="block">
           <h2 class="section-title">STEP 3 · 청약통장 가입기간 <span class="max">최대 17점</span></h2>
-          <p class="section-sub">최초 가입일 기준(종류·금액·명의를 바꿔도 유지). 미성년 때 가입한 기간은 최대 5년까지만 인정!</p>
+          <p class="section-sub">최초 가입일 기준(종류·금액·명의를 바꿔도 유지). 미성년 때 가입한 기간은 2023.12.31 이전 2년 + 2024.1.1 이후를 합쳐 최대 5년까지만 인정!</p>
           <div class="field">
             <label for="acct">청약통장 최초 가입일</label>
             <input type="date" id="acct" value="2018-03-02" autocomplete="off">
@@ -438,7 +438,7 @@
       <div class="body">
         <p><b>무주택기간 (최대 32점)</b> — 1년 미만 2점, 1년 이상~2년 미만 4점 … 14년 이상~15년 미만 30점, 15년 이상 32점. 만 30세 미만 미혼은 0점.</p>
         <p><b>부양가족 수 (최대 35점)</b> — 0명 5점, 1명 10점, 2명 15점, 3명 20점, 4명 25점, 5명 30점, 6명 이상 35점.</p>
-        <p><b>청약통장 가입기간 (최대 17점)</b> — 6개월 미만 1점, 6개월~1년 미만 2점, 1년 이상~2년 미만 3점 … 14년 이상~15년 미만 16점, 15년 이상 17점. 배우자 통장은 50% 기간으로 최대 3점 합산(합계 17점 상한).</p>
+        <p><b>청약통장 가입기간 (최대 17점)</b> — 6개월 미만 1점, 6개월~1년 미만 2점, 1년 이상~2년 미만 3점 … 14년 이상~15년 미만 16점, 15년 이상 17점. 배우자 통장은 50% 기간으로 최대 3점 합산(합계 17점 상한). 미성년자로 가입한 기간은 2023.12.31 이전 2년 + 2024.1.1 이후 기간을 합쳐 최대 5년까지만 인정합니다(「주택공급에 관한 규칙」 제10조제6항, 2024.7.1. 시행).</p>
         <table class="ref-t" aria-label="예치금 기준표">
           <thead><tr><th>거주지역</th><th>85㎡ 이하</th><th>102㎡ 이하</th><th>135㎡ 이하</th><th>모든 면적</th></tr></thead>
           <tbody>
@@ -498,7 +498,7 @@
           <div class="field">
             <label for="mRate">취득세율 직접 입력 (%) <span style="color:var(--sub);font-weight:600;font-size:14px">(비우면 자동)</span></label>
             <input type="number" id="mRate" min="0" max="15" step="0.1" inputmode="decimal" placeholder="예: 6억 이하 단지는 1.1">
-            <span class="hint" id="mRateHint">비워 두면 전용면적 기준 자동: 85㎡ 이하 3.3% / 85㎡ 초과 3.5% (9억 초과 주택 기준)</span>
+            <span class="hint" id="mRateHint">비워 두면 취득가액·전용면적으로 자동 계산: 6억 이하 1.1% · 6억 초과~9억 이하 누진 1.1~3.3% · 9억 초과 3.3% (85㎡ 초과는 농어촌특별세 0.2%p 추가)</span>
           </div>
         </div>
 
@@ -508,30 +508,30 @@
             <div class="row"><span class="name">총 분양대금<small>분양가 + 발코니 + 옵션</small></span><span class="amt" id="oTotal">—</span></div>
             <div class="row"><span class="name">취득세<small id="oRateDesc">적용 세율 —</small></span><span class="amt" id="oTax">—</span></div>
             <div class="row"><span class="name">계약금 (10%)<small>계약할 때</small></span><span class="amt" id="oDeposit">—</span></div>
-            <div class="row"><span class="name">중도금 대출 (40%)<small>집단대출 · 6회 분납 기준</small></span><span class="amt" id="oMidLoan">—</span></div>
+            <div class="row"><span class="name">중도금 대출 (40%)<small>집단대출 · 입주 때 상환(잔금대출로 대환)</small></span><span class="amt" id="oMidLoan">—</span></div>
             <div class="row"><span class="name">중도금 자납 (20%)<small id="oMidSelfDesc">1회차 —</small></span><span class="amt" id="oMidSelf">—</span></div>
             <div class="row"><span class="name">잔금 (30%)<small>입주할 때</small></span><span class="amt" id="oBalance">—</span></div>
             <div class="row"><span class="name">총 사업비<small>분양대금 + 취득세</small></span><span class="amt" id="oGrand">—</span></div>
-            <div class="row"><span class="name">대출 활용 합계<small>중도금 40% + 잔금대출</small></span><span class="amt" id="oLoan">—</span></div>
-            <div class="row strong"><span class="name">내가 준비할 현금<small>총 사업비 − 대출 활용</small></span><span class="amt" id="oNeed">—</span></div>
+            <div class="row"><span class="name">잔금대출 (입주 때)<small>입주 잔금·중도금 상환에 반영</small></span><span class="amt" id="oLoan">—</span></div>
+            <div class="row strong"><span class="name">내가 준비할 현금<small>총 사업비 − 잔금대출 (중도금 대출은 빼지 않음)</small></span><span class="amt" id="oNeed">—</span></div>
           </div>
           <div class="timeline" aria-label="단계별 납부 타임라인">
             <div class="tl"><div class="when">계약할 때</div><div class="how">계약금 10%</div><div class="amt" id="tl1">—</div></div>
             <div class="tl"><div class="when">중도금 1~6회차</div><div class="how">자납 20% ÷ 6회 (회차당)</div><div class="amt" id="tl2">—</div></div>
-            <div class="tl"><div class="when">입주(잔금) 때</div><div class="how">잔금 − 잔금대출 + 취득세</div><div class="amt" id="tl3">—</div></div>
+            <div class="tl"><div class="when">입주(잔금) 때</div><div class="how">잔금 + 중도금 대출 상환 − 잔금대출 + 취득세</div><div class="amt" id="tl3">—</div></div>
           </div>
           <p class="section-sub" style="margin-top:8px">※ 단지마다 실제 비율은 다릅니다(예: 계약금 5% / 잔금 35%). 공고문 확인용으로만 쓰세요.</p>
         </div>
 
         <details class="ref">
-          <summary>취득세율 기준표 보기 (85㎡ · 가격 구간)</summary>
+          <summary>취득세율 기준표 보기 (지방세법 · 취득가액 구간)</summary>
           <div class="body">
             <table class="ref-t" aria-label="취득세율 기준표">
               <thead><tr><th>취득가액</th><th>85㎡ 이하</th><th>85㎡ 초과</th><th>비고</th></tr></thead>
               <tbody>
-                <tr><td>6억 원 이하</td><td>1.1%</td><td>1.3%</td><td>취득세 1% + 지방교육세 0.1% (+ 농특세 0.2%)</td></tr>
-                <tr><td>6억 초과~9억 이하</td><td>1.1~3.3%</td><td>1.3~3.5%</td><td>취득세율 = (취득가액 × 2/3억 − 3)%</td></tr>
-                <tr><td>9억 원 초과 (기본값)</td><td>3.3%</td><td>3.5%</td><td>취득세 3% + 지방교육세 0.3% (+ 농특세 0.2%)</td></tr>
+                <tr><td>6억 원 이하</td><td>1.1%</td><td>1.3%</td><td>취득세 1% + 지방교육세 0.1% (85㎡ 초과는 농특세 0.2%)</td></tr>
+                <tr><td>6억 초과~9억 이하</td><td>1.1~3.3%</td><td>1.3~3.5%</td><td>취득세율 = (취득가액 × 2/3억 − 3)% (소수점 다섯째 자리 반올림) + 지방교육세(취득세의 10%) (+ 85㎡ 초과 농특세 0.2%)</td></tr>
+                <tr><td>9억 원 초과</td><td>3.3%</td><td>3.5%</td><td>취득세 3% + 지방교육세 0.3% (85㎡ 초과는 농특세 0.2%)</td></tr>
               </tbody>
             </table>
             <p style="font-size:13.5px;color:var(--sub);">85㎡ 이하(국민주택 규모)는 농어촌특별세 0.2%가 면제됩니다. 생애최초 감면(최대 200만 원)과 다주택 중과(8%·12%)는 반영하지 않았습니다.</p>
@@ -555,7 +555,7 @@
             <div class="kv"><span>여유 자금</span><b id="mLeftOut" class="pos">—</b></div>
             <div class="kv"><span>계약금만 먼저 낼 수 있나?</span><b id="mDepCheck">—</b></div>
           </div>
-          <div class="calc-note">보유 현금을 바꾸면 부족액이 바로 바뀝니다. 부족액이 크면 <b>잔금대출 예정액</b>이나 <b>분양가 낮은 타입</b>을 조정해 보세요.</div>
+          <div class="calc-note">보유 현금을 바꾸면 부족액이 바로 바뀝니다. 부족액이 크면 <b>잔금대출 예정액</b>이나 <b>분양가 낮은 타입</b>을 조정해 보세요. <b>중도금 대출(40%)</b>은 입주 때 갚거나 잔금대출로 갈아타야 하므로 <b>준비 현금에서 빼지 않습니다</b>. 잔금대출이 입주 때 필요한 금액(잔금+중도금 상환+취득세)보다 크면 입주 때 금액은 0원으로 계산합니다.</div>
         </div>
       </aside>
     </div>
@@ -675,6 +675,35 @@
   function dateText(d){
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
+  function monthsBetweenDates(aDate, bDate){
+    // Date -> Date ; full months, 0 if not after
+    if (bDate <= aDate) return 0;
+    var months = (bDate.getFullYear() - aDate.getFullYear()) * 12 + (bDate.getMonth() - aDate.getMonth());
+    if (bDate.getDate() < aDate.getDate()) months -= 1;
+    return Math.max(0, months);
+  }
+  // 주택공급에 관한 규칙 제10조제6항: 미성년자로 가입한 기간은
+  // 2023.12.31 이전 기간(2년 초과 시 2년) + 2024.1.1 이후 기간의 합이 5년을 초과하면 5년만 인정.
+  // 성년은 민법상 만 19세(주택공급에 관한 규칙 제2조제2호의2).
+  function countedAcctMonths(acctDate, birthP, noticeP){
+    var adultDate = addYears(birthP, 19);
+    var noticeDate = noticeP.date;
+    var cut2024 = new Date(2024, 0, 1);
+    if (acctDate >= noticeDate) return { total: 0, minorCounted: 0, minorRaw: 0, adultMonths: 0, minorCapped: false };
+    var minorEnd = noticeDate < adultDate ? noticeDate : adultDate;
+    var minorRaw = 0, minorCounted = 0;
+    if (acctDate < minorEnd){
+      minorRaw = monthsBetweenDates(acctDate, minorEnd);
+      var preEnd = minorEnd < cut2024 ? minorEnd : cut2024;
+      var pre = (acctDate < preEnd) ? monthsBetweenDates(acctDate, preEnd) : 0;
+      var postStart = acctDate > cut2024 ? acctDate : cut2024;
+      var post = (postStart < minorEnd) ? monthsBetweenDates(postStart, minorEnd) : 0;
+      minorCounted = Math.min(60, Math.min(pre, 24) + post);
+    }
+    var adultStart = acctDate > adultDate ? acctDate : adultDate;
+    var adultMonths = (adultStart < noticeDate) ? monthsBetweenDates(adultStart, noticeDate) : 0;
+    return { total: minorCounted + adultMonths, minorCounted: minorCounted, minorRaw: minorRaw, adultMonths: adultMonths, minorCapped: minorCounted < minorRaw };
+  }
   function toast(msg){
     var t = $("toast");
     if (!t) return;
@@ -693,12 +722,13 @@
     mCash: "25000", mJalloan: "0", mRate: "",
     wMargin: "30", wPrice: "15", wStation: "20", wSchool: "15", wFit: "20"
   };
+  // 예시는 실제 단지가 아닌 가상 명칭(A~E단지)과 가상의 숫자입니다.
   var DEFAULT_CPLX = [
-    { name: "힐스테이트 고덕엘리스트 A31 (평택)", price: "56353", market: "58000", station: "5", school: "6", fit: "8" },
-    { name: "힐스테이트 고덕엘리스트 A35 (평택)", price: "57484", market: "58000", station: "5", school: "6", fit: "8" },
-    { name: "수원당수 B-3 84A (수원)", price: "72515", market: "68000", station: "6", school: "7", fit: "6" },
-    { name: "검단 서해그랑블 라비에 (인천)", price: "59980", market: "61000", station: "9", school: "6", fit: "7" },
-    { name: "영종에테르자이르네 84A (인천)", price: "59370", market: "60000", station: "4", school: "5", fit: "7" }
+    { name: "A단지", price: "56000", market: "58000", station: "5", school: "6", fit: "8" },
+    { name: "B단지", price: "57000", market: "58000", station: "5", school: "6", fit: "8" },
+    { name: "C단지", price: "72000", market: "68000", station: "6", school: "7", fit: "6" },
+    { name: "D단지", price: "60000", market: "61000", station: "9", school: "6", fit: "7" },
+    { name: "E단지", price: "59000", market: "60000", station: "4", school: "5", fit: "7" }
   ];
   var state = { cplx: JSON.parse(JSON.stringify(DEFAULT_CPLX)), activeTab: "score" };
 
@@ -767,9 +797,16 @@
     }
     var famPts = (val("family") !== "") ? Math.min(35, 5 + fam * 5) : 5;
 
-    var acctPts = null, acctMonths = null, ownPts = 0, spousePts = 0, spouseMonths = null;
+    var acctPts = null, acctMonths = null, ownPts = 0, spousePts = 0, spouseMonths = null, acctMinorCapped = false, acctRawMonths = null;
     if (acct && notice){
-      acctMonths = monthsBetween(acct.date, notice);
+      acctRawMonths = monthsBetween(acct.date, notice);
+      if (birth){
+        var counted = countedAcctMonths(acct.date, birth, notice);
+        acctMonths = counted.total;
+        acctMinorCapped = counted.minorCapped;
+      } else {
+        acctMonths = acctRawMonths;
+      }
       ownPts = (acct.date > notice.date) ? 0 : acctScore(acctMonths);
       if (spouse && notice){
         spouseMonths = monthsBetween(spouse.date, notice);
@@ -812,7 +849,7 @@
     } else $("bHouseDesc").textContent = "";
     $("bFamDesc").textContent = fam + "명";
     if (acctPts !== null){
-      $("bAcctDesc").textContent = Math.floor(acctMonths / 12) + "년" + (acctMonths % 12 ? " " + (acctMonths % 12) + "개월" : "") + (spousePts ? " +배우자 " + spousePts : "") + ((ownPts + spousePts > 17) ? " (상한 17)" : "");
+      $("bAcctDesc").textContent = Math.floor(acctMonths / 12) + "년" + (acctMonths % 12 ? " " + (acctMonths % 12) + "개월" : "") + (acctMinorCapped ? " (미성년 상한 반영)" : "") + (spousePts ? " +배우자 " + spousePts : "") + ((ownPts + spousePts > 17) ? " (상한 17)" : "");
     } else $("bAcctDesc").textContent = "";
 
     // note
@@ -823,6 +860,7 @@
       var lines = [];
       lines.push("무주택기간 기산일 <b>" + dateText(startDate) + "</b>" + (marriage && marriage.date < addYears(birth,30) ? " (30세 전 혼인 → 혼인신고일 기준)" : " (만 30세 기준)"));
       if (ready) lines.push("84점 만점 중 <b>" + total + "점</b> · 당첨 안정권은 단지·지역·물량에 따라 달라집니다.");
+      if (acctMinorCapped) lines.push("청약통장 미성년 가입기간은 <b>2023.12.31 이전 2년 + 2024.1.1 이후 합계 5년</b>까지만 인정되어 <b>" + Math.floor(acctMonths / 12) + "년 " + (acctMonths % 12) + "개월</b>로 계산했습니다.");
       if (spousePts && acctPts !== null) lines.push("배우자 통장 기여 <b>+" + spousePts + "점</b> (합산 상한 17점 적용)");
       if (acctPts !== null && acctPts < 17) lines.push("청약통장 가입기간은 15년 이상이면 17점 만점입니다.");
       note = lines.join("<br>");
@@ -871,6 +909,18 @@
   }
 
   // ============================================================ TAB 2 · 자금
+  // 취득세(지방세법 제11조제1항제8호) + 지방교육세(취득세액의 10%, 지방세법 제151조) + 농어촌특별세(85㎡ 초과 · 과세표준의 0.2%, 농어촌특별세법 제4조제11호·제5조)
+  function acqRates(base, over85){
+    var acq;
+    if (base <= 60000) acq = 1;
+    else if (base <= 90000) acq = Math.round((base / 15000 - 3) * 10000) / 10000; // (취득가액 × 2/3억 − 3)%, 소수점 다섯째 자리 반올림
+    else acq = 3;
+    var edu = acq * 0.1;
+    var farm = over85 ? 0.2 : 0;
+    return { acq: acq, edu: edu, farm: farm, total: acq + edu + farm };
+  }
+  function rateTxt(r){ return String(Math.round(r * 10000) / 10000); }
+  function rateTxt2(r){ return String(Math.round(r * 100) / 100); }
   function updateMoney(){
     var price = numVal("mPrice") || 0;
     var area = numVal("mArea");
@@ -880,6 +930,11 @@
     var jalloan = numVal("mJalloan") || 0;
     var manualRate = numVal("mRate");
 
+    var totalPrice = price + balcony + option;
+    var isSmall = (area === null || area <= 85);
+    var autoR = acqRates(totalPrice, !isSmall);
+    var autoRate = autoR.total;
+
     // echoes
     $("mPriceEcho").textContent = price ? "= " + wonEok(price) : "";
     $("mBalconyEcho").textContent = balcony ? "= " + wonEok(balcony) : "";
@@ -888,16 +943,13 @@
     $("mJalloanEcho").textContent = jalloan ? "= " + wonEok(jalloan) : "";
     var areaEcho = $("mAreaEcho");
     if (area !== null && area > 0){
-      var isSmall = area <= 85;
       if (manualRate !== null){
         areaEcho.textContent = (isSmall ? "85㎡ 이하" : "85㎡ 초과") + " · 직접 입력 세율 " + manualRate + "% 적용";
       } else {
-        areaEcho.textContent = (isSmall ? "85㎡ 이하 → 3.3%" : "85㎡ 초과 → 3.5%");
+        areaEcho.textContent = (isSmall ? "85㎡ 이하" : "85㎡ 초과") + " · 자동 합계 세율 " + rateTxt2(autoRate) + "%";
       }
     } else areaEcho.textContent = "";
 
-    var totalPrice = price + balcony + option;
-    var autoRate = (area !== null && area > 85) ? 3.5 : 3.3;
     var rate = (manualRate !== null) ? manualRate : autoRate;
 
     if (!price && !balcony && !option){
@@ -920,13 +972,17 @@
     var midOnce = Math.round(midSelf / 6);
     var balance = Math.round(totalPrice * 0.3);
     var grand = totalPrice + tax;
-    var loan = midLoan + jalloan;
+    // 중도금 대출(40%)은 입주 때 상환하거나 잔금대출로 대환해야 하므로 대출 활용·준비 현금에서 빼지 않는다.
+    var loan = jalloan;
     var need = Math.max(0, grand - loan);
     var left = (cash !== null) ? Math.max(0, cash - need) : 0;
     var short = (cash !== null) ? Math.max(0, need - cash) : null;
+    var atMoveIn = Math.max(0, balance + midLoan - jalloan + tax);
 
     $("oTotal").textContent = wonMan(totalPrice);
-    $("oRateDesc").textContent = "적용 세율 " + (Math.round(rate * 100) / 100) + "% · 과세표준 " + wonMan(taxBase);
+    $("oRateDesc").textContent = (manualRate !== null)
+      ? ("직접 입력 세율 " + rateTxt(rate) + "% · 과세표준 " + wonMan(taxBase))
+      : ("취득세 " + rateTxt(autoR.acq) + "% + 지방교육세 " + rateTxt(autoR.edu) + "%" + (autoR.farm ? " + 농특세 0.2%" : "") + " = " + rateTxt2(autoR.total) + "% · 과세표준 " + wonMan(taxBase));
     $("oTax").textContent = wonMan(tax);
     $("oDeposit").textContent = wonMan(deposit);
     $("oMidLoan").textContent = wonMan(midLoan);
@@ -938,7 +994,7 @@
     $("oNeed").textContent = wonMan(need);
     $("tl1").textContent = wonMan(deposit);
     $("tl2").textContent = wonMan(midOnce);
-    $("tl3").textContent = wonMan(balance - jalloan + tax);
+    $("tl3").textContent = wonMan(atMoveIn);
 
     $("bigNeed").textContent = fmt(need);
     $("bigNeedEcho").textContent = "= " + wonEok(need);
@@ -974,7 +1030,7 @@
       card.dataset.idx = String(i);
       card.innerHTML =
         '<div class="cplx-head"><span class="idx">' + (i + 1) + '</span>' +
-          '<input type="text" class="c-name" aria-label="단지 ' + (i + 1) + ' 이름" placeholder="단지명 (예: ○○힐스테이트 84A)" value="' + esc(c.name) + '">' +
+          '<input type="text" class="c-name" aria-label="단지 ' + (i + 1) + ' 이름" placeholder="단지명 (예: A단지 84A)" value="' + esc(c.name) + '">' +
         '</div>' +
         '<div class="cplx-grid">' +
           '<div class="mini"><label for="c' + i + 'price">분양가 (만 원)</label><input type="number" id="c' + i + 'price" class="c-price" inputmode="numeric" min="0" step="10" value="' + esc(c.price) + '"></div>' +
@@ -1211,7 +1267,7 @@
   }
   // 테스트·외부 연동용 읽기 전용 핸들 (계산 로직을 그대로 노출하지 않고 현재 화면값만 제공)
   window.__minissTool = {
-    version: "1.0",
+    version: "1.1",
     getScores: function(){
       return {
         total: $("scoreTotal").textContent,
@@ -1219,7 +1275,18 @@
         house: $("bHouse").textContent,
         family: $("bFam").textContent,
         acct: $("bAcct").textContent,
+        acctDesc: $("bAcctDesc").textContent,
         eg: { need: $("egNeed").textContent, big: $("egBig").textContent, short: $("egShort").textContent }
+      };
+    },
+    getMoney: function(){
+      return {
+        total: $("oTotal").textContent, rateDesc: $("oRateDesc").textContent, tax: $("oTax").textContent,
+        deposit: $("oDeposit").textContent, midLoan: $("oMidLoan").textContent, midSelf: $("oMidSelf").textContent,
+        balance: $("oBalance").textContent, grand: $("oGrand").textContent, loan: $("oLoan").textContent,
+        need: $("oNeed").textContent, tl3: $("tl3").textContent,
+        verdictBig: $("mVerdictBig").textContent, verdictSub: $("mVerdictSub").textContent,
+        short: $("mShortOut").textContent, left: $("mLeftOut").textContent
       };
     }
   };

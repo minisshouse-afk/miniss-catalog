@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5C1628">
 <title>미니쓰 부동산 분석 노트 · 무료 도구 &amp; 실전 가이드 | 미니크미디어</title>
-<meta name="description" content="부동산·청약이 어려운 왕초보부터 내집마련을 앞둔 실수요자까지. 무료 웹 도구 4종(왕초보 용어 번역기·연봉·자산 테크트리·우리집 유지비 계산표·청약 의사결정 도구 체험판)과 실전 가이드·세트·1:1 상담을 한눈에 정리했습니다.">
+<meta name="description" content="부동산·청약이 어려운 왕초보부터 내집마련을 앞둔 실수요자까지. 무료 웹 도구 4종(왕초보 용어 번역기·연봉·자산 테크트리·우리집 유지비 계산표·청약 의사결정 도구 체험판)과 무료 워크북, 반포124 청약 워크북·청약 실전 Q&amp;A 워크북·네이버 프리미엄콘텐츠·1:1 상담을 한눈에 정리했습니다.">
 <meta property="og:title" content="미니쓰 부동산 분석 노트 · 무료 도구 &amp; 실전 가이드">
 <meta property="og:description" content="객관적 숫자와 실거주 관점으로 정리한 무료 도구·실전 가이드·1:1 상담. 공고문 용어가 낯설 때부터 무료로 써 보세요.">
 <meta property="og:type" content="website">
@@ -298,6 +298,25 @@ footer.foot-notes b{color:var(--ink);}
 footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
 @media (max-width:640px){ .rv-actions{flex-direction:column;} .rv-btn{width:100%;white-space:normal;text-align:center;word-break:keep-all;} }
 @media print{ .topbar,.toolbar{position:static;} body{background:#fff;} }
+
+/* ================= v4: 신뢰 지표 + 단순화 ================= */
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px;}
+.trust-item{display:inline-flex;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--card-line);border-radius:999px;padding:7px 13px;box-shadow:0 2px 0 rgba(92,22,40,.05);cursor:default;}
+.trust-item b{font-size:16px;font-weight:800;color:var(--wine);letter-spacing:-.01em;}
+.trust-item span{font-size:12.5px;color:var(--sub);font-weight:700;}
+.trust-lead{font-size:12.5px;color:var(--sub);margin:6px 0 0;word-break:keep-all;}
+@media (max-width:640px){
+  .trust{gap:6px;margin:12px 0 10px;}
+  .trust-item{padding:6px 11px;gap:4px;}
+  .trust-item b{font-size:14.5px;}
+  .trust-item span{font-size:11.5px;}
+}
+@media (max-width:560px){
+  .top-links{gap:2px;}
+  .top-links a{padding:6px 8px;font-size:12.5px;}
+  .top-links a.store{padding:6px 10px;}
+}
+
 </style>
 </head>
 <body>
@@ -306,10 +325,9 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
   <div class="topbar-in">
     <a class="brand" href="./index.html"><span class="dot"></span>미니쓰 부동산 <small>· 분석 노트</small></a>
     <nav class="top-links" aria-label="빠른 이동">
-      <a class="anchor" href="#free-tools">무료 도구</a>
-      <a class="anchor" href="#catalog">가이드·도구</a>
-      <a class="anchor" href="#consult">1:1 상담</a>
-      <a class="store" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리 스토어 ↗</a>
+      <a href="#free-tools">무료 도구</a>
+      <a href="#paid">유료 상품</a>
+      <a class="store" href="#consult">1:1 상담</a>
     </nav>
   </div>
 </header>
@@ -324,12 +342,18 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
         <p class="kicker">미니쓰 부동산 · 실전 도구 &amp; 가이드</p>
         <h1 id="hero-title">집 고르는 기준,<br>손으로 정리한 <span class="pen">분석 노트</span></h1>
         <p class="lede">국토교통부 실거래가·청약 공고 같은 <b>객관적 숫자</b>와 평면도·동간거리·채광·사생활 같은 <b>실거주 관점</b>으로, 무료 도구부터 실전 가이드·1:1 상담까지 한곳에 모았습니다.</p>
-        <p class="hero-meta">2026년 12월 기준 · 가격과 판매 상태는 리틀리에서 최종 확인</p>
+        <div class="trust" role="list" aria-label="미니쓰 부동산 채널 신뢰 지표">
+          <div class="trust-item" role="listitem"><b>약 7.3만</b><span>유튜브 구독자</span></div>
+          <div class="trust-item" role="listitem"><b>약 1,200편</b><span>제작 영상</span></div>
+          <div class="trust-item" role="listitem"><b>16년</b><span>콘텐츠 제작 경력</span></div>
+        </div>
+        <p class="trust-lead">유튜브 채널 「미니쓰 부동산」에서 청약·분양·실거래 분석 영상을 만들고 있습니다.</p>
+        <p class="hero-meta">2026년 12월 기준 · 가격과 판매 상태는 리틀리 결제 화면에서 최종 확인</p>
         <div class="hero-cta">
           <a class="btn primary" href="#free-tools">무료 도구 바로 써보기 ↓</a>
-          <a class="btn ghost" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 전체 상품 보기 ↗</a>
+          <a class="btn ghost" href="#paid">유료 상품 보기 ↓</a>
         </div>
-        <p class="hero-small">이 페이지는 상품 안내용입니다. 결제와 상품 수령은 리틀리(litt.ly/miniss)에서 이루어집니다.</p>
+        <p class="hero-small">무료 도구는 가입 없이 이 기기에서 바로 쓰고, 결제와 상품 수령은 리틀리의 각 상품 페이지에서 이루어집니다.</p>
       </div>
       <aside class="hero-note" aria-label="미니쓰의 판단 기준">
         <p class="note-title">미니쓰가 집을 보는 3가지 기준</p>
@@ -353,48 +377,34 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
     </div>
 
     <nav class="ladder" aria-label="시작 단계">
-      <a href="#free-tools"><span class="step-t">STEP 1</span><span class="step-b">무료 도구</span><span class="step-s">0원 · 가입 없음</span></a>
-      <a href="#catalog"><span class="step-t">STEP 2</span><span class="step-b">실전 가이드·도구</span><span class="step-s">7,900원~</span></a>
+      <a href="#free-tools"><span class="step-t">STEP 1</span><span class="step-b">무료 도구·워크북</span><span class="step-s">0원 · 가입 없음</span></a>
+      <a href="#paid"><span class="step-t">STEP 2</span><span class="step-b">유료 워크북·구독</span><span class="step-s">9,900원~</span></a>
       <a href="#consult"><span class="step-t">STEP 3</span><span class="step-b">1:1 상담</span><span class="step-s">70,000원~</span></a>
     </nav>
   </section>
 
-  <!-- ================= 필터 툴바 ================= -->
-  <div class="toolbar" role="search" aria-label="상품 필터와 검색">
-    <div class="toolbar-title">지금 내 상황으로 찾기 <small>· 탭을 누르거나 검색해 보세요</small></div>
-    <div class="toolbar-row">
-      <div class="filter-tabs" role="group" aria-label="상황별 필터">
-        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">전체</button>
-        <button type="button" class="filter-tab" data-filter="free" aria-pressed="false">무료 체험</button>
-        <button type="button" class="filter-tab" data-filter="beginner" aria-pressed="false">왕초보</button>
-        <button type="button" class="filter-tab" data-filter="cheongyak" aria-pressed="false">청약·분양</button>
-        <button type="button" class="filter-tab" data-filter="myhome" aria-pressed="false">내집마련·신혼</button>
-        <button type="button" class="filter-tab" data-filter="home" aria-pressed="false">입주·집 점검</button>
-        <button type="button" class="filter-tab" data-filter="life" aria-pressed="false">전세·독립·은퇴</button>
-        <button type="button" class="filter-tab" data-filter="data" aria-pressed="false">구독·데이터</button>
-        <button type="button" class="filter-tab" data-filter="consult" aria-pressed="false">1:1 상담</button>
-      </div>
-      <div class="search-box">
-        <label class="sr-only" for="search">상품 검색</label>
-        <input id="search" type="search" placeholder="상품명·키워드 검색 (예: 환기)" autocomplete="off">
-      </div>
-    </div>
-    <div class="toolbar-meta">
-      <span id="resultCount" aria-live="polite">전체 · 27개</span>
-      <span>무료 도구·가이드·세트·상담 카드에 함께 적용됩니다</span>
-    </div>
-  </div>
-
-  <!-- ================= STEP 1. 무료 도구 ================= -->
+  <!-- ================= STEP 1. 무료 ================= -->
   <section class="cat-section" id="free-tools" data-group="free" aria-labelledby="sec-free">
     <div class="sec-head">
       <div class="sec-kicker"><span class="sec-no">STEP 1</span>지금 바로 무료로</div>
       <h2 class="sec-title" id="sec-free">먼저, <span class="pen">무료로 직접</span> 써 보세요</h2>
-      <p class="sec-sub">가입 없이 지금 바로 쓸 수 있는 무료 웹 도구 4종과 무료 워크북입니다. 입력한 내용은 내 기기(브라우저)에만 저장됩니다.</p>
+      <p class="sec-sub">가입 없이 지금 바로 쓸 수 있는 무료 웹 도구 4종과 무료 워크북 1종입니다. 입력한 내용은 내 기기(브라우저)에만 저장됩니다.</p>
     </div>
     <div class="p-grid">
 
-      <article class="p-card is-free" data-cat="free beginner" data-keywords="용어 번역기 용어사전 왕초보 청약 용어 부동산 용어 전용면적 공급면적 특공 예치금 초성 검색 짝 비교 30초">
+      <article class="p-card is-free" data-group="free" data-keywords="청약 꿀팁 Q&amp;A 워크북 무료판 PDF 꿀팁 현장 질문 자가진단 워크시트">
+        <div class="p-top"><span class="chip free">무료 PDF</span><span class="chip cat">청약·분양</span></div>
+        <h3>청약 꿀팁 Q&amp;A 워크북 <span class="sub">무료판</span></h3>
+        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 청약을 처음 넣기 전, 자주 틀리는 것부터 훑고 싶을 때</p>
+        <p class="p-desc">청약에서 아픈 일은 몰라서보다 순서를 틀려서 생깁니다. 자주 틀리는 꿀팁과 현장 질문, 자가진단 워크시트를 담은 무료 PDF입니다.</p>
+        <ul class="p-list"><li>무료 PDF</li><li>자주 틀리는 꿀팁</li><li>현장 질문 Q&amp;A</li><li>자가진단 워크시트</li></ul>
+        <div class="p-foot">
+          <div class="p-price free">0원<small>리틀리에서 무료로 받기</small></div>
+          <a class="p-btn" href="https://litt.ly/miniss/sale/mS27RaV" target="_blank" rel="noopener">무료 워크북 받기 ↗</a>
+        </div>
+      </article>
+
+      <article class="p-card is-free" data-group="free" data-keywords="용어 번역기 용어사전 왕초보 청약 용어 부동산 용어 전용면적 공급면적 특공 예치금 초성 검색 짝 비교 30초">
         <div class="p-top"><span class="chip free">무료 웹 도구</span><span class="chip cat">왕초보</span></div>
         <h3>왕초보 부동산·청약 용어 30초 번역기</h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 공고문이 외계어처럼 느껴질 때</p>
@@ -406,11 +416,11 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
         </div>
       </article>
 
-      <article class="p-card is-free" data-cat="free beginner myhome" data-keywords="연봉 자산 테크트리 내집마련 5단계 진단기 종잣돈 신혼 생애최초 청약 대출 예산 프리셋">
+      <article class="p-card is-free" data-group="free" data-keywords="연봉 자산 테크트리 내집마련 5단계 진단기 종잣돈 신혼 생애최초 청약 대출 예산 프리셋">
         <div class="p-top"><span class="chip free">무료 웹 진단</span><span class="chip cat">왕초보</span></div>
         <h3>연봉·자산별 내집마련 5단계 테크트리</h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 내 연봉·종잣돈이면 어디부터 해야 할지 막막할 때</p>
-        <p class="p-desc">나이·혼인·자녀·가구 연봉·가용 종잣돈·거주 지역을 넣으면, 지금 내 위치가 5단계 중 어디인지 찍어 주고 현실 가능한 예산 범위·맞는 청약·대출 경로·다음 6개월 할 일을 정리해 줍니다.</p>
+        <p class="p-desc">나이·혼인·자녀·주택 소유 이력·가구 연봉·가용 종잣돈·거주 지역을 넣으면, 지금 내 위치가 5단계 중 어디인지 찍어 주고 현실 가능한 예산 범위·맞는 청약·대출 경로·다음 6개월 할 일을 정리해 줍니다.</p>
         <ul class="p-list"><li>5단계 진단</li><li>예산 범위(보수~표준)</li><li>1~3순위 주거 전략</li><li>6개월 체크리스트</li></ul>
         <div class="p-foot">
           <div class="p-price free">0원<small>무료 · 입력값은 기기에만 저장</small></div>
@@ -418,7 +428,7 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
         </div>
       </article>
 
-      <article class="p-card is-free" data-cat="free home" data-keywords="유지비 계산기 관리비 대출이자 세금 장기수선충당금 주거비 부담률 갈아타기 스트레스 테스트">
+      <article class="p-card is-free" data-group="free" data-keywords="유지비 계산기 관리비 대출이자 세금 장기수선충당금 주거비 부담률 갈아타기 스트레스 테스트">
         <div class="p-top"><span class="chip free">무료 웹 계산기</span><span class="chip cat">입주·집 점검</span></div>
         <h3>우리집 유지비 계산표</h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 갈아탈 집, 감당할 수 있을지 숫자로 보고 싶을 때</p>
@@ -430,7 +440,7 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
         </div>
       </article>
 
-      <article class="p-card is-free" data-cat="free cheongyak" data-keywords="청약 의사결정 도구 체험판 가점 자금 취득세 5개 단지 비교 예치금 84점">
+      <article class="p-card is-free" data-group="free" data-keywords="청약 의사결정 도구 체험판 가점 자금 취득세 5개 단지 비교 예치금 84점">
         <div class="p-top"><span class="chip free">무료 웹 체험판</span><span class="chip cat">청약·분양</span></div>
         <h3>청약 의사결정 도구 체험판</h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 내 가점·자금으로 이 단지가 되는지 바로 확인하고 싶을 때</p>
@@ -442,334 +452,88 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
         </div>
       </article>
 
-      <article class="p-card is-free" data-cat="free beginner cheongyak" data-keywords="청약 꿀팁 Q&amp;A 워크북 무료판 PDF 꿀팁 현장 질문 자가진단 워크시트">
-        <div class="p-top"><span class="chip free">무료 PDF</span><span class="chip cat">청약·분양</span></div>
-        <h3>청약 꿀팁 Q&amp;A 워크북 <span class="sub">무료판</span></h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 청약을 처음 넣기 전, 자주 틀리는 것부터 훑고 싶을 때</p>
-        <p class="p-desc">청약에서 아픈 일은 몰라서보다 순서를 틀려서 생깁니다. 자주 틀리는 꿀팁과 현장 질문, 자가진단 워크시트를 담은 무료 PDF입니다.</p>
-        <ul class="p-list"><li>무료 PDF</li><li>자주 틀리는 꿀팁</li><li>현장 질문 Q&amp;A</li><li>자가진단 워크시트</li></ul>
-        <div class="p-foot">
-          <div class="p-price free">0원<small>리틀리에서 무료로 받기</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 받기 ↗</a>
-        </div>
-      </article>
-
     </div>
   </section>
 
-  <!-- ================= STEP 2. 유료 가이드·도구 ================= -->
-  <section class="cat-section" id="catalog" data-group="paid" aria-labelledby="sec-paid">
+  <!-- ================= STEP 2. 유료 워크북·구독 ================= -->
+  <section class="cat-section" id="paid" data-group="paid" aria-labelledby="sec-paid">
     <div class="sec-head">
-      <div class="sec-kicker"><span class="sec-no">STEP 2</span>유료 가이드·도구 · 한눈에 비교</div>
-      <h2 class="sec-title" id="sec-paid">필요한 것만 골라 담는 <span class="pen">실전 가이드</span></h2>
-      <p class="sec-sub">지금 바로 살 수 있는 상품은 <b>바로 이용</b>, 곧 출시하는 상품은 <b>출시 준비 중</b>으로 표시했습니다. 결제와 다운로드는 리틀리에서 이루어집니다.</p>
+      <div class="sec-kicker"><span class="sec-no">STEP 2</span>유료 워크북 · 구독</div>
+      <h2 class="sec-title" id="sec-paid">지금 살 수 있는 <span class="pen">실전 워크북·구독</span></h2>
+      <p class="sec-sub">모든 상품은 리틀리·네이버 프리미엄콘텐츠의 <b>각 상품 페이지</b>에서 바로 결제합니다. 버튼을 누르면 그 상품으로 곧장 이동합니다.</p>
     </div>
     <div class="p-grid">
 
-      <article class="p-card" data-cat="beginner cheongyak" data-keywords="청약 실전 Q&amp;A 워크북 유료판 실전 워크북 공고문 해독 실수 방지 사례">
-        <div class="p-top"><span class="chip on">바로 이용</span><span class="chip cat">청약·분양</span></div>
+      <article class="p-card" data-group="paid" data-keywords="디에이치 반포124 청약 워크북 확정판 34쪽 공급금액 특공 배정표 자금 납부 스케줄">
+        <div class="p-top"><span class="chip on">바로 구매</span><span class="chip cat">청약·분양</span></div>
+        <h3>디에이치 반포124 청약 워크북 <span class="sub">공고 후 확정판</span></h3>
+        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 반포124 접수 전에 일정·가격·자금을 한 번에 정리하고 싶을 때</p>
+        <p class="p-desc">2026.12.24 입주자모집공고와 공식 도면을 반영한 34쪽 실전 워크북입니다. 확정 일정, 주택형별 공급금액, 특별공급 배정표, 자금 납부 스케줄, 동·라인 확인 프레임과 공고문 확정값 부록을 담았습니다.</p>
+        <ul class="p-list"><li>34쪽 PDF</li><li>확정 일정·공급금액</li><li>특공 배정표</li><li>자금 납부 스케줄</li></ul>
+        <div class="p-foot">
+          <div class="p-price">9,900원<small>리틀리에서 결제·다운로드</small></div>
+          <a class="p-btn solid" href="https://litt.ly/miniss/sale/3yAXcPM" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="p-card" data-group="paid" data-keywords="청약 실전 Q&amp;A 워크북 유료판 실전 워크북 공고문 해독 실수 방지 사례">
+        <div class="p-top"><span class="chip on">바로 구매</span><span class="chip cat">청약·분양</span></div>
         <h3>청약 실전 Q&amp;A 워크북 <span class="sub">유료판</span></h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 무료판을 다 봤고 실전 사례와 공고문 해독까지 가고 싶을 때</p>
         <p class="p-desc">2026년에 바뀐 제도, 부부 청약 전략, 자금 계산, 공고문 해독, 실수 방지 Q&amp;A, 실행 시트까지 담은 실전 워크북입니다.</p>
         <ul class="p-list"><li>실수 방지 Q&amp;A</li><li>공고문 12항목 해독</li><li>실행 시트 4장</li></ul>
         <div class="p-foot">
-          <div class="p-price">9,900원<small>리틀리에서 45% 할인 판매 중 · 결제·다운로드</small></div>
-          <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+          <div class="p-price">9,900원<small>리틀리에서 결제·다운로드</small></div>
+          <a class="p-btn solid" href="https://litt.ly/miniss/sale/ZNEfpQo" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
         </div>
       </article>
 
-      <article class="p-card" data-cat="cheongyak" data-keywords="청약 의사결정 도구 정식판 엑셀 시트 가점 자금 취득세 5개 단지 비교 오프라인 웹도구 사용설명서">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">청약·분양</span></div>
-        <h3>청약 의사결정 도구 정식판</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 무료 체험판을 써 보고 내 조건을 파일로 저장·비교하고 싶을 때</p>
-        <p class="p-desc">가점·자금(취득세)·5개 단지 비교를 엑셀 4시트와 오프라인 웹도구로. 무료 체험판과 계산 기준은 같고, 엑셀 원본과 4쪽 사용설명서가 더해집니다.</p>
-        <ul class="p-list"><li>엑셀 시트 4종</li><li>4쪽 사용설명서</li><li>오프라인 웹도구</li><li>5개 단지 비교</li></ul>
-        <p class="p-special">한시 출시 기념 특가입니다. 종료 시점은 리틀리 공지 기준입니다.</p>
-        <div class="p-foot">
-          <div class="price-box">
-            <div class="price-was-row"><s class="price-was">정가 19,000원</s><span class="price-off">22% 할인</span></div>
-            <div class="p-price">출시 특가 14,900원<small>리틀리에서 확인·결제</small></div>
-          </div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="cheongyak data" data-keywords="주간 청약캘린더 실거래 모니터 알림 네이버 프리미엄콘텐츠 구독 주간 리포트">
-        <div class="p-top"><span class="chip neo">연재 준비 중</span><span class="chip cat">청약·분양</span></div>
-        <h3>주간 청약캘린더·실거래 모니터</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 매주 청약 일정과 실거래 흐름을 한 편으로 훑고 싶을 때</p>
-        <p class="p-desc">매주 월요일, 수도권 청약 일정과 신고가·급락 실거래, 미니쓰 한 줄 해석, 다음 주 주목 단지를 한 편으로 정리합니다.</p>
-        <ul class="p-list"><li>주간 연재</li><li>모니터 엑셀 시트 5종</li><li>2026년 12월 4주차 샘플</li></ul>
+      <article class="p-card" data-group="paid" data-keywords="네이버 프리미엄콘텐츠 구독 유료 글 노션 판단 기준 자료실 정보 사이트 전술 로드맵 청약분석 전자책">
+        <div class="p-top"><span class="chip neo">월 구독</span><span class="chip cat">구독·데이터</span></div>
+        <h3>네이버 프리미엄콘텐츠 <span class="sub">미니쓰 부동산</span></h3>
+        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 청약·실거래 흐름과 판단 기준을 꾸준히 받아 보고 싶을 때</p>
+        <p class="p-desc">미니쓰 부동산의 네이버 프리미엄콘텐츠 유료 구독입니다. 유료 글과 함께 노션 판단 기준 자료실, 202개 정보 사이트, 6단계 전술 로드맵, 2026년 버전 청약분석 전자책을 제공합니다.</p>
+        <ul class="p-list"><li>유료 글</li><li>노션 판단 기준 자료실</li><li>202개 정보 사이트</li><li>6단계 전술 로드맵</li><li>청약분석 전자책</li></ul>
         <div class="p-foot">
           <div class="p-price">월 5,500원<small>네이버 프리미엄콘텐츠 구독</small></div>
           <a class="p-btn" href="https://contents.premium.naver.com/minisshouse/main" target="_blank" rel="noopener">네이버 프리미엄콘텐츠 ↗</a>
         </div>
       </article>
 
-      <article class="p-card" data-cat="cheongyak data" data-keywords="분양가 메리트 랭킹 안전마진 실거래 월간 리포트 분양가 비교">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">청약·분양</span></div>
-        <h3>분양가 메리트 랭킹</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 신규 분양 단지가 주변 시세보다 싼지 따져 보고 싶을 때</p>
-        <p class="p-desc">신규 분양 단지의 분양가·발코니·유상옵션을 주변 실거래와 비교해 안전마진과 가격 메리트를 자동 랭킹으로 계산합니다.</p>
-        <ul class="p-list"><li>엑셀 시트 · 자동 수식 315개</li><li>2026년 12월 샘플</li><li>월간 리포트</li></ul>
-        <div class="p-foot">
-          <div class="p-price">9,900원~<small>정가 14,900원 · 출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="cheongyak data" data-keywords="경쟁률 예측 노트 청약 경쟁률 공급 물량 전망 리포트">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">청약·분양</span></div>
-        <h3>경쟁률 예측 노트</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 넣기 전에 이 단지 경쟁이 얼마나 셀지 가늠하고 싶을 때</p>
-        <p class="p-desc">과거 경쟁률과 공급 물량으로 타입별 경쟁 강도를 전망하는 참고 리포트입니다. 전망이므로 적중을 보장하지 않습니다.</p>
-        <ul class="p-list"><li>엑셀 모델 · 수식 227개</li><li>고덕엘리스트 샘플</li><li>단지 3곳 묶음 가능</li></ul>
-        <div class="p-foot">
-          <div class="p-price">9,900원<small>3개 단지 묶음 19,900원 · 출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="data" data-keywords="지역 대장 아파트 지수 수도권 월간 데이터 리포트">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">구독·데이터</span></div>
-        <h3>지역 대장 아파트 지수</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 우리 동네 대장 단지 가격이 오르는지 내리는지 보고 싶을 때</p>
-        <p class="p-desc">도시별 대장 단지의 가격 흐름을 지수화한 월간 데이터 리포트입니다. 거래가 없는 달은 ‘이월’로 분명히 표기합니다.</p>
-        <ul class="p-list"><li>엑셀 시트 · 수식 191개</li><li>수도권 8권역 샘플</li><li>월간 리포트</li></ul>
-        <div class="p-foot">
-          <div class="p-price">12,000원~<small>연간 구독 49,000원 · 출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="home" data-keywords="입주 사전점검 실전 가이드 체크리스트 하자 사진 접수표 90분 동선">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">입주·집 점검</span></div>
-        <h3>입주 사전점검 실전 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 첫 사전점검을 앞두고 뭐부터 봐야 할지 모를 때</p>
-        <p class="p-desc">사전점검 현장 경험을 90분 동선, 공간별 하자 체크, 사진 찍는 법, 앱·접수표 작성법으로 정리했습니다.</p>
-        <ul class="p-list"><li>PDF 10쪽 가이드</li><li>모바일 체크리스트 92항목</li><li>사진 촬영·접수표 작성법</li></ul>
-        <div class="p-foot">
-          <div class="p-price tbd">리틀리에서 확인<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="home" data-keywords="모델하우스 체크 시트 유상옵션 합계 현장 질문 견본주택">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">입주·집 점검</span></div>
-        <h3>모델하우스 체크 시트</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 모델하우스에 가서 뭘 물어봐야 할지 막막할 때</p>
-        <p class="p-desc">모델하우스 방문 전에 챙길 질문을 6쪽 체크시트와 스마트폰 체크리스트에 정리했습니다. 유상옵션 합계도 현장에서 바로 계산합니다.</p>
-        <ul class="p-list"><li>PDF 6쪽</li><li>모바일 체크리스트 52항목</li><li>유상옵션 합계 계산기</li></ul>
-        <div class="p-foot">
-          <div class="p-price">9,900원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="home" data-keywords="새집 증후군 환기 가이드 베이크아웃 실내공기질 입주 청소">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">입주·집 점검</span></div>
-        <h3>새집 증후군·환기 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 입주 전 베이크아웃과 환기를 어떻게 해야 할지 궁금할 때</p>
-        <p class="p-desc">입주 전 베이크아웃 5단계부터 입주 후 1·3개월 환기 루틴, 온·습도 기준, 입주 청소·가구 반입 순서까지 담았습니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>30일 체크리스트</li><li>냄새별 원인과 대처</li></ul>
-        <div class="p-foot">
-          <div class="p-price">7,900원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="myhome life" data-keywords="부모 지원 내집마련 가이드 증여 차용 명의 자금조달계획서">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">내집마련·신혼</span></div>
-        <h3>부모 지원 내집마련 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 자녀의 첫 집 마련을 돕는데 증여·차용·명의가 헷갈릴 때</p>
-        <p class="p-desc">자녀 결혼·내집마련 자금을 보태는 부모를 위해 증여·차용·명의·자금조달계획서를 순서대로 정리했습니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>증여세 0원 한도 지도</li><li>차용증·공동명의 비교</li></ul>
-        <div class="p-foot">
-          <div class="p-price">15,000원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="life" data-keywords="전세 만기 대응 가이드 갱신 매수 이사 역전세 보증금 반환 지연">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">전세·독립·은퇴</span></div>
-        <h3>전세 만기 대응 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 전세 만기가 다가오는데 갱신할지, 옮길지, 살지 고민될 때</p>
-        <p class="p-desc">전세 만기를 앞두고 갱신·매수 전환·이사를 결정하고, 역전세·보증금 반환 지연에 대응하도록 D-6개월부터 정리했습니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>D-6개월 타임라인</li><li>갈래별 의사결정표</li><li>통지 문구 3가지</li></ul>
-        <div class="p-foot">
-          <div class="p-price">15,000원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="life" data-keywords="자녀 독립 주거 가이드 자취 월세 전세 청년 대출 계약 전 확인">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">전세·독립·은퇴</span></div>
-        <h3>자녀 독립 주거 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 자녀가 독립해 첫 자취를 앞두고 뭘 챙겨야 할지 모를 때</p>
-        <p class="p-desc">대학생·사회초년생 자녀의 첫 자취를 앞둔 부모와 자녀를 위해 월세 vs 전세 손익, 청년 정책대출, 계약 전 확인을 정리했습니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>보증금 전환율 비교</li><li>청년 정책대출 표</li><li>계약 전 확인 7가지</li></ul>
-        <div class="p-foot">
-          <div class="p-price">12,000원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="life" data-keywords="은퇴 다운사이징 가이드 큰집 매도 중소형 양도세 건강보험료">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">전세·독립·은퇴</span></div>
-        <h3>은퇴 다운사이징 가이드</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 큰 집을 팔고 작은 집으로 옮기려는데 순서와 세금이 걱정될 때</p>
-        <p class="p-desc">큰 집 매도 → 자녀 근처 중소형 매수의 순서, 자금 공백, 남는 현금의 월 현금흐름, 양도세·보유세·건강보험료까지 다룹니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>매도·매수 시뮬레이션</li><li>세금·건강보험료 체크</li></ul>
-        <div class="p-foot">
-          <div class="p-price">19,000원<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="myhome cheongyak" data-keywords="신혼부부 내집마련 패키지 특공 부부 중복청약 전세 매수 대출 신혼 시나리오">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">내집마련·신혼</span></div>
-        <h3>신혼부부 내집마련 패키지</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 신혼 특공·대출·전세냐 매매냐를 한 번에 정리하고 싶을 때</p>
-        <p class="p-desc">특공 3종 비교, 부부 중복청약, 소득·자산·대출 한도, 전세 vs 매수를 신혼 시나리오로 정리한 패키지입니다.</p>
-        <ul class="p-list"><li>PDF 8쪽</li><li>의사결정 엑셀 시트 5종</li><li>특공 자가진단 · 전세 vs 매수</li></ul>
-        <div class="p-foot">
-          <div class="p-price tbd">리틀리에서 확인<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="data" data-keywords="사연 사례 데이터베이스 사연상담소 검색 필터 노션 CSV 익명">
-        <div class="p-top"><span class="chip soon">출시 준비 중</span><span class="chip cat">구독·데이터</span></div>
-        <h3>사연 사례 데이터베이스</h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 비슷한 처지의 사연과 사례를 훑어보고 싶을 때</p>
-        <p class="p-desc">사연상담소 사례를 유형별로 검색·필터링해 보는 인터랙티브 웹 DB와 노션 임포트용 CSV입니다.</p>
-        <ul class="p-list"><li>웹 DB</li><li>노션 임포트 CSV</li><li>익명화 샘플 8건</li></ul>
-        <div class="p-foot">
-          <div class="p-price tbd">리틀리에서 확인<small>출시 준비 중</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="beginner cheongyak" data-keywords="청약분석 실전비법 전자책 개정판 2026.12 PDF">
-        <div class="p-top"><span class="chip rev">개정 중</span><span class="chip cat">청약·분양</span></div>
-        <h3>청약분석 실전비법 <span class="sub">2026.12 개정판</span></h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 청약 분석을 기초부터 깊이 있게 한 권으로 정리해 두고 싶을 때</p>
-        <p class="p-desc">2025년 12월 전자책을 2026년 12월 기준 제도·법령으로 다시 쓰고 있습니다. 예시 이미지와 레이아웃을 다듬은 뒤 판매를 시작합니다.</p>
-        <ul class="p-list"><li>전자책 PDF</li><li>2026.12 기준 제도 반영</li><li>예시 이미지·레이아웃 보강 중</li></ul>
-        <div class="p-foot">
-          <div class="p-price tbd">개정 중<small>가격·판매 일정은 추후 안내</small></div>
-          <a class="p-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 새 소식 보기 ↗</a>
-        </div>
-      </article>
-
     </div>
   </section>
 
-  <!-- ================= 세트 ================= -->
-  <section class="cat-section" id="bundles" data-group="bundles" aria-labelledby="sec-bundles">
-    <div class="sec-head">
-      <div class="sec-kicker"><span class="sec-no">세트</span>함께 보면 더 좋은 구성</div>
-      <h2 class="sec-title" id="sec-bundles">필요한 가이드를 <span class="pen">묶음으로</span> 더 알뜰하게</h2>
-      <p class="sec-sub">단품을 하나씩 사는 것보다 유리한 추천 구성입니다. 세트 가격은 추천가 기준이며, 최종 판매가·구성은 리틀리에서 확인해 주세요.</p>
-    </div>
-    <div class="bundle-grid">
-
-      <article class="bundle-card" data-cat="home" data-keywords="집 점검 3종 세트 입주 사전점검 새집 증후군 환기 모델하우스 체크 세트">
-        <div class="bundle-top"><span class="chip star">추천 세트</span><span class="chip soon">출시 준비 중</span></div>
-        <h3>집 점검 3종 세트</h3>
-        <p class="bundle-tagline">입주 전 사전점검부터 모델하우스·환기까지</p>
-        <ul class="bundle-items">
-          <li>입주 사전점검 실전 가이드 (PDF 10쪽 + 모바일 체크리스트 92항목)</li>
-          <li>새집 증후군·환기 가이드 (PDF 8쪽)</li>
-          <li>모델하우스 체크 시트 (PDF 6쪽 + 모바일 체크리스트 52항목)</li>
-        </ul>
-        <div class="price-box">
-          <div class="price-was-row"><s class="price-was">정가 24,900원</s><span class="price-off">20% 할인</span></div>
-          <div class="bundle-price">출시 특가 19,900원<small>세트 가격</small></div>
-        </div>
-        <p class="bundle-special">한시 출시 기념 특가입니다. 종료 시점은 리틀리 공지 기준입니다.</p>
-        <p class="bundle-note">PDF 3종(24쪽)과 스마트폰 체크리스트 2종을 한 묶음으로. 입주 전에 필요한 점검을 한 번에 챙깁니다.</p>
-        <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-      </article>
-
-      <article class="bundle-card" data-cat="life" data-keywords="생애주기 가이드 4종 부모 지원 전세 만기 자녀 독립 은퇴 세트">
-        <div class="bundle-top"><span class="chip star">추천 세트</span><span class="chip soon">출시 준비 중</span></div>
-        <h3>생애주기 가이드 4종</h3>
-        <p class="bundle-tagline">부모 지원 · 전세 만기 · 자녀 독립 · 은퇴</p>
-        <ul class="bundle-items">
-          <li>부모 지원 내집마련 가이드 (PDF 8쪽)</li>
-          <li>전세 만기 대응 가이드 (PDF 8쪽)</li>
-          <li>자녀 독립 주거 가이드 (PDF 8쪽)</li>
-          <li>은퇴 다운사이징 가이드 (PDF 8쪽)</li>
-        </ul>
-        <div class="bundle-price-row"><span class="bundle-was">단품 합 61,000원</span><span class="bundle-off">약 20% 할인</span></div>
-        <div class="bundle-price">49,000원<small>세트 추천가</small></div>
-        <p class="bundle-note">출시 후 2주 한정 런칭가 39,000원을 운영할 예정입니다. (최종 가격은 리틀리 공지 기준)</p>
-        <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-      </article>
-
-      <article class="bundle-card" data-cat="myhome cheongyak" data-keywords="신혼부부 내집마련 패키지 특공 부부 중복청약 전세 매수">
-        <div class="bundle-top"><span class="chip star">패키지</span><span class="chip soon">출시 준비 중</span></div>
-        <h3>신혼부부 내집마련 패키지</h3>
-        <p class="bundle-tagline">특공 · 부부 중복청약 · 대출 · 전세 vs 매수</p>
-        <ul class="bundle-items">
-          <li>신혼부부 내집마련 패키지 PDF (8쪽)</li>
-          <li>의사결정 엑셀 시트 5종 (특공 자가진단 · 전세 vs 매수)</li>
-          <li>무료 청약 꿀팁 Q&amp;A 워크북 · 청약 의사결정 도구 체험판 연결</li>
-        </ul>
-        <div class="bundle-price-row"><span class="bundle-note" style="margin:0;border:0;padding:0">가격·구성 확정 전</span></div>
-        <div class="bundle-price">리틀리에서 확인<small>출시 준비 중</small></div>
-        <p class="bundle-note">2026년 12월 기준 특공·대출 규제를 반영한 신혼 시나리오 패키지입니다.</p>
-        <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 확인 ↗</a>
-      </article>
-
-    </div>
-    <p class="bundle-extra"><b>작은 세트도 있어요</b> — 부모 지원 + 자녀 독립 2종 <b>24,000원</b> (단품 합 27,000원) · 전세 만기 + 은퇴 다운사이징 2종 <b>29,000원</b> (단품 합 34,000원) · 모두 출시 준비 중 기준가입니다.</p>
-  </section>
-
-  <!-- ================= STEP 3. 1:1 상담 & B2B ================= -->
+  <!-- ================= STEP 3. 1:1 상담 & 협업 문의 ================= -->
   <section class="cat-section" id="consult" data-group="consult" aria-labelledby="sec-consult">
     <div class="sec-head">
       <div class="sec-kicker"><span class="sec-no">STEP 3</span>1:1 상담 · 협업 문의</div>
       <h2 class="sec-title" id="sec-consult">내 조건이 복잡할 때는 <span class="pen">1:1 상담</span>으로</h2>
-      <p class="sec-sub">가이드와 도구를 읽고도 결정이 어렵다면, 내 조건을 정리한 이메일 상담을 이용해 보세요. 상담 신청과 결제는 리틀리에서 진행합니다.</p>
+      <p class="sec-sub">가이드와 도구를 읽고도 결정이 어렵다면, 내 조건을 정리한 이메일 상담을 이용해 보세요. 상담 신청과 결제는 리틀리의 각 상담 상품 페이지에서 진행합니다.</p>
     </div>
 
     <div class="consult-grid">
 
-      <article class="p-card" data-cat="consult cheongyak" data-keywords="반포124 급행 상담 청약 특공 70000 이메일 상담">
-        <div class="p-top"><span class="chip on">바로 이용</span><span class="chip cat">1:1 상담</span></div>
+      <article class="p-card" data-group="consult" data-keywords="반포124 급행 상담 청약 특공 70000 이메일 상담">
+        <div class="p-top"><span class="chip on">바로 신청</span><span class="chip cat">1:1 상담</span></div>
         <h3>반포124 급행 상담</h3>
         <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 공고가 임박해 특공·가점·자금 조건만 빠르게 점검하고 싶을 때</p>
         <p class="p-desc">일정이 촉박한 단지의 특공·가점·자금 조건을 빠르게 점검하는 급행 이메일 상담입니다. 공고 일정에 따라 운영합니다.</p>
         <ul class="p-list"><li>이메일 1회 답변</li><li>급행 트랙</li></ul>
         <div class="p-foot">
           <div class="p-price">70,000원<small>리틀리에서 신청·결제</small></div>
-          <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+          <a class="p-btn solid" href="https://litt.ly/miniss/sale/WHKZ4Pt" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
         </div>
       </article>
 
-      <article class="p-card" data-cat="consult" data-keywords="1:1 맞춤 상담 기본 90000 이메일 상담 가점 자금 후보 단지">
-        <div class="p-top"><span class="chip on">바로 이용</span><span class="chip cat">1:1 상담</span></div>
-        <h3>1:1 맞춤 상담 <span class="sub">기본</span></h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 가점·자금·후보 단지를 놓고 방향을 한 번 정리하고 싶을 때</p>
-        <p class="p-desc">가점·자금·후보 단지 같은 내 조건을 정리해 방향을 잡는 이메일 상담입니다.</p>
-        <ul class="p-list"><li>이메일 맞춤 답변</li><li>내 조건 정리</li></ul>
+      <article class="p-card" data-group="consult" data-keywords="1:1 맞춤 상담 기본 90000 심화 250000 이메일 상담 가점 자금 후보 단지 갈아타기">
+        <div class="p-top"><span class="chip on">바로 신청</span><span class="chip cat">1:1 상담</span></div>
+        <h3>1:1 맞춤 상담 <span class="sub">기본 · 심화</span></h3>
+        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 가점·자금·후보 단지나 갈아타기 방향을 한 번 정리하고 싶을 때</p>
+        <p class="p-desc">가점·자금·후보 단지 같은 내 조건을 정리해 방향을 잡는 기본 상담(90,000원)과, 매도·매수 순서와 자금 공백까지 깊게 설계하는 심화 상담(250,000원)을 이메일로 답변합니다.</p>
+        <ul class="p-list"><li>기본 90,000원</li><li>심화 250,000원</li><li>이메일 맞춤 답변</li></ul>
         <div class="p-foot">
-          <div class="p-price">90,000원<small>리틀리에서 신청·결제</small></div>
-          <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="p-card" data-cat="consult" data-keywords="1:1 맞춤 상담 심화 250000 갈아타기 매도 매수 자금">
-        <div class="p-top"><span class="chip on">바로 이용</span><span class="chip cat">1:1 상담</span></div>
-        <h3>1:1 맞춤 상담 <span class="sub">심화</span></h3>
-        <p class="p-fit"><span>이런 분께 딱 맞아요</span> · 매도·매수 순서와 자금 공백까지 깊게 설계하고 싶을 때</p>
-        <p class="p-desc">매도·매수 순서와 자금 공백까지 깊게 설계하는 심화 이메일 상담입니다.</p>
-        <ul class="p-list"><li>이메일 심화 답변</li><li>갈아타기·자금 설계</li></ul>
-        <div class="p-foot">
-          <div class="p-price">250,000원<small>리틀리에서 신청·결제</small></div>
-          <a class="p-btn solid" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+          <div class="p-price">90,000원~<small>기본 90,000원 · 심화 250,000원 · 리틀리에서 결제</small></div>
+          <a class="p-btn solid" href="https://litt.ly/miniss/sale/M3EY2mH" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
         </div>
       </article>
 
@@ -786,116 +550,14 @@ footer.foot-notes .foot-line{margin:0 0 4px;word-break:keep-all;}
     </div>
   </section>
 
-  <!-- 빈 결과 -->
-  <div class="empty-state" id="emptyState" hidden>
-    <b>검색 결과가 없습니다</b>
-    다른 키워드로 검색하거나 필터를 초기화해 보세요.
-    <br><button type="button" id="resetFilter">필터 초기화</button>
-  </div>
-
-  <!-- ================= 미니쓰 분석노트 이용 후기 (통합 후기 섹션) ================= -->
-  <!-- 후기 운영 메모
-       · 실제로 접수·공개 동의한 후기만 이 섹션에 추가합니다. 가짜 후기·가짜 별점·가짜 평균 점수는 절대 넣지 않습니다.
-       · 원고·문항: 후기수집_구글폼_3문항_초안.md
-       · 후기가 10개 이상 쌓인 상품은 개별 카드로 분리합니다. (운영 팁은 위 문서 8번 참고) -->
-  <section class="review" id="reviews" aria-labelledby="review-title">
-    <div class="sec-head rv-head">
-      <div class="sec-kicker">미니쓰 분석노트 이용 후기</div>
-      <h2 class="sec-title" id="review-title">이용해 보신 분들의 <span class="pen">솔직한 한 줄</span></h2>
-      <p class="sec-sub">무료 도구부터 워크북·1:1 상담까지, 실제로 써 보신 분들의 후기를 모아 공개하는 곳입니다. 좋은 점만이 아니라 아쉬웠던 점도 그대로 남겨 주세요.</p>
-    </div>
-
-    <div class="rv-empty">
-      <p class="rv-empty-t">아직 공개된 후기가 없습니다</p>
-      <p class="rv-empty-b">이용해 보신 분들의 솔직한 한 줄 후기를 모으고 있어요. 후기가 모이면 상품별 태그와 함께 이곳에 차근차근 공개합니다.</p>
-      <p class="rv-tags-label">후기에 붙는 상품 태그</p>
-      <p class="rv-tags">무료 웹 도구 · 무료 워크북 · 청약 실전 Q&amp;A 워크북 · 실전 가이드 · 세트 · 1:1 상담</p>
-    </div>
-
-    <!-- 후기 목록 시작: 실제 공개 후기가 생기면 <div class="rv-list"> 안에 카드를 추가하고 위 .rv-empty 안내문은 지웁니다. -->
-    <!-- 후기 목록 끝 -->
-
-    <div class="rv-actions">
-      <!-- GOOGLE_FORM_URL -->
-      <!-- 구글폼을 만든 뒤 아래 href를 구글폼 응답 URL로 교체하고, 안내 문구를 '구글폼으로 남기기'로 바꿉니다. (구글폼 초안: 후기수집_구글폼_3문항_초안.md) -->
-      <a class="rv-btn solid" href="mailto:minisshouse@gmail.com?subject=%5B%EB%AF%B8%EB%8B%88%EC%93%B0%20%EB%B6%80%EB%8F%99%EC%82%B0%5D%20%ED%9B%84%EA%B8%B0%20%EB%B3%B4%EB%82%B4%EA%B8%B0&amp;body=%EC%9D%B4%EC%9A%A9%ED%95%B4%20%EB%B3%B4%EC%8B%A0%20%EB%8F%84%EA%B5%AC%C2%B7%EC%83%81%ED%92%88%3A%20%0A%EC%A0%84%EB%B0%98%EC%A0%81%EC%9D%B8%20%EB%A7%8C%EC%A1%B1%EB%8F%84%20(1~5%EC%A0%90)%3A%20%0A%ED%95%9C%20%EC%A4%84%20%ED%9B%84%EA%B8%B0%3A%20%0A%EB%8B%89%EB%84%A4%EC%9E%84(%EC%84%A0%ED%83%9D)%3A%20%0A%EA%B3%B5%EA%B0%9C%20%EB%8F%99%EC%9D%98%20%EC%97%AC%EB%B6%80%3A%20%EB%84%A4%2F%EC%95%84%EB%8B%88%EC%98%A4"><span class="rv-btn-t">후기 보내기 →</span><span class="rv-btn-s">구글폼 연결 예정 · 현재 메일 접수</span></a>
-      <a class="rv-btn" href="https://litt.ly/miniss" target="_blank" rel="noopener">리틀리 스토어 ↗</a>
-    </div>
-    <p class="rv-consent">후기는 공개에 동의해 주신 내용만, 닉네임(미입력 시 익명)과 상품 태그를 붙여 선별해 싣습니다. 개인을 알아볼 수 있는 정보는 싣지 않습니다.</p>
-  </section>
-
   <footer class="foot-notes">
-    <p class="foot-line"><b>안내</b> — 이 페이지는 상품 안내용이며, 결제와 상품 수령은 리틀리(litt.ly/miniss)에서 이루어집니다. 표시된 가격은 2026년 12월 기준 추천가·판매가이며 판매 상태에 따라 달라질 수 있습니다.</p>
+    <p class="foot-line"><b>안내</b> — 이 페이지는 상품 안내용이며, 결제와 상품 수령은 리틀리·네이버 프리미엄콘텐츠의 각 상품 페이지에서 이루어집니다. 표시된 가격은 2026년 12월 기준 판매가입니다.</p>
     <p class="foot-line"><b>면책</b> — 부동산·청약·세금 관련 내용은 공공 자료와 일반적 기준을 바탕으로 한 참고용 정보이며 법적·세무적 자문이 아닙니다. 최종 자격과 금액은 청약홈 공고문·실거래가 공개시스템·전문가 확인이 우선합니다.</p>
-    <p class="foot-line">© 2026 미니크미디어 · 미니쓰 부동산 (litt.ly/miniss)</p>
+    <p class="foot-line">© 2026 미니크미디어 · 미니쓰 부동산</p>
   </footer>
 
 </div>
 </main>
 
-<script>
-(function () {
-  'use strict';
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.filter-tab'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
-  var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
-  var search = document.getElementById('search');
-  var countEl = document.getElementById('resultCount');
-  var emptyEl = document.getElementById('emptyState');
-  var resetBtn = document.getElementById('resetFilter');
-  var current = 'all';
-  var NAMES = {
-    free: '무료 체험',
-    beginner: '왕초보',
-    cheongyak: '청약·분양',
-    myhome: '내집마련·신혼',
-    home: '입주·집 점검',
-    life: '전세·독립·은퇴',
-    data: '구독·데이터',
-    consult: '1:1 상담'
-  };
-
-  function apply() {
-    var q = (search && search.value ? search.value : '').trim().toLowerCase();
-    var shown = 0;
-    cards.forEach(function (card) {
-      var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
-      var catOk = current === 'all' || cats.indexOf(current) >= 0;
-      var hay = ((card.getAttribute('data-keywords') || '') + ' ' + card.textContent).toLowerCase();
-      var qOk = !q || hay.indexOf(q) >= 0;
-      var ok = catOk && qOk;
-      card.hidden = !ok;
-      if (ok) shown++;
-    });
-    groups.forEach(function (g) {
-      var any = g.querySelector('[data-cat]:not([hidden])');
-      g.hidden = !any;
-    });
-    if (emptyEl) emptyEl.hidden = shown !== 0;
-    if (countEl) {
-      countEl.textContent = (current === 'all' ? '전체' : NAMES[current]) + (q ? ' · “' + q + '”' : '') + ' · ' + shown + '개';
-    }
-  }
-
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      current = t.getAttribute('data-filter') || 'all';
-      tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
-      apply();
-    });
-  });
-
-  if (search) search.addEventListener('input', apply);
-
-  if (resetBtn) resetBtn.addEventListener('click', function () {
-    current = 'all';
-    if (search) search.value = '';
-    tabs.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
-    apply();
-  });
-
-  apply();
-})();
-</script>
 </body>
 </html>

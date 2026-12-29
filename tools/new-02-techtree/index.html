@@ -247,7 +247,7 @@
   <header class="hero">
     <div class="brand"><span class="dot"></span>미니쓰 부동산 · 분석 노트 <span class="edition">진단기 · 2026.12 기준</span></div>
     <h1>내 연봉·자산으로 보는<br>내집마련 테크트리<span class="pen">5단계 진단</span></h1>
-    <p class="lede">나이·혼인·자녀·연봉·종잣돈·사는 지역만 넣으면, 지금 내 위치가 <b>5단계 테크트리</b> 중 어디인지 찍어 주고 — <b>현실 가능한 예산 범위, 맞는 청약·대출 경로, 다음 6개월 할 일</b>을 정리해 드려요.</p>
+    <p class="lede">나이·혼인·자녀·주택 소유 이력·연봉·종잣돈·사는 지역만 넣으면, 지금 내 위치가 <b>5단계 테크트리</b> 중 어디인지 찍어 주고 — <b>현실 가능한 예산 범위, 맞는 청약·대출 경로, 다음 6개월 할 일</b>을 정리해 드려요.</p>
     <div class="presets" id="presets">
       <span class="preset-label">예시로 먼저 보기</span>
       <button class="preset" type="button" data-preset="a">🧑 20대 사회초년생</button>
@@ -261,7 +261,7 @@
     <!-- ================= INPUT ================= -->
     <section class="col-input" aria-label="내 조건 입력">
       <div class="block accent">
-        <div class="section-title">내 조건 입력 <span class="max">6가지만 고르세요</span></div>
+        <div class="section-title">내 조건 입력 <span class="max">7가지만 고르세요</span></div>
         <p class="section-sub">숫자는 ‘만 원’ 단위로 넣으세요. 예: 연봉 5,000만 원 → 5000</p>
         <div class="form-grid" id="form">
           <label class="field">
@@ -315,9 +315,10 @@
           </label>
 
           <label class="field">
-            <span class="flabel">무주택 여부</span>
+            <span class="flabel">주택 소유 이력</span>
             <select id="owner">
-              <option value="none">무주택</option>
+              <option value="first">무주택 · 평생 주택 소유 이력 없음 (생애최초)</option>
+              <option value="sold">무주택 · 과거 주택을 소유했다가 처분</option>
               <option value="one">유주택 (1주택 보유)</option>
             </select>
           </label>
@@ -335,7 +336,7 @@
         <ul class="breakdown" style="margin-bottom:0;">
           <li><b>5단계</b>: ① 기반·종잣돈 → ② 청년·공공임대·전세 안전망 → ③ 첫 청약·생애최초 → ④ 수도권 내집마련·매매 → ⑤ 갈아타기·자산 안정</li>
           <li><b>예산</b>: 가용 종잣돈 + 소득(DSR 40%·스트레스 금리) + LTV·가격구간 한도(6·4·2억) + 정책대출 한도를 함께 계산한 <b>추정치</b>예요.</li>
-          <li><b>기준 시각</b>: 2026년 12월. 신생아 특공 분리(2026.6.15), 2026.11.24 개정 주택공급에 관한 규칙, 부부 동시청약은 먼저 접수한 쪽이 유효, 중기청 대출 종료→청년전용 버팀목 통합을 반영했어요.</li>
+          <li><b>기준 시각</b>: 2026년 12월. 신생아 특공 분리(2026.6.15), 2026.11.24 개정 주택공급에 관한 규칙, 부부 동시청약은 먼저 접수한 쪽이 유효, 중기청 대출 종료→청년전용 버팀목 통합, 생애최초는 나이가 아닌 <b>주택 소유 이력</b>으로 판단해요.</li>
         </ul>
       </div>
     </section>
@@ -429,7 +430,7 @@
     metro: { name:"경기·인천", base:0.70, first:0.70, stress:0.030, cap:true, minBuy:35000,
              note:"경기·인천은 비규제 기준이에요. 과천·광명·성남·수원 일부·안양 동안·용인 수지·의왕·하남·화성 동탄·용인 기흥·구리 등 규제지역은 LTV 40%로 낮아져요." },
     local: { name:"지방", base:0.70, first:0.80, stress:0.0075, cap:false, minBuy:22000,
-             note:"지방 비규제 기준이에요. 스트레스 금리는 2026.12.31까지 0.75%p(2단계)가 적용돼요." }
+             note:"지방 비규제 기준이에요. 스트레스 금리는 2단계(기본 적용비율 50% → 1.5%×50% = 0.75%p)가 2027년 6월 30일까지 연장됐어요(금융위원회 2026.12.10 발표)." }
   };
   var STAGE_NAMES = ["", "기반·종잣돈", "청년·공공임대·전세 안전망", "첫 청약·생애최초", "수도권 내집마련·매매", "갈아타기·자산 안정"];
   var STAGE_SHORT = ["", "기반·종잣돈", "청년·임대·전세", "첫 청약·생애최초", "내집마련·매매", "갈아타기·안정"];
@@ -448,8 +449,8 @@
     "새로 사기보다 처분·세금·현금흐름 순서로 점검하세요."
   ];
   var PRESETS = {
-    a: {age:"20", status:"single", income:3600, incomeType:"gross", assets:600, region:"seoul", owner:"none", infant:false, multi:false},
-    b: {age:"30", status:"newlywed", income:7200, incomeType:"gross", assets:4500, region:"metro", owner:"none", infant:false, multi:false},
+    a: {age:"20", status:"single", income:3600, incomeType:"gross", assets:600, region:"seoul", owner:"first", infant:false, multi:false},
+    b: {age:"30", status:"newlywed", income:7200, incomeType:"gross", assets:4500, region:"metro", owner:"first", infant:false, multi:false},
     c: {age:"40", status:"married", income:12000, incomeType:"gross", assets:40000, region:"seoul", owner:"one", infant:false, multi:false}
   };
 
@@ -504,6 +505,7 @@
   }
 
   // ---------------------------------------------------------------- 입력
+  function normOwner(v){ return (v === "none" || !v) ? "first" : v; } // 구버전 저장값("none"=무주택) 호환
   function readInputs(){
     var age = $("age").value, status = $("status").value;
     return {
@@ -513,7 +515,7 @@
       incomeType: $("incomeType").value,
       assets: Math.max(0, Number($("assets").value || 0)),
       region: $("region").value,
-      owner: $("owner").value,
+      owner: normOwner($("owner").value),
       infant: status === "baby" ? $("infant").checked : false,
       multi: status === "baby" ? $("multi").checked : false
     };
@@ -521,7 +523,7 @@
   function writeInputs(s){
     $("age").value = s.age; $("status").value = s.status;
     $("income").value = s.income; $("incomeType").value = s.incomeType;
-    $("assets").value = s.assets; $("region").value = s.region; $("owner").value = s.owner;
+    $("assets").value = s.assets; $("region").value = s.region; $("owner").value = normOwner(s.owner);
     $("infant").checked = !!s.infant; $("multi").checked = !!s.multi;
     $("babyOpts").hidden = s.status !== "baby";
   }
@@ -531,8 +533,9 @@
     var R = REGION[s.region];
     var gross = s.incomeType === "net" ? Math.round(s.income / 0.83) : s.income;
     var hh = household(s);
-    var ownerNone = s.owner === "none";
-    var firstHome = ownerNone && s.age !== "20";
+    var ownerNone = s.owner !== "one";              // 무주택(생애최초 또는 과거 소유 후 처분)
+    var firstHome = s.owner === "first";            // 생애최초: 나이가 아니라 주택 소유 이력으로 판단
+    var singleHH = s.status === "single";           // 미혼 = 단독세대주 기준으로 계산
     var newlywed = s.status === "newlywed";
     var infant = s.status === "baby" && s.infant;
     var multi = s.status === "baby" && s.multi;
@@ -553,14 +556,22 @@
       // 신생아 특례 디딤돌
       if (infant && gross <= 13000)
         plans.push({ name:"신생아 특례 디딤돌", ltv:0.70, limit:40000, ceiling:90000 });
-      // 디딤돌대출
+      // 디딤돌대출 (미혼 단독세대주: 만 30세 이상 · 평가액 3억 원 이하 · 전용 60㎡ 이하 · 한도 1.5억 원, 생애최초 2억 원)
       var didimIncome = 6000;
       if (newlywed) didimIncome = Math.max(didimIncome, 8500);
       if (firstHome || multi) didimIncome = Math.max(didimIncome, 7000);
-      if (gross <= didimIncome && s.assets <= 51100){
-        plans.push({ name:"디딤돌대출", ltv:0.70,
-                     limit: (newlywed || multi) ? 32000 : (firstHome ? 24000 : 20000),
-                     ceiling: (newlywed || multi) ? 60000 : 50000 });
+      var didimLimit, didimCeil;
+      if (singleHH){
+        didimLimit = firstHome ? 20000 : 15000;
+        didimCeil = 30000;
+      } else {
+        didimLimit = (newlywed || multi) ? 32000 : (firstHome ? 24000 : 20000);
+        didimCeil = (newlywed || multi) ? 60000 : 50000;
+      }
+      var didimAgeOk = !singleHH || s.age !== "20"; // 만 30세 미만 미혼 단독세대주는 부양 예외 외 대상 아님
+      if (didimAgeOk && gross <= didimIncome && s.assets <= 51100){
+        plans.push({ name:"디딤돌대출", ltv:0.70, limit: didimLimit, ceiling: didimCeil,
+                     limitDetail: didimLimit, ceilingDetail: didimCeil });
       }
       // 보금자리론
       var bogIncome = 7000;
@@ -609,19 +620,20 @@
       if (newlywed && gross <= 7500 && s.assets <= 34500)
         cands.push({ name:"신혼부부 버팀목", limit: s.region === "local" ? 16000 : 25000, rate:0.80,
                      depositCap: s.region === "local" ? 30000 : 40000, rateTxt:"연 1.9~3.3%" });
-      if ((s.age === "20" || s.age === "30") && gross <= (newlywed ? 7500 : 5000) && s.assets <= 34500)
+      if (singleHH && (s.age === "20" || s.age === "30") && gross <= (newlywed ? 7500 : 5000) && s.assets <= 34500)
         cands.push({ name:"청년전용 버팀목", limit:15000, rate:0.80, depositCap:30000, rateTxt:"연 2.2~3.3%" });
       if (gross <= 5000 && s.assets <= 34500)
         cands.push({ name:"일반 버팀목", limit: s.region === "local" ? 8000 : 12000, rate:0.70,
                      depositCap: s.region === "local" ? 20000 : 30000, rateTxt:"연 2.5~3.5%" });
-      if (gross <= (newlywed || multi ? 7500 : 5000) && s.assets <= 34500)
+      if ((newlywed || multi) && gross <= 7500 && s.assets <= 34500)
         cands.push({ name:"일반 버팀목(신혼·2자녀 80%)", limit: s.region === "local" ? 16000 : 25000, rate:0.80,
                      depositCap: s.region === "local" ? 30000 : 40000, rateTxt:"연 2.5~3.5%" });
       if (!cands.length)
         cands.push({ name:"은행 전세대출(참고)", limit:Infinity, rate:0.80, depositCap:Infinity, rateTxt:"금융기관 확인" });
       cands.forEach(function(c, ci){
         c.idx = ci;
-        c.dep = Math.min(c.depositCap, s.assets / (1 - c.rate), c.limit / c.rate);
+        // 보증금 = 자기자본 + 대출. 대출은 (보증금 × 대출비율)과 한도 중 작은 값 → 보증금 ≤ 자기자본+한도, 보증금 ≤ 자기자본/(1-비율)
+        c.dep = Math.min(c.depositCap, s.assets + c.limit, s.assets / (1 - c.rate));
       });
       cands.sort(function(a, b){ return (b.dep - a.dep) || (a.idx - b.idx); });
       rent = cands[0];
@@ -641,7 +653,7 @@
     add({ id:"youth_buttermok", name:"청년전용 버팀목 전세자금대출", tag:"전세", stages:[2,3], pri:1,
       when: ownerNone && !newlywed && (s.age === "20" || s.age === "30") && gross <= 5000 && s.assets <= 34500,
       why:"만 34세 이하 무주택 세대주라면 가장 먼저 볼 전세대출이에요. 중기청 대출을 이어받은 상품이에요.",
-      terms:["한도 보증금의 80% · 최대 1억 5,000만 원(만 25세 미만 단독 1억 2,000만 원)","금리 연 2.2~3.3%","보증금 3억 원 · 전용 85㎡ 이하 · 순자산 3.45억 원 이하"] });
+      terms:["만 19~34세 무주택 세대주 (35세 이상은 대상 아님)","한도 보증금의 80% · 최대 1억 5,000만 원(만 25세 미만 단독 1억 2,000만 원)","금리 연 2.2~3.3%","보증금 3억 원 · 전용 85㎡ 이하 · 순자산 3.45억 원 이하"] });
     add({ id:"newlywed_buttermok", name:"신혼부부 버팀목 전세자금대출", tag:"전세", stages:[2,3], pri:1,
       when: ownerNone && newlywed && gross <= 7500 && s.assets <= 34500,
       why:"혼인 7년 이내 부부 전용 전세대출이에요. 수도권은 보증금 4억 원까지, 최대 2억 5,000만 원까지 받을 수 있어요.",
@@ -673,9 +685,16 @@
       why:"2년 안에 출산한 무주택 세대주라면 구입 대출 중 가장 유리한 문이에요. 한도가 최대 4억 원이에요.",
       terms:["한도 4억 원 · LTV 70% · 집값 9억 원·85㎡ 이하","금리 연 1.8~4.5% · 순자산 5.11억 원 이하","접수일 기준 2년 내 출산(2023.1.1 이후 출생) · 소득 1.3억 원(맞벌이 2억 원) 이하"] });
     add({ id:"didimdol", name:"디딤돌대출 (구입)", tag:"구입", stages:[3,4], pri:2,
-      when: ownerNone && gross <= (newlywed ? 8500 : (firstHome || multi ? 7000 : 6000)) && s.assets <= 51100,
+      when: ownerNone && !(singleHH && s.age === "20") && gross <= (newlywed ? 8500 : (firstHome || multi ? 7000 : 6000)) && s.assets <= 51100,
       why:"소득·집값이 기준 안이면 은행 주담대보다 금리가 크게 낮아요. 무주택 세대주 대상이에요.",
-      terms:["한도 2억 원(생애최초 2억 4,000만·신혼·2자녀 3억 2,000만 원)","금리 연 2.85~4.15% · LTV 70% · DTI 60%","소득 6,000만 원(생애최초·2자녀 7,000만·신혼 8,500만) · 집값 5억(신혼 6억) 이하"] });
+      terms: singleHH
+        ? ["미혼 단독세대주(만 30세 이상): 한도 1억 5,000만 원 · 생애최초 2억 원",
+           "금리 연 2.85~4.15% · LTV 70% · DTI 60%",
+           "소득 6,000만 원(생애최초 7,000만) · 집값(평가액) 3억 원 이하 · 전용 60㎡ 이하(읍·면 70㎡)",
+           "부모님 등과 6개월 이상 같은 세대로 살면 일반 기준(집값 5억 원·한도 2억 원) 적용"]
+        : ["한도 2억 원(생애최초 2억 4,000만·신혼·2자녀 3억 2,000만 원)",
+           "금리 연 2.85~4.15% · LTV 70% · DTI 60%",
+           "소득 6,000만 원(생애최초·2자녀 7,000만·신혼 8,500만) · 집값 5억(신혼 6억) 이하"] });
     add({ id:"bogeumjari", name:"보금자리론", tag:"구입", stages:[3,4], pri:3,
       when: ownerNone && gross <= (multi ? 10000 : (infant ? 9000 : (newlywed ? 8500 : 7000))),
       why:"집값 6억 원 이하·장기 고정금리를 원하면 보금자리론을 함께 비교해 보세요. 디딤돌보다 한도가 커요.",
@@ -810,7 +829,7 @@
 
     var statusLabel = {single:"미혼", newlywed:"신혼(혼인 7년 이내)", baby:"신생아·다자녀", married:"기혼"}[s.status];
     var chips = [
-      s.owner === "none" ? "무주택" : "유주택(1주택)",
+      s.owner === "first" ? "무주택 · 생애최초" : (s.owner === "sold" ? "무주택 · 과거 소유 후 처분" : "유주택(1주택)"),
       statusLabel,
       "가구 연소득 " + fmtShort(r.gross) + (s.incomeType === "net" ? "(세후 기준)" : ""),
       "종잣돈 " + fmtShort(s.assets),
@@ -980,8 +999,9 @@
         stageName: r.stageName,
         gross: r.gross,
         budget: { cons: Math.round(r.budget.cons), std: Math.round(r.budget.std), stdPlan: r.budget.stdPlanName,
+                  stdLoan: Math.round(r.budget.stdLoan), stdLtv: r.budget.stdLtv,
                   dsrLoan: Math.round(r.budget.dsrLoan), neededEquity: Math.round(r.budget.neededEquity), shortage: Math.round(r.budget.shortage) },
-        rent: r.rent ? { deposit: Math.round(r.rent.dep), name: r.rent.name } : null,
+        rent: r.rent ? { deposit: Math.round(r.rent.dep), name: r.rent.name, limit: r.rent.limit, rate: r.rent.rate, rateTxt: r.rent.rateTxt } : null,
         strategies: r.strategies.map(function(p){ return p.id; }),
         strategyNames: r.strategies.map(function(p){ return p.name; }),
         others: r.others,
