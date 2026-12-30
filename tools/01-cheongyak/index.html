@@ -304,6 +304,26 @@
 @media (max-width:560px){.formal-note{padding:11px 13px;font-size:14.5px;}}
 
 </style>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  try {
+    if (params.get('notrack') === '1' || location.hash === '#toggle-goatcounter') {
+      localStorage.setItem('skipgc', 't');
+      alert('이 기기(브라우저)는 방문자 통계에서 영구 제외되었습니다.');
+    } else if (params.get('track') === '1') {
+      localStorage.removeItem('skipgc');
+      alert('이 기기(브라우저)의 방문자 통계 제외가 해제되었습니다.');
+    }
+    if (localStorage.getItem('skipgc') === 't') return;
+  } catch (e) {}
+  var s = document.createElement('script');
+  s.dataset.goatcounter = 'https://miniss.goatcounter.com/count';
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
